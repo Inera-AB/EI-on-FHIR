@@ -12,7 +12,7 @@ För EHDS-bryggan hänger användningsfall 1 och 2 ihop. Externa konsumenter nå
 
 API:et bär bara pekare. Det som gäller en endpoint, som adress, organisation och vilka tjänster den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement. Förebilden är NHS Englands National Record Locator (NRL) i vad indexet gör, men inte i hur det uttrycks: pekarna är inga `DocumentReference`, utan tupler som FHIR-operationer tar emot och returnerar (beslut D3).
 
-IG:n i repot beskriver ännu den tidigare modellen med `DocumentReference`. Den uppdateras efter den här versionen av SAD:en.
+IG:n i repot specificerar API:et: OperationDefinitions för operationerna, exempel på anrop och svar, och en OpenAPI-beskrivning.
 
 ## 1. Omfattning
 
@@ -138,9 +138,9 @@ Ett svar på ett uppslag:
 
 ```json
 { "resourceType": "Parameters", "parameter": [
-  { "name": "location", "part": [
+  { "name": "pointer", "part": [
     { "name": "service", "valueUri": "riv:clinicalprocess:healthcond:description" },
-    { "name": "actor", "valueCode": "[categorization för GetDiagnosis]" },
+    { "name": "actor", "valueUri": "[categorization för GetDiagnosis]" },
     { "name": "logicalAddress", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VE02" } },
     { "name": "careProvider", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VG01" } },
     { "name": "sourceSystem", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-SYS1" } },
@@ -420,7 +420,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 
 ## 17. Referenser
 
-- IG:n i detta repo: `input/` och `sushi-config.yaml` (beskriver ännu den tidigare modellen)
+- IG:n i detta repo: `input/` och `sushi-config.yaml`
 - [EHDS-bryggans IG](https://github.com/Inera-AB/EHDS-brygga), sidan Arkitektur
 - NHS England, [National Record Locator](https://digital.nhs.uk/services/national-record-locator)
 - [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html) (EURIDICE), sidorna om medlemsstaternas arkitekturer och capability discovery

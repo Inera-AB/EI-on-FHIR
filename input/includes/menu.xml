@@ -5,7 +5,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>

@@ -1,84 +1,77 @@
-API:et följer FHIR R5:s RESTful API. Det stöder läsning och sökning av engagemangsposter från EI och från EI-on-FHIR:s register, registrering i registret för FHIR-producenter, och massuttag med [Bulk Data Access](https://hl7.org/fhir/uv/bulkdata/). Poster från EI går inte att ändra via API:et. De formella kraven finns i [CapabilityStatement för EI-on-FHIR](CapabilityStatement-IneraEngagementIndexServer.html).
+API:et har fyra operationer på systemnivå. Alla anropas med `POST [base]/$[operation]` och tar emot och returnerar `Parameters`. API:et har inga resurser att läsa eller söka. De formella kraven finns i [CapabilityStatement för EI-on-FHIR](CapabilityStatement-IneraEngagementIndexServer.html).
 
-| Operation | Interaktion | Användningsfall | Motsvarighet i EI |
-|---|---|---|---|
-| Sök en patients poster | `GET DocumentReference?subject:identifier=…` | 1 | FindContent |
-| Läs en post | `GET DocumentReference/[id]` | 1, 2 | – |
-| Sök ändrade poster | `GET DocumentReference?_lastUpdated=gt…&status=current,superseded&_sort=_lastUpdated` | 2 | – |
-| Massuttag | `GET [base]/$export?_type=DocumentReference` | 2 | – |
-| Registrera eller uppdatera en post | `PUT DocumentReference?identifier=…` | 3 | Update |
-| Ta bort en post | `DELETE DocumentReference/[id]` | 3 | Update med deleteFlag |
+| Operation | Användningsfall | Indata | Utdata | Motsvarighet i EI |
+|---|---|---|---|---|
+| [`$locate`](OperationDefinition-locate.html) | 1 | `patient`, och valfritt `service`, `actor`, `careProvider` | Pekarna som matchar | FindContent |
+| [`$changes`](OperationDefinition-changes.html) | 2 | Valfritt `cursor`, `service`, `count` | Tillkomna och borttagna pekare, ny `cursor`, `more` | – |
+| [`$register`](OperationDefinition-register.html) | 3 | `patient`, `service`, `actor`, `endpoint`, `sourceSystem`, `lastUpdated` | Pekaren som den sparats | Update |
+| [`$unregister`](OperationDefinition-unregister.html) | 3 | `patient`, `service`, `actor`, `endpoint` | `removed` | Update med deleteFlag |
 {:.grid}
+
+- **POST överallt.** Patientens personnummer förs bara i anropets kropp, aldrig i en URL som hamnar i loggar hos proxyer.
+- **Utan FHIR-stöd.** `Parameters` är JSON med namn och värden. IG:n publicerar en [OpenAPI-beskrivning](ei-on-fhir-openapi.json) med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et.
+- **Inga hela resurser.** Ett svar bär bara pekarna. Det som gäller en endpoint, som adress, organisation och vad den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement.
+
+Fälten i en pekare beskrivs under [Pekaren](pointer.html).
 
 ---
 
-### Sökparametrar
-
-| Parameter | Typ | Element | Krav | Kommentar |
-|---|---|---|---|---|
-| `subject` | reference | `subject` | SHALL | Med `:identifier`. Obligatorisk, utom för klienter med behörighet för synk |
-| `type` | token | `type` | SHALL | Tjänstedomän |
-| [`logical-address`](SearchParameter-DocumentReference-logical-address.html) | token | extension logicalAddress | SHALL | HSA-id |
-| `status` | token | `status` | SHALL | Standardvärde `current` |
-| `_lastUpdated` | date | `meta.lastUpdated` | SHALL | Löpande synk |
-| `category` | token | `category` | SHOULD | Kategori inom tjänstedomän |
-| `custodian` | reference | `custodian` | SHOULD | Med `:identifier` |
-| [`source-system`](SearchParameter-DocumentReference-source-system.html) | token | extension sourceSystem | SHOULD | HSA-id |
-| `format-code` | token | `content.profile` som Coding | SHOULD | Hämtningsprotokoll, `riv-ta` eller `fhir` |
-| `identifier` | token | `identifier` | SHALL | Producentens villkorade update |
-| `_id` | token | `id` | SHOULD | |
-{:.grid}
-
-Patienten söks med `subject:identifier`, som i NRL. Indexet har inga Patient-resurser, så patienten är en logisk referens. En sökning utan `status` returnerar bara poster med status `current`. Sökresultatet innehåller poster från både EI och registret; `format-code=…|fhir` begränsar det till FHIR-poster.
-
-Sökresultatet är en `searchset`-Bundle. Ett stort resultat delas upp i sidor; klienten följer länken `next`. API:et stöder `_count` och, för löpande synk, `_sort=_lastUpdated`. Se exemplet [Sökresultat för en patient](Bundle-SokresultatForPatient.html).
-
-### Borttagna poster
-
-EI tar bort en post när källsystemet registrerar den med deleteFlag, och registret tar bort en post när producenten anropar `DELETE`. För att synken ska se borttaget sparas posten i en borttagslogg under en lagringstid, och visas med status `superseded`. Den kommer med i en sökning som anger `status=superseded`, i ett massuttag med `_since` och vid läsning med id. Efter lagringstiden svarar API:et `404 Not Found`. Hur länge loggen sparas är en [öppen fråga](open-issues.html).
-
-### Massuttag
-
-Massuttaget följer Bulk Data Access på systemnivå. Bulk Data Access finns bara publicerad för R4, så kravet står här i text och inte i CapabilityStatementet:
-
-1. Klienten startar uttaget med `GET [base]/$export?_type=DocumentReference`, och `_since=` för ändringar sedan en tidpunkt. Svaret är `202 Accepted` med `Content-Location`.
-2. Klienten frågar statusadressen tills uttaget är klart. Svaret listar NDJSON-filer med en engagemangspost per rad.
-3. Klienten hämtar filerna och tar sedan bort uttaget med `DELETE` på statusadressen.
-
-Massuttag är bara tillåtet för klienter med behörighet för synk; se [Säkerhet och loggning](security.html).
-
-### Registrering för FHIR-producenter
-
-En källa som implementerar en tjänsts FHIR-IG registrerar sina poster i EI-on-FHIR:s register, som i NRL:s producent-API. Bara klienter med behörighet som producent får skriva, och bara poster med sitt eget källsystem.
+### Uppslag: $locate
 
 ```
-PUT [base]/DocumentReference?identifier=c2d8e6f1-3a47-4b0e-9e21-5f8a7d3b6c04
+POST [base]/$locate
 Content-Type: application/fhir+json
 
-{ "resourceType": "DocumentReference", "status": "current", … }
+{ "resourceType": "Parameters", "parameter": [
+  { "name": "patient", "valueIdentifier": { "system": "http://electronichealth.se/identifier/personnummer", "value": "191212121212" } },
+  { "name": "careProvider", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VG01" } } ] }
 ```
 
-Villkoret utvärderas bara mot producentens egna poster i registret:
+Flera värden för samma parameter kombineras med eller, och olika parametrar med och. Ett uppslag utan `service` ger alla pekare för patienten. Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
 
-| Träffar bland producentens poster | Resultat |
-|---|---|
-| 0 | Posten skapas: `201 Created` med `Location` |
-| 1 | Posten uppdateras: `200 OK` |
-| Fler än 1 | Avvisas med `412 Precondition Failed` |
+För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet `service` och `actor` till båda formerna, med den koppling som tjänstens IG publicerar. Pekarna behåller sin egen form i svaret. Se [Tjänster och aktörer](services-and-actors.html).
+
+Se exemplen [Uppslag: anrop](Parameters-LocateRequest.html) och [Uppslag: svar](Parameters-LocateResponse.html).
+
+### Ändringsflöde: $changes
+
+Ändringsflödet ger alla pekare från EI och registret, och därefter de pekare som tillkommit eller tagits bort, i den ordning ändringarna skedde. Varje pekare har `change` = `added` eller `removed`.
+
+| Steg | Anrop | Svar |
+|---|---|---|
+| Grundladdning | Utan `cursor` | Aktuella pekare som `added`, en `cursor` och `more` = `true` så länge det finns fler |
+| Fortsatt grundladdning | Med senaste `cursor` | Nästa sida |
+| Löpande | Med senaste `cursor` | Ändringar sedan dess, också de som skedde under grundladdningen. `more` = `false` när klienten är ikapp |
 {:.grid}
 
-Posten ska följa profilen [Engagemangspost](StructureDefinition-IneraEngagement.html) med `content.profile` = `fhir`. Producenten utelämnar `id`, `owner`, `date` och `meta.lastUpdated`, som API:et sätter. API:et kontrollerar dessutom:
+- `cursor` är ogenomskinlig. Klienten sparar den först när den har behandlat sidan, så att ett avbrott bara leder till att samma ändringar kommer igen. Behandlingen ska därför vara idempotent.
+- `count` anger högsta antal pekare per svar. Servern kan ge färre.
+- `service` avgränsar flödet. Klienten använder samma avgränsning med en och samma cursor.
+- En cursor som är äldre än borttagsloggens lagringstid avvisas med `410 Gone`. Klienten gör då en ny grundladdning.
+- En borttagen pekare har samma värden som när den tillkom. En pekare som får ny vårdgivare när härledningen görs om kommer som `removed` med den gamla och `added` med den nya.
+
+Se exemplen [Ändringsflöde: anrop](Parameters-ChangesRequest.html) och [Ändringsflöde: svar](Parameters-ChangesResponse.html).
+
+### Registrering: $register
+
+En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst. En pekare i registret identifieras av `patient`, `service`, `actor` och `endpoint`: finns den redan uppdateras den, annars skapas den. Svaret är pekaren som den sparats, med vårdgivaren.
+
+API:et kontrollerar:
 
 | Kontroll | Regel |
 |---|---|
-| Källsystem | Extension `sourceSystem` är det källsystem som klienten är registrerad för |
-| Vårdgivare | `custodian` är en vårdgivare i HSA |
-| Endpoint | `content.attachment.url` är en FHIR-endpoint som vårdgivaren har i tjänstekatalogen |
-| Logisk adress | Om den anges ska den vara en organisation hos samma vårdgivare |
+| Källsystem | `sourceSystem` är det källsystem som klienten är registrerad för |
+| Endpoint | `endpoint` finns i tjänstekatalogen eller en federationsmedlemskatalog |
+| Roll | Endpointen är ansluten med rollen i `actor`, enligt extensionen för roller på Endpoint i katalogen. `actor` krävs när tjänstens IG har ActorDefinitions |
+| Vårdgivare | Endpointens organisation hör till en vårdgivare i HSA. Vårdgivaren blir pekarens `careProvider` |
 {:.grid}
 
-Ett anrop som bryter mot en kontroll avvisas med `422 Unprocessable Entity`; se [Felhantering](error-handling.html). `DELETE DocumentReference/[id]` tar bort en av producentens egna poster. Poster från EI kan inte tas bort via API:et.
+En registrering som bryter mot en kontroll avvisas med `422 Unprocessable Entity`; se [Felhantering](error-handling.html). Se exemplen [Registrering: anrop](Parameters-RegisterRequest.html) och [Registrering: svar](Parameters-RegisterResponse.html).
 
-### Läsning
+I stället för `$register` kan indexet fylla registret genom att prenumerera på tjänstens topic hos en producent som stöder prenumeration. Det ger samma pekare och samma kontroller.
 
-`GET DocumentReference/[id]` returnerar posten. En post som inte finns, eller vars lagringstid i borttagsloggen har gått ut, ger `404 Not Found`.
+### Avregistrering: $unregister
+
+En FHIR-producent tar bort en av sina pekare, identifierad som i `$register`, när källan inte längre har information om patienten inom tjänsten. Producenten kan bara ta bort pekare för sitt eget källsystem. Anropet är idempotent: finns ingen sådan pekare blir svaret `removed` = `false`. Pekare från EI kan inte tas bort via API:et.
+
+Se exemplen [Avregistrering: anrop](Parameters-UnregisterRequest.html) och [Avregistrering: svar](Parameters-UnregisterResponse.html).

@@ -1,0 +1,93 @@
+En pekare anger tjänst (`service`) och aktör (`actor`). Sidan beskriver vad de betyder för tjänster som finns som tjänstekontrakt, som FHIR-IG eller som båda, och vad en tjänsts IG behöver publicera för att dess pekare ska fungera i indexet.
+
+### Tjänst och aktör
+
+| | Tjänstekontrakt (pekare från EI) | FHIR-IG (pekare från registret) |
+|---|---|---|
+| Tjänst, `service` | Tjänstedomänen (serviceDomain) | Tjänstens IG, med sin canonical URL |
+| Aktör, `actor` | categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis | En ActorDefinition i tjänstens IG: vad källan åtar sig |
+{:.grid}
+
+ActorDefinition är FHIR R5:s sätt att beskriva vad ett system åtar sig i en IG. Med `capabilities` pekar den ut ett CapabilityStatement som anger profiler, interaktioner, sökparametrar och operationer. Endpointens eget CapabilityStatement kan ange rollens CapabilityStatement i `instantiates`.
+
+### Renodlade FHIR-tjänster: roller i stället för profiler
+
+I RIV-TA är tjänstekontraktet det en källa ansluts med, ett kontrakt i taget, och EI:s categorization följer den indelningen. Flyttar man den rakt över till FHIR blir det en aktör per profil. Det passar dåligt:
+
+- **En profil är inget gränssnitt.** Den beskriver hur en resurs ser ut, inte vilka anrop källan svarar på.
+- **Profilerna hänger ihop.** En resurs refererar ofta till andra. En konsument som får en pekare för en profil vet inte om källan också svarar på de resurser som profilen refererar till.
+- **Fler pekare utan mer information.** Med en pekare per profil får konsumenten själv sätta ihop flera pekare för samma patient och källa.
+
+En tjänst som bara finns som FHIR-IG beskriver därför sammansatta roller, med en ActorDefinition per roll. En roll är det en konsument behöver kunna lita på tillsammans: vilka profiler källan lämnar, vilka interaktioner och sökningar den stöder och vilka refererade resurser den svarar på. En roll per profil går fortfarande att välja när profilerna verkligen är oberoende av varandra. Tjänsten behöver ingen categorization.
+
+### Verifierad anslutning
+
+Med roller är det som står i pekaren samma sak som det endpointen ansluts med. Därför kan indexet verifiera att endpointen är ansluten med rollen innan det tar emot en registrering:
+
+- **I tjänstekatalogen,** som är centralt kurerad, ansluts endpointen med en eller flera roller efter en anslutningsprocess, till exempel test mot rollens CapabilityStatement.
+- **I en federationsmedlemskatalog** publicerar varje medlem sina endpoints och roller, och federationen ansvarar för vilka som är medlemmar och vad de får intyga.
+
+Endpoint i R5 har inget element för en ActorDefinition. Katalogen anger därför rollerna med en extension på Endpoint, med ActorDefinitionens canonical URL som värde och en förekomst per roll. Extensionen definieras i tjänstekatalogens IG. En federationsmedlemskatalog använder samma extension.
+
+`$register` tar bara emot en pekare om endpointen har rollen i `actor` i katalogen, och det gäller också pekare som indexet hämtar genom prenumeration. Tas rollen bort från endpointen tar indexet bort endpointens pekare för rollen, och de syns som `removed` i ändringsflödet. En pekare betyder då både att källan har information om patienten och att den är ansluten för att lämna ut den.
+
+### Tjänster med både tjänstekontrakt och FHIR-IG
+
+För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem:
+
+- **Samma svar oavsett väg.** Ett uppslag avgränsat till en tjänst eller aktör ska ge pekarna från både EI och registret. Indexet översätter `service` och `actor` i anropet till båda formerna, och pekarna behåller sin egen form i svaret.
+- **Samma källa känns igen.** En källa med båda gränssnitten har två pekare, och de går bara att se som samma källa om categorization och ActorDefinition anger samma kontrakt.
+
+Tjänsteägaren publicerar kopplingen i tjänstens IG, och indexet läser in den därifrån. En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad.
+
+### Vad tjänstens IG publicerar
+
+| | Bara FHIR-IG | Både tjänstekontrakt och FHIR-IG |
+|---|---|---|
+| ActorDefinition per roll, med `capabilities` | Ja | Ja |
+| ConceptMap från categorization till ActorDefinition | Nej | Ja |
+| Vilken tjänstedomän IG:n motsvarar | Nej | Ja |
+{:.grid}
+
+I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en roll täcker flera koder.
+
+### Exempel: Fasta kontakter
+
+Exemplet är illustrativt. Fasta kontakters IG är inte publicerad, och koder och URL:er inom hakparentes är platshållare. Antag att tjänsten omfattar patientens fasta läkarkontakt och fasta vårdkontakt, och att IG:n beskriver en roll för källor som lämnar båda:
+
+```json
+{
+  "resourceType": "ActorDefinition",
+  "url": "https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]",
+  "name": "KallaFastaKontakter",
+  "title": "Källa för fasta kontakter",
+  "status": "draft",
+  "type": "system",
+  "documentation": "Lämnar patientens fasta läkarkontakt och fasta vårdkontakt, svarar på sökning per patient och på läsning av de roller, personer och organisationer som kontakterna refererar till.",
+  "capabilities": "https://fhir.inera.se/ig/[fasta-kontakter]/CapabilityStatement/[kalla-fasta-kontakter]"
+}
+```
+
+Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en ConceptMap där båda koderna är snävare än rollen:
+
+```json
+{
+  "resourceType": "ConceptMap",
+  "url": "https://fhir.inera.se/ig/[fasta-kontakter]/ConceptMap/[categorization-till-roll]",
+  "status": "draft",
+  "sourceScopeUri": "[riv:…:fasta-kontakter]",
+  "targetScopeUri": "https://fhir.inera.se/ig/[fasta-kontakter]",
+  "group": [{
+    "source": "[kodsystem för categorization i tjänstedomänen]",
+    "target": "https://fhir.inera.se/ig/[fasta-kontakter]",
+    "element": [
+      { "code": "[flk]", "target": [{ "code": "https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]", "relationship": "source-is-narrower-than-target" }] },
+      { "code": "[fvk]", "target": [{ "code": "https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]", "relationship": "source-is-narrower-than-target" }] }
+    ]
+  }]
+}
+```
+
+Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med rollen i extensionen för roller. En registrering med den rollen och den endpointen tas emot, se [Registrering: anrop](Parameters-RegisterRequest.html). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
+
+Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med `[flk]`. En stödtjänst som kan FHIR väljer den med `endpoint`.
