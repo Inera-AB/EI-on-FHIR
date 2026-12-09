@@ -14,7 +14,7 @@ Följande frågor är inte avgjorda. Svaren kan ändra API:et eller arkitekturen
 
 ### Tjänster, aktörer och katalogen
 
-- **Extensionen för roller.** Tjänstekatalogens IG behöver en extension på Endpoint med ActorDefinitionens canonical URL. Den läggs till i tjänstekatalogens IG, och en federationsmedlemskatalog behöver använda samma extension.
+- **Extensionen för roller.** Tjänstekatalogen har ett förslag på extensionen `tk-endpoint-payload-actor` på `Endpoint.payload` ([PR #20](https://github.com/Inera-AB/tjanstekatalog/pull/20)). En federationsmedlemskatalog behöver använda samma extension.
 - **Anslutning per roll.** Hur ser anslutningsprocessen ut när en endpoint ansluts med en roll, till exempel test mot rollens CapabilityStatement?
 - **Fasta kontakter.** Vilka roller och, om tjänsten också finns som tjänstekontrakt, vilken ConceptMap publicerar Fasta kontakters IG?
 - **FHIR-endpoints i tjänstekatalogen.** Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst?

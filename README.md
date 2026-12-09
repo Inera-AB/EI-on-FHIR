@@ -34,7 +34,7 @@
 - **A pointer API, not documents.** A pointer is a short tuple: patient, service, actor, endpoint or logical address, care provider, source system and last updated. Four system-level operations, `$locate`, `$changes`, `$register` and `$unregister`, take and return `Parameters`. All use POST, so the patient's identity never appears in a URL. An OpenAPI description serves clients without FHIR tooling.
 - **The location decides the protocol:** a pointer with `endpoint` is fetched with FHIR, one with `logicalAddress` with RIV-TA via the service platform.
 - **The index derives the care provider** for every pointer, from the service catalog, EI's dataController, the logical address walked up the HSA tree, or a source-system register, and redoes it when HSA changes.
-- **Service and actor.** From EI, the service domain and the categorization; from the register, the service's IG canonical URL and an ActorDefinition. A service that exists both as a contract and as an IG publishes a ConceptMap between them. A FHIR-only service describes composite roles, and the index verifies that the endpoint is connected with the role through an extension on Endpoint in the service catalog.
+- **Service and actor.** From EI, the service domain and the categorization; from the register, the service's IG canonical URL and an ActorDefinition. A service that exists both as a contract and as an IG publishes a ConceptMap between them. A FHIR-only service describes composite roles, and the index verifies that the endpoint is connected with the role through the `tk-endpoint-payload-actor` extension on `Endpoint.payload` in the service catalog. A service whose consumers fetch everything, such as NPÖ, needs only one role for its whole IG: the index says where, and the consumer asks the source what it has.
 - **A change feed with a cursor** for the sync, where deleted pointers appear as `removed` through a deletion log in EI.
 - **System clients only**, with SMART Backend Services and three client roles: support service, sync service and producer. The API does not check blocking (spärr), as today's EI does not; the support service checks it when it releases clinical information.
 
@@ -43,7 +43,7 @@
 | Repository | Relation |
 |---|---|
 | [Inera-AB/ehds-brygga](https://github.com/Inera-AB/ehds-brygga) | Checks the engagement index before calling a care provider's system; the first consumer of use case 1 |
-| [Inera-AB/tjanstekatalog](https://github.com/Inera-AB/tjanstekatalog) | Holds the FHIR endpoints, their care providers and, through an extension on Endpoint, the roles (ActorDefinitions) they are connected with |
+| [Inera-AB/tjanstekatalog](https://github.com/Inera-AB/tjanstekatalog) | Holds the FHIR endpoints, their care providers and, through the `tk-endpoint-payload-actor` extension on `Endpoint.payload`, the roles (ActorDefinitions) they are connected with |
 
 ### IG artifacts
 

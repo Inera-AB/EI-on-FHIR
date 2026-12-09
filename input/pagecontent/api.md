@@ -27,7 +27,7 @@ Content-Type: application/fhir+json
   { "name": "careProvider", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VG01" } } ] }
 ```
 
-Flera värden för samma parameter kombineras med eller, och olika parametrar med och. Ett uppslag utan `service` ger alla pekare för patienten. Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
+Flera värden för samma parameter kombineras med eller, och olika parametrar med och. Ett uppslag utan `service` ger alla pekare för patienten. En konsument som vill hämta allt, som NPÖ, frågar sedan varje källa vad den har; se [Tjänster och aktörer](services-and-actors.html#tjänster-som-hämtar-allt). Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
 
 För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet `service` och `actor` till båda formerna, med den koppling som tjänstens IG publicerar. Pekarna behåller sin egen form i svaret. Se [Tjänster och aktörer](services-and-actors.html).
 
@@ -62,7 +62,7 @@ API:et kontrollerar:
 |---|---|
 | Källsystem | `sourceSystem` är det källsystem som klienten är registrerad för |
 | Endpoint | `endpoint` finns i tjänstekatalogen eller en federationsmedlemskatalog |
-| Roll | Endpointen är ansluten med rollen i `actor`, enligt extensionen för roller på Endpoint i katalogen. `actor` krävs när tjänstens IG har ActorDefinitions |
+| Roll | Endpointen är ansluten med rollen i `actor`, enligt extensionen `tk-endpoint-payload-actor` på `Endpoint.payload` i katalogen. `actor` krävs när tjänstens IG har ActorDefinitions |
 | Vårdgivare | Endpointens organisation hör till en vårdgivare i HSA. Vårdgivaren blir pekarens `careProvider` |
 {:.grid}
 

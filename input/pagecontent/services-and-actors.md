@@ -27,9 +27,34 @@ Med roller är det som står i pekaren samma sak som det endpointen ansluts med.
 - **I tjänstekatalogen,** som är centralt kurerad, ansluts endpointen med en eller flera roller efter en anslutningsprocess, till exempel test mot rollens CapabilityStatement.
 - **I en federationsmedlemskatalog** publicerar varje medlem sina endpoints och roller, och federationen ansvarar för vilka som är medlemmar och vad de får intyga.
 
-Endpoint i R5 har inget element för en ActorDefinition. Katalogen anger därför rollerna med en extension på Endpoint, med ActorDefinitionens canonical URL som värde och en förekomst per roll. Extensionen definieras i tjänstekatalogens IG. En federationsmedlemskatalog använder samma extension.
+Endpoint i R5 har inget element för en ActorDefinition. Tjänstekatalogen anger därför rollerna med extensionen [`tk-endpoint-payload-actor`](https://github.com/Inera-AB/tjanstekatalog/pull/20) på `Endpoint.payload`, bredvid den extension som anger IG:n, med en förekomst per roll. Värdet är rollens canonical URL med version (`url|version`). Indexet söker med katalogens sökparameter `actor` på Endpoint, där en URL utan version matchar alla versioner. En federationsmedlemskatalog använder samma extension.
 
 `$register` tar bara emot en pekare om endpointen har rollen i `actor` i katalogen, och det gäller också pekare som indexet hämtar genom prenumeration. Tas rollen bort från endpointen tar indexet bort endpointens pekare för rollen, och de syns som `removed` i ändringsflödet. En pekare betyder då både att källan har information om patienten och att den är ansluten för att lämna ut den.
+
+### Tjänster som hämtar allt
+
+Vissa konsumenter, som NPÖ och 1177 Journalen, vill hämta allt om en patient från varje källa som har något. För en sådan FHIR-tjänst behöver indexet inte veta vilka informationsmängder det finns information för hos patienten. Konsumenten behöver veta var det finns något om patienten, vilket pekaren säger, och att källan stöder tjänstens IG, vilket rollen säger. Pekaren har då en roll som täcker hela IG:n, och det blir en pekare per patient, källa och tjänst.
+
+Vad som finns för patienten frågar konsumenten källan om:
+
+| Sätt | Svarar på |
+|---|---|
+| Tjänstekatalogen: IG och roll på endpointen, och rollens CapabilityStatement | Vad källan kan lämna |
+| Capability discovery: endpointens CapabilityStatement (`/metadata`) | Vad just den källan stöder |
+| En riktad fråga: en `batch` med en sökning per resurstyp och `_summary=count` | Vad som finns för patienten, per resurstyp |
+{:.grid}
+
+```json
+{ "resourceType": "Bundle", "type": "batch", "entry": [
+  { "request": { "method": "GET", "url": "Condition?patient:identifier=http://electronichealth.se/identifier/personnummer|191212121212&_summary=count" } },
+  { "request": { "method": "GET", "url": "MedicationStatement?patient:identifier=http://electronichealth.se/identifier/personnummer|191212121212&_summary=count" } } ] }
+```
+
+Den riktade frågan är ett anrop per källa. Svaret har en `searchset` med `total` per sökning, och sökningarna ligger i anropets kropp, så patientens identitet hamnar inte i en URL. Källan prövar sin åtkomstkontroll också på den, så antalet avser det konsumenten får se.
+
+Indexet svarar alltså på var, och källan på vad. Pekaren ändras bara när källan får sin första eller förlorar sin sista information om patienten inom tjänsten, och indexet kan inte säga emot källan om vilka informationsmängder som har innehåll. Det är samma uppdelning som i eHM:s NDI: PDI anger vårdgivare och journalsystem per patient, och NTK vilka informationsmängder en endpoint stöder.
+
+En roll för en sådan tjänst ska kräva sökning per patient på alla resurstyper i IG:n, och `batch` med `_summary=count`. Flera roller behövs när källor stöder olika delar av IG:n, eller när konsumenter bara vill ha en informationsmängd som de flesta källor saknar.
 
 ### Tjänster med både tjänstekontrakt och FHIR-IG
 
@@ -88,6 +113,6 @@ Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en 
 }
 ```
 
-Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med rollen i extensionen för roller. En registrering med den rollen och den endpointen tas emot, se [Registrering: anrop](Parameters-RegisterRequest.html). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
+Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med rollen i `tk-endpoint-payload-actor`. En registrering med den rollen och den endpointen tas emot, se [Registrering: anrop](Parameters-RegisterRequest.html). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
 
 Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med `[flk]`. En stödtjänst som kan FHIR väljer den med `endpoint`.
