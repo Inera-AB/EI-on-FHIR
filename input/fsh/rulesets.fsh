@@ -46,9 +46,9 @@ RuleSet: PointerParts
 * insert Part(patient, out, 0, 1, Identifier)
 * part[=].documentation = "Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given."
 * insert Part(service, out, 1, 1, uri)
-* part[=].documentation = "Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version (url|version)."
+* part[=].documentation = "Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den."
 * insert Part(actor, out, 0, 1, uri)
-* part[=].documentation = "Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL med version (url|version) för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions."
+* part[=].documentation = "Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions."
 * insert Part(endpoint, out, 0, 1, url)
 * part[=].documentation = "FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR."
 * insert Part(logicalAddress, out, 0, 1, Identifier)

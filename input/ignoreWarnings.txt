@@ -23,5 +23,5 @@ Ingen definition kunde hittas för URL-värdet 'http://electronichealth.se/ident
 Ingen definition kunde hittas för URL-värdet 'urn:oid:1.2.752.29.4.19'
 Ingen definition kunde hittas för URL-värdet 'riv:clinicalprocess:healthcond:description'
 Ingen definition kunde hittas för URL-värdet 'voo'
-Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0'
-Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter|0.1.0'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter'

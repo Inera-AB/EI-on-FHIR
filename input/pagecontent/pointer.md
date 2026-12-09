@@ -7,8 +7,8 @@ Pekaren är ingen resurs. Den är en parameter `pointer` med delar (`part`) i op
 | Fält | Typ | Från EI | Från registret |
 |---|---|---|---|
 | `patient` | Identifier | registeredResidentIdentification | Producentens registrering |
-| `service` | uri | serviceDomain, till exempel `riv:clinicalprocess:healthcond:description` | Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version |
-| `actor` | uri | categorization: vilket kontrakt källan stöder inom domänen | Canonical URL med version för den ActorDefinition i tjänstens IG som endpointen är ansluten med |
+| `service` | uri | serviceDomain, till exempel `riv:clinicalprocess:healthcond:description` | Tjänstens IG: ImplementationGuide-resursens canonical URL, som i tjänstekatalogen men utan version |
+| `actor` | uri | categorization: vilket kontrakt källan stöder inom domänen | Canonical URL, utan version, för den ActorDefinition i tjänstens IG som endpointen är ansluten med |
 | `endpoint` | url | – | Endpointens bas-URL i tjänstekatalogen |
 | `logicalAddress` | Identifier | logicalAddress | – |
 | `careProvider` | Identifier | Härledd, se nedan | Endpointens vårdgivare i tjänstekatalogen |
@@ -22,7 +22,9 @@ I ändringsflödet har pekaren dessutom `change`, med koden `added` eller `remov
 
 ### Versioner
 
-Från registret anges `service` och `actor` som i tjänstekatalogen: ImplementationGuide-resursens respektive ActorDefinitionens canonical URL med version (`url|version`), till exempel `https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0`. Indexet kontrollerar dem mot endpointens extensioner `tk-endpoint-payload-profile` och `tk-endpoint-payload-actor` i katalogen. En pekare identifieras utan version, så när producenten registrerar samma pekare med en ny version ersätts den gamla. I ett uppslag matchar en URL utan version alla versioner, och `url|version` bara den versionen.
+Från registret anges `service` och `actor` med ImplementationGuide-resursens respektive ActorDefinitionens canonical URL, som i tjänstekatalogen men utan version, till exempel `https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter`. Version hålls utanför indexet: uppdaterar en region sin implementation till en nyare version av IG:n ändras bara endpointens uppgifter i tjänstekatalogen, och regionens pekare behåller sin identitet. Vilka versioner en endpoint stöder får konsumenten från katalogen eller från endpointens CapabilityStatement. Indexet kontrollerar en registrering mot endpointens extensioner `tk-endpoint-payload-profile` och `tk-endpoint-payload-actor`, där en URL utan version matchar alla versioner.
+
+En tjänst kan ha tjänstespecifika skäl att ta med version, till exempel att ny information inte nås via en äldre version, eller tvärtom. Då anger tjänstens IG det, och pekarna har `url|version`. Version ingår då i pekarens identitet, och indexet kontrollerar att endpointen stöder just den versionen. I ett uppslag jämförs URL:en utan version, och anger uppslaget en version utesluts bara pekare med en annan version.
 
 ### Platsen avgör protokollet
 

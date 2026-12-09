@@ -27,7 +27,7 @@ Content-Type: application/fhir+json
   { "name": "careProvider", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VG01" } } ] }
 ```
 
-Flera värden för samma parameter kombineras med eller, och olika parametrar med och. En URL utan version i `service` eller `actor` matchar alla versioner, och `url|version` bara den versionen. Ett uppslag utan `service` ger alla pekare för patienten. En konsument som vill hämta allt, som NPÖ, frågar sedan varje källa vad den har; se [Tjänster och aktörer](services-and-actors.html#tjänster-som-hämtar-allt). Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
+Flera värden för samma parameter kombineras med eller, och olika parametrar med och. `service` och `actor` jämförs utan version. Anger uppslaget en version utesluts bara pekare med en annan version; se [Pekaren](pointer.html#versioner). Ett uppslag utan `service` ger alla pekare för patienten. En konsument som vill hämta allt, som NPÖ, frågar sedan varje källa vad den har; se [Tjänster och aktörer](services-and-actors.html#tjänster-som-hämtar-allt). Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
 
 För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet `service` och `actor` till båda formerna, med den koppling som tjänstens IG publicerar. Pekarna behåller sin egen form i svaret. Se [Tjänster och aktörer](services-and-actors.html).
 
@@ -54,7 +54,7 @@ Se exemplen [Ändringsflöde: anrop](Parameters-ChangesRequest.html) och [Ändri
 
 ### Registrering: $register
 
-En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst. `service` och `actor` anges som i tjänstekatalogen, med canonical URL och version (`url|version`). En pekare i registret identifieras av `patient`, `service` och `actor` utan version, och `endpoint`: finns den redan uppdateras den, också till en ny version, annars skapas den. Svaret är pekaren som den sparats, med vårdgivaren.
+En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst. `service` och `actor` anges med canonical URL utan version, utom när tjänstens IG kräver version. En pekare i registret identifieras av `patient`, `service`, `actor` och `endpoint`: finns den redan uppdateras den, annars skapas den. När endpointen går över till en nyare version av IG:n behöver pekarna inte registreras om. Svaret är pekaren som den sparats, med vårdgivaren.
 
 API:et kontrollerar:
 
@@ -62,7 +62,7 @@ API:et kontrollerar:
 |---|---|
 | Källsystem | `sourceSystem` är det källsystem som klienten är registrerad för |
 | Endpoint | `endpoint` finns i tjänstekatalogen eller en federationsmedlemskatalog |
-| Tjänst | Endpointen stöder IG:n i `service`, enligt extensionen `tk-endpoint-payload-profile` på `Endpoint.payload` |
+| Tjänst | Endpointen stöder IG:n i `service`, i någon version eller i den version som anges, enligt extensionen `tk-endpoint-payload-profile` på `Endpoint.payload` |
 | Roll | Endpointen är ansluten med rollen i `actor`, enligt extensionen `tk-endpoint-payload-actor` på `Endpoint.payload` i katalogen. `actor` krävs när tjänstens IG har ActorDefinitions |
 | Vårdgivare | Endpointens organisation hör till en vårdgivare i HSA. Vårdgivaren blir pekarens `careProvider` |
 {:.grid}

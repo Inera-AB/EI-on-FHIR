@@ -36,8 +36,8 @@ RuleSet: ExPointerFromEI(careProvider)
 
 // The pointer from the register: the same source system implements Fasta kontakter's IG.
 RuleSet: ExPointerFromRegister
-* insert ExUri(service, https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0)
-* insert ExUri(actor, https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter|0.1.0)
+* insert ExUri(service, https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter)
+* insert ExUri(actor, https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter)
 * part[+].name = "endpoint"
 * part[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 * insert ExHsa(careProvider, SE0000000000-VG01)
@@ -112,9 +112,9 @@ Usage: #example
 * parameter[=].valueIdentifier.system = $personnummer
 * parameter[=].valueIdentifier.value = "191212121212"
 * parameter[+].name = "service"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
 * parameter[+].name = "actor"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter|0.1.0"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
 * parameter[+].name = "endpoint"
 * parameter[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 * parameter[+].name = "sourceSystem"
@@ -142,9 +142,9 @@ Usage: #example
 * parameter[=].valueIdentifier.system = $personnummer
 * parameter[=].valueIdentifier.value = "191212121212"
 * parameter[+].name = "service"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
 * parameter[+].name = "actor"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter|0.1.0"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
 * parameter[+].name = "endpoint"
 * parameter[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 
