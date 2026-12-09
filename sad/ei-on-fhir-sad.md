@@ -146,7 +146,49 @@ Ett svar på ett uppslag:
     { "name": "lastUpdated", "valueInstant": "2026-11-02T14:30:00+01:00" } ] } ] }
 ```
 
-## 7. API
+## 7. Tjänster med både tjänstekontrakt och FHIR-IG
+
+För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och tjänstens FHIR-IG, och en vårdgivare kan ha källor av båda slagen. Då finns pekare för samma tjänst från två håll. Från EI anger pekaren tjänstedomänen i `service` och categorization i `actor`. Från registret anger den IG:ns canonical URI i `service` och en ActorDefinition i `actor`. Kopplingen mellan de två formerna behövs av två skäl:
+
+- **Samma svar oavsett väg.** En stödtjänst som avgränsar ett uppslag till en tjänst eller ett kontrakt ska få pekarna från både EI och registret. Indexet översätter därför `service` och `actor` i uppslaget till båda formerna. Pekarna behåller sin egen form i svaret.
+- **Samma källa känns igen.** En källa med båda gränssnitten har två pekare (D13). De går bara att se som samma källa om EI:s categorization och registrets ActorDefinition anger samma kontrakt.
+
+Synken till PDI påverkas inte, eftersom den bara aggregerar per vårdgivare och källsystem.
+
+**Ansvar.** Tjänsteägaren publicerar kopplingen i tjänstens IG. Indexet förvaltar ingen egen mappning, utan läser in den när IG:n publiceras eller ändras.
+
+**Uttryck.** Tjänstens IG innehåller:
+
+1. En ActorDefinition för varje kontrakt som en källa kan stödja. Tjänsten väljer granularitet: en per profil, eller en per roll när profilerna hör ihop och en källa alltid stöder dem tillsammans.
+2. En ConceptMap från tjänstedomänens categorization-koder till ActorDefinitionernas canonical URI:er. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en ActorDefinition för en roll täcker flera koder.
+3. Vilken tjänstedomän IG:n motsvarar, så att indexet kan översätta mellan tjänstedomänen och IG:ns canonical URI.
+
+**Krav.** En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad. En tjänst som bara finns som FHIR-IG behöver ActorDefinitions men ingen ConceptMap.
+
+### Exempel: Fasta kontakter
+
+Exemplet är illustrativt. Tjänstens kontrakt, koder och URI:er är inte fastställda, och värden inom hakparentes är platshållare. Antag att Fasta kontakter omfattar patientens fasta läkarkontakt och fasta vårdkontakt, och finns både som tjänstedomän med två tjänstekontrakt och som en FHIR-IG.
+
+| Tjänstekontrakt | categorization i EI | ActorDefinition, en per profil | ActorDefinition, en per roll |
+|---|---|---|---|
+| `Get[FastLakarkontakt]` | `[flk]` | `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fast-lakarkontakt]` | `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]` |
+| `Get[FastVardkontakt]` | `[fvk]` | `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fast-vardkontakt]` | Samma som ovan |
+
+Med en ActorDefinition per profil mappas varje kod `equivalent` till sin egen. Med en per roll, som passar om en källa alltid lämnar båda kontakterna, mappas båda koderna `source-is-narrower-than-target` till samma.
+
+En vårdgivare har ett källsystem som svarar både på tjänstekontraktet och på IG:n. Indexet har då två pekare för patientens fasta läkarkontakt:
+
+| Fält | Från EI | Från registret |
+|---|---|---|
+| `service` | `[riv:…:fasta-kontakter]` | `https://fhir.inera.se/ig/[fasta-kontakter]` |
+| `actor` | `[flk]` | `…/ActorDefinition/[kalla-fast-lakarkontakt]` |
+| Plats | `logicalAddress` SE0000000000-VE02 | `endpoint` https://fhir.vg01.example.org/fhir |
+| `careProvider` | SE0000000000-VG01, härledd ur den logiska adressen | SE0000000000-VG01, från tjänstekatalogen |
+| `sourceSystem` | SE0000000000-SYS1 | SE0000000000-SYS1 |
+
+Med kopplingen ser indexet att båda gäller samma tjänst, kontrakt, vårdgivare och källsystem. Ett uppslag med IG:ns URI och ActorDefinitionen för fast läkarkontakt ger båda pekarna, och en stödtjänst som kan FHIR väljer den med `endpoint`. Utan kopplingen ger samma uppslag bara registrets pekare, och en stödtjänst som frågar med tjänstedomänen får bara EI:s.
+
+## 8. API
 
 | Operation | Anrop | Användningsfall | Indata | Utdata |
 |---|---|---|---|---|
@@ -160,7 +202,7 @@ Ett svar på ett uppslag:
 - **Från FHIR-producenter som stöder prenumeration** kan indexet i stället fylla registret själv, genom att prenumerera på tjänstens topic hos producentens endpoint. Det ger samma pekare som `$register`.
 - **Uppslag utan `service`** ger alla pekare för patienten. Det passar konsumenter som NPÖ och 1177 Journalen, som vill hämta allt om en patient.
 
-## 8. Byggblock
+## 9. Byggblock
 
 ```mermaid
 flowchart TB
@@ -197,7 +239,7 @@ flowchart TB
 | Operations-API | `$locate`, `$changes`, `$register` och `$unregister`, och CapabilityStatement och OpenAPI-beskrivning |
 | Åtkomst och logg | Validerar token, avgör klientroll och loggar varje anrop |
 | Tupelbyggare | Gör om en EI-post eller en registrering till en pekare: OID till URI, tidsstämplar med tidszon |
-| Vårdgivarhärledning | Bestämmer vårdgivaren för varje pekare, sparar den och gör om härledningen när HSA ändras. Se avsnitt 10 |
+| Vårdgivarhärledning | Bestämmer vårdgivaren för varje pekare, sparar den och gör om härledningen när HSA ändras. Se avsnitt 11 |
 | EI-läsadapter | Frågar EI:s databas eller en läsreplika. Uppslagen motsvarar FindContent, plus läsning per uppdateringstid för ändringsflödet |
 | Ändringsflöde | Håller en löpande ordning över tillkomna och borttagna pekare från EI och registret, med en cursor per klient |
 | Borttagslogg | Nytt i EI: sparar varje borttagen post med tidpunkt och rensar efter lagringstiden |
@@ -206,7 +248,7 @@ flowchart TB
 
 Synktjänsten är en egen komponent med tre delar: en läsare som håller reda på sin cursor i ändringsflödet, en aggregering per patient, vårdgivare och källsystem med eget tillstånd, och en klient mot eHM:s patientindex. Organisationsnumret hämtar den från vårdgivarens post i HSA eller tjänstekatalogen.
 
-## 9. Körtidsvy
+## 10. Körtidsvy
 
 ### Användningsfall 1: EHDS-bryggan kontrollerar att det finns information
 
@@ -271,7 +313,7 @@ sequenceDiagram
 
 När samma källa också har en EI-post för samma patient, tjänst, aktör och vårdgivare finns två pekare, en med `logicalAddress` och en med `endpoint`. En stödtjänst som kan FHIR väljer den med `endpoint` och hoppar över RIV-TA-anropet. Synken slår ihop dem till en uppgift i patientindexet.
 
-## 10. Härledning av vårdgivare
+## 11. Härledning av vårdgivare
 
 Indexet bestämmer vårdgivaren för varje pekare när den läses in, i den här ordningen:
 
@@ -284,11 +326,11 @@ Går vårdgivaren inte att bestämma saknar pekaren `careProvider`. Den syns än
 
 HSA ändras när verksamheter omorganiseras. Indexet gör därför om härledningen när en organisation byter plats i HSA, och med jämna mellanrum för alla pekare. En pekare som får en ny vårdgivare syns i ändringsflödet som borttagen med den gamla och tillkommen med den nya, så att patientindexet flyttar uppgiften.
 
-## 11. Driftsättning
+## 12. Driftsättning
 
 EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och exponeras bara internt via samverkansinfrastrukturens API-gateway. Registret för FHIR-producenter och de härledda vårdgivarna lagras i en egen databas i samma miljö. Fullständiga hämtningar ur ändringsflödet körs mot en läsreplika om en sådan finns, så att de inte belastar EI:s skrivningar. Synktjänsten driftas för sig.
 
-## 12. Tvärgående aspekter
+## 13. Tvärgående aspekter
 
 | Aspekt | Lösning |
 |---|---|
@@ -301,7 +343,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | Fel | `OperationOutcome` med statuskod. `503` när EI inte svarar |
 | Kapacitet | Sidindelning i `$changes` och i stora uppslag. Gräns för anrop per klient, med `429` |
 
-## 13. Arkitekturbeslut
+## 14. Arkitekturbeslut
 
 | Id | Beslut | Alternativ | Skäl |
 |---|---|---|---|
@@ -317,20 +359,20 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | D10 | SMART Backend Services med tre klientroller | Bara klientcertifikat | Samma mönster som EHDS-bryggan, och behörigheter kan uttryckas per klient |
 | D11 | FHIR-producenter registrerar i ett eget register, med `$register` eller genom att indexet prenumererar hos dem | Översätta registreringar till Update i EI | En post i EI ska gå att anropa med RIV-TA, och en källa som bara har FHIR kan inte det. Registret kräver ingen ändring i EI |
 | D12 | Platsen avgör protokollet: `endpoint` för FHIR, `logicalAddress` för RIV-TA | Ett eget fält för protokollet | Ett fält mindre, och ingen risk att plats och protokoll säger emot varandra |
-| D13 | En källa med båda gränssnitten har två pekare, som matchas på patient, tjänst, aktör och vårdgivare | Slå ihop till en pekare med två platser | Ingen samordning mellan EI och registret vid skrivning. Med härledd vårdgivare behöver producenten inte ange samma logiska adress som i EI |
+| D13 | En källa med båda gränssnitten har två pekare, som matchas på patient, tjänst, aktör och vårdgivare, via tjänstens koppling mellan EI och IG (avsnitt 7) | Slå ihop till en pekare med två platser | Ingen samordning mellan EI och registret vid skrivning. Med härledd vårdgivare behöver producenten inte ange samma logiska adress som i EI |
 | D14 | Indexet härleder vårdgivaren när pekaren läses in, och gör om det när HSA ändras | Varje konsument går uppåt i HSA själv | Görs en gång och lika för alla. EHDS-bryggan kan avgränsa på vårdgivare, och synken får vårdgivaren direkt |
 | D15 | Pekaren anger tjänst (`service`) och aktör (`actor`). För FHIR är tjänsten IG:ns canonical URI och aktören en ActorDefinition i IG:n | Bara tjänst; profil eller resurstyp i stället för ActorDefinition | EI:s categorization anger vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis, och utan den kan en stödtjänst inte avgöra om källan har något för just det kontraktet. ActorDefinition är FHIR:s sätt att uttrycka vad ett system åtar sig i en IG, och tjänsten väljer själv om den har en per profil eller grupperar profiler i roller. Endpointens CapabilityStatement kan ange samma ActorDefinition, så att pekaren och endpointens förmåga går att stämma av mot varandra |
 
-## 14. Risker och öppna frågor
+## 15. Risker och öppna frågor
 
 | Risk eller fråga | Konsekvens | Hantering |
 |---|---|---|
 | EI:s förvaltning kan inte ge läsåtkomst till databasen eller bygga borttagsloggen | D2 och D5 faller | Stäm av tidigt. Reservlösning: egen kopia via ProcessNotification, efter beslut om lagring |
 | Fullständig hämtning ur ändringsflödet är stor | Grundladdning och avstämning belastar EI och tar lång tid | Läsreplika, hämtning nattetid. Utred om en asynkron variant behövs |
 | Härledningen av vårdgivare: finns ett attribut i HSA för ansvarig vårdgivare, eller krävs att man går uppåt i trädet? | Påverkar hur vårdgivarhärledningen byggs och hur snabbt den kan göras om | Stäm av med HSA:s förvaltning |
-| Omorganisationer i HSA | Pekare med inaktuell vårdgivare, och fel i patientindexet | Gör om härledningen vid ändringar i HSA och periodiskt (avsnitt 10) |
+| Omorganisationer i HSA | Pekare med inaktuell vårdgivare, och fel i patientindexet | Gör om härledningen vid ändringar i HSA och periodiskt (avsnitt 11) |
 | Pekare där varken dataController eller logisk adress leder till en vårdgivare | Synken kan inte rapportera dem, och de syns inte i uppslag per vårdgivare | Register över källsystem, kö för manuell hantering, mät andelen |
-| Mappning mellan EI:s categorization och ActorDefinition för tjänster som finns både som tjänstekontrakt och som FHIR-IG | Pekare från EI och registret för samma kontrakt går inte att jämföra, och en källa med båda gränssnitten syns inte som samma källa | Varje tjänst, till exempel Fasta kontakter, publicerar i sin IG vilken ActorDefinition som motsvarar vilken categorization |
+| Mappning mellan EI:s categorization och ActorDefinition för tjänster som finns både som tjänstekontrakt och som FHIR-IG | Pekare från EI och registret för samma kontrakt går inte att jämföra, och en källa med båda gränssnitten syns inte som samma källa | Krav på tjänstens IG enligt avsnitt 7: ActorDefinitions och en ConceptMap från categorization, publicerade innan registret tas i drift för tjänsten |
 | Vårdgivarnas uppdrag för synken saknas | Användningsfall 2 kan inte tas i drift | Uppdraget utreds parallellt, och eHM:s sekretesskydd kontrolleras |
 | eHM:s API är inte specificerat | Synktjänstens klient kan inte byggas färdigt | Bygg läsning och aggregering först |
 | EURIDICE och utkastet till EHDS:s formatakt bygger på FHIR R4 och IHE MHD | Konsumenter enligt EURIDICE kan inte fråga indexet direkt | Vy med `DocumentReference` om behovet uppstår (D3) |
@@ -338,7 +380,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | En källa som byter till FHIR slutar med Update innan den registrerar i registret | Engagemangen syns inte under bytet | Rutin vid byte: registrera i registret först |
 | Vårdgivarnas FHIR-endpoints finns inte i tjänstekatalogen | Registreringar avvisas | Stäm av hur endpoints för tjänster som Fasta kontakter registreras |
 
-## 15. Referenser
+## 16. Referenser
 
 - IG:n i detta repo: `input/` och `sushi-config.yaml` (beskriver ännu den tidigare modellen)
 - [EHDS-bryggans IG](https://github.com/Inera-AB/EHDS-brygga), sidan Arkitektur
