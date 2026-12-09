@@ -1,0 +1,746 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EI-on-FHIR pekar-API",
+    "version": "0.1.0",
+    "description": "Pekar-API ovanpå engagemangsindex. Fyra operationer på systemnivå, alla med POST. Anrop och svar är FHIR Parameters: en lista med namn och värden, där en pekare är en parameter med delar (part). Implementation Guide: https://fhir.inera.se/ig/engagementindex/"
+  },
+  "servers": [
+    {
+      "url": "https://ei.example.org/fhir",
+      "description": "Exempel"
+    }
+  ],
+  "paths": {
+    "/$locate": {
+      "post": {
+        "operationId": "locate",
+        "summary": "Uppslag",
+        "description": "Slår upp var det finns information om en patient, avgränsat till tjänst, aktör och vårdgivare.\n\nKlientroller: stödtjänst, synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-locate.html",
+        "security": [
+          {
+            "smartBackendServices": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Parameters"
+              },
+              "example": {
+                "resourceType": "Parameters",
+                "parameter": [
+                  {
+                    "name": "patient",
+                    "valueIdentifier": {
+                      "system": "http://electronichealth.se/identifier/personnummer",
+                      "value": "191212121212"
+                    }
+                  },
+                  {
+                    "name": "careProvider",
+                    "valueIdentifier": {
+                      "system": "urn:oid:1.2.752.29.4.19",
+                      "value": "SE0000000000-VG01"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parameters",
+            "content": {
+              "application/fhir+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parameters"
+                },
+                "example": {
+                  "resourceType": "Parameters",
+                  "parameter": [
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "service",
+                          "valueUri": "riv:clinicalprocess:healthcond:description"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "voo"
+                        },
+                        {
+                          "name": "logicalAddress",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VE02"
+                          }
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG01"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-02T14:30:00+01:00"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "service",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                        },
+                        {
+                          "name": "endpoint",
+                          "valueUrl": "https://fhir.vg01.example.org/fhir"
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG01"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-12T09:40:00+01:00"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/$changes": {
+      "post": {
+        "operationId": "changes",
+        "summary": "Ändringsflöde",
+        "description": "Alla pekare, och därefter tillkomna och borttagna pekare sedan en cursor.\n\nKlientroller: synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-changes.html",
+        "security": [
+          {
+            "smartBackendServices": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Parameters"
+              },
+              "example": {
+                "resourceType": "Parameters",
+                "parameter": [
+                  {
+                    "name": "cursor",
+                    "valueString": "c-000184467"
+                  },
+                  {
+                    "name": "count",
+                    "valueInteger": 500
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parameters",
+            "content": {
+              "application/fhir+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parameters"
+                },
+                "example": {
+                  "resourceType": "Parameters",
+                  "parameter": [
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "change",
+                          "valueCode": "removed"
+                        },
+                        {
+                          "name": "patient",
+                          "valueIdentifier": {
+                            "system": "http://electronichealth.se/identifier/personnummer",
+                            "value": "191212121212"
+                          }
+                        },
+                        {
+                          "name": "service",
+                          "valueUri": "riv:clinicalprocess:healthcond:description"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "voo"
+                        },
+                        {
+                          "name": "logicalAddress",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VE02"
+                          }
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG01"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-02T14:30:00+01:00"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "change",
+                          "valueCode": "added"
+                        },
+                        {
+                          "name": "patient",
+                          "valueIdentifier": {
+                            "system": "http://electronichealth.se/identifier/personnummer",
+                            "value": "191212121212"
+                          }
+                        },
+                        {
+                          "name": "service",
+                          "valueUri": "riv:clinicalprocess:healthcond:description"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "voo"
+                        },
+                        {
+                          "name": "logicalAddress",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VE02"
+                          }
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG02"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-02T14:30:00+01:00"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "change",
+                          "valueCode": "added"
+                        },
+                        {
+                          "name": "patient",
+                          "valueIdentifier": {
+                            "system": "http://electronichealth.se/identifier/personnummer",
+                            "value": "191212121212"
+                          }
+                        },
+                        {
+                          "name": "service",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                        },
+                        {
+                          "name": "endpoint",
+                          "valueUrl": "https://fhir.vg01.example.org/fhir"
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG01"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-12T09:40:00+01:00"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "cursor",
+                      "valueString": "c-000184470"
+                    },
+                    {
+                      "name": "more",
+                      "valueBoolean": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "410": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/$register": {
+      "post": {
+        "operationId": "register",
+        "summary": "Registrering",
+        "description": "En FHIR-producent registrerar eller uppdaterar en pekare i registret.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-register.html",
+        "security": [
+          {
+            "smartBackendServices": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Parameters"
+              },
+              "example": {
+                "resourceType": "Parameters",
+                "parameter": [
+                  {
+                    "name": "patient",
+                    "valueIdentifier": {
+                      "system": "http://electronichealth.se/identifier/personnummer",
+                      "value": "191212121212"
+                    }
+                  },
+                  {
+                    "name": "service",
+                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                  },
+                  {
+                    "name": "actor",
+                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                  },
+                  {
+                    "name": "endpoint",
+                    "valueUrl": "https://fhir.vg01.example.org/fhir"
+                  },
+                  {
+                    "name": "sourceSystem",
+                    "valueIdentifier": {
+                      "system": "urn:oid:1.2.752.29.4.19",
+                      "value": "SE0000000000-SYS1"
+                    }
+                  },
+                  {
+                    "name": "lastUpdated",
+                    "valueInstant": "2026-11-12T09:40:00+01:00"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parameters",
+            "content": {
+              "application/fhir+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parameters"
+                },
+                "example": {
+                  "resourceType": "Parameters",
+                  "parameter": [
+                    {
+                      "name": "pointer",
+                      "part": [
+                        {
+                          "name": "patient",
+                          "valueIdentifier": {
+                            "system": "http://electronichealth.se/identifier/personnummer",
+                            "value": "191212121212"
+                          }
+                        },
+                        {
+                          "name": "service",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                        },
+                        {
+                          "name": "actor",
+                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                        },
+                        {
+                          "name": "endpoint",
+                          "valueUrl": "https://fhir.vg01.example.org/fhir"
+                        },
+                        {
+                          "name": "careProvider",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-VG01"
+                          }
+                        },
+                        {
+                          "name": "sourceSystem",
+                          "valueIdentifier": {
+                            "system": "urn:oid:1.2.752.29.4.19",
+                            "value": "SE0000000000-SYS1"
+                          }
+                        },
+                        {
+                          "name": "lastUpdated",
+                          "valueInstant": "2026-11-12T09:40:00+01:00"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/$unregister": {
+      "post": {
+        "operationId": "unregister",
+        "summary": "Avregistrering",
+        "description": "En FHIR-producent tar bort en pekare ur registret.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-unregister.html",
+        "security": [
+          {
+            "smartBackendServices": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Parameters"
+              },
+              "example": {
+                "resourceType": "Parameters",
+                "parameter": [
+                  {
+                    "name": "patient",
+                    "valueIdentifier": {
+                      "system": "http://electronichealth.se/identifier/personnummer",
+                      "value": "191212121212"
+                    }
+                  },
+                  {
+                    "name": "service",
+                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                  },
+                  {
+                    "name": "actor",
+                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                  },
+                  {
+                    "name": "endpoint",
+                    "valueUrl": "https://fhir.vg01.example.org/fhir"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parameters",
+            "content": {
+              "application/fhir+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parameters"
+                },
+                "example": {
+                  "resourceType": "Parameters",
+                  "parameter": [
+                    {
+                      "name": "removed",
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "smartBackendServices": {
+        "type": "oauth2",
+        "description": "SMART Backend Services: klienten autentiserar sig med en signerad JWT (private_key_jwt) och får en åtkomsttoken med systembehörigheter.",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://auth.example.org/token",
+            "scopes": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Fel, med en OperationOutcome",
+        "content": {
+          "application/fhir+json": {
+            "schema": {
+              "$ref": "#/components/schemas/OperationOutcome"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Parameters": {
+        "type": "object",
+        "required": [
+          "resourceType"
+        ],
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "enum": [
+              "Parameters"
+            ]
+          },
+          "parameter": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Parameter"
+            }
+          }
+        }
+      },
+      "Parameter": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "description": "Ett namn och ett värde, eller delar (part). Vilka namn och värdetyper som gäller står i operationens OperationDefinition.",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "valueUri": {
+            "type": "string"
+          },
+          "valueUrl": {
+            "type": "string"
+          },
+          "valueString": {
+            "type": "string"
+          },
+          "valueCode": {
+            "type": "string"
+          },
+          "valueInstant": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "valueInteger": {
+            "type": "integer"
+          },
+          "valueBoolean": {
+            "type": "boolean"
+          },
+          "valueIdentifier": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "part": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Parameter"
+            }
+          }
+        }
+      },
+      "Identifier": {
+        "type": "object",
+        "required": [
+          "system",
+          "value"
+        ],
+        "properties": {
+          "system": {
+            "type": "string",
+            "description": "urn:oid:1.2.752.29.4.19 för HSA-id; http://electronichealth.se/identifier/personnummer eller http://electronichealth.se/identifier/samordningsnummer för patienten"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "OperationOutcome": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "enum": [
+              "OperationOutcome"
+            ]
+          },
+          "issue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "severity",
+                "code"
+              ],
+              "properties": {
+                "severity": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "diagnostics": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

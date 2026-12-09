@@ -5,7 +5,7 @@
 [![FHIR R5](https://img.shields.io/badge/FHIR-R5-blue)](https://hl7.org/fhir/R5/)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 
-**EI-on-FHIR covers what EHDS-bryggan, the sync to eHM's patient index and FHIR producers such as Fasta kontakter need.** It defines a FHIR R5 API on top of today's national engagement index (EI), modelled on NHS England's National Record Locator, with its own register for sources that implement a service's FHIR IG instead of the RIV-TA contract. The earlier, broader vision for a FHIR-based index (FHIR R5, several population methods, per-user access control and legal analysis) is kept on the branch [`arkiv/fhir-ei-vision`](https://github.com/Inera-AB/EI-on-FHIR/tree/arkiv/fhir-ei-vision) and is not part of this IG. The architecture document and the IG are written in Swedish.
+**EI-on-FHIR covers what EHDS-bryggan, the sync to eHM's patient index and FHIR producers such as Fasta kontakter need.** It defines a small FHIR R5 pointer API on top of today's national engagement index (EI), modelled on what NHS England's National Record Locator does but not on how it expresses it, with its own register for sources that implement a service's FHIR IG instead of the RIV-TA contract. The earlier, broader vision for a FHIR-based index (FHIR R5, several population methods, per-user access control and legal analysis) is kept on the branch [`arkiv/fhir-ei-vision`](https://github.com/Inera-AB/EI-on-FHIR/tree/arkiv/fhir-ei-vision) and is not part of this IG. The architecture document and the IG are written in Swedish.
 
 | | |
 |---|---|
@@ -16,9 +16,9 @@
 
 ### Use cases
 
-1. **Support services find where information is.** Inera's internal support services in the new interoperability infrastructure, such as EHDS-bryggan, search a patient's engagement entries before calling a source system. This corresponds to FindContent.
-2. **Sync to eHM's patient index.** A sync service reads all entries and all changes through the API and populates eHM's patient index on behalf of care providers, from the data already in EI.
-3. **FHIR producers register engagements.** A source that implements a service's FHIR IG instead of the RIV-TA contract, for example Fasta kontakter, registers its entries in EI-on-FHIR's own register, so that they appear alongside the entries from EI.
+1. **Support services find where information is.** Inera's internal support services in the new interoperability infrastructure, such as EHDS-bryggan, look up a patient's pointers with `$locate` before calling a source. This corresponds to FindContent.
+2. **Sync to eHM's patient index.** A sync service reads all pointers and then all changes with `$changes`, and populates eHM's patient index (PDI) on behalf of care providers, from the data already in EI.
+3. **FHIR producers register engagements.** A source that implements a service's FHIR IG instead of the RIV-TA contract, for example Fasta kontakter, registers its pointers with `$register` and `$unregister` in EI-on-FHIR's own register, so that they appear alongside the pointers from EI.
 
 ### What is in this repository
 
@@ -31,11 +31,11 @@
 ### Design in brief
 
 - **A read interface in the national EI, not a new service with its own copy.** The API reads EI's database or a read replica, so there is no copy of EI to keep in sync.
-- **Its own register for FHIR producers**, written with conditional update and delete as in NRL's producer API. Searches and exports return entries from EI and the register together.
-- **Each entry says how to fetch the information:** `content.profile` (as a Coding) is `riv-ta` (logical address via the service platform) or `fhir` (endpoint URL). A source with both interfaces has two entries, matched on patient, service domain and logical address; a FHIR-capable consumer picks the FHIR one.
-- **One `DocumentReference` per EI entry**, profiled as `IneraEngagement`, with no merging. Fields without a DocumentReference element are extensions: logical address, source system, owner and most recent content.
-- **Search like NRL:** `subject:identifier` and `type`, plus `logical-address` to narrow to one care provider. A search without a patient is allowed only for the sync client.
-- **Sync with standard FHIR:** Bulk Data `$export` for the initial load and reconciliation, `_lastUpdated` for incremental changes. Deleted entries appear with status `superseded` for a retention period.
+- **A pointer API, not documents.** A pointer is a short tuple: patient, service, actor, endpoint or logical address, care provider, source system and last updated. Four system-level operations, `$locate`, `$changes`, `$register` and `$unregister`, take and return `Parameters`. All use POST, so the patient's identity never appears in a URL. An OpenAPI description serves clients without FHIR tooling.
+- **The location decides the protocol:** a pointer with `endpoint` is fetched with FHIR, one with `logicalAddress` with RIV-TA via the service platform.
+- **The index derives the care provider** for every pointer, from the service catalog, EI's dataController, the logical address walked up the HSA tree, or a source-system register, and redoes it when HSA changes.
+- **Service and actor.** From EI, the service domain and the categorization; from the register, the service's IG and an ActorDefinition, both as canonical URLs as in the service catalog, but without version: a region that upgrades its implementation keeps its pointers, and the catalog tracks which versions an endpoint supports. A service that exists both as a contract and as an IG publishes a ConceptMap between them. A FHIR-only service describes composite roles, and the index verifies that the endpoint is connected with the role through the `tk-endpoint-payload-actor` extension on `Endpoint.payload` in the service catalog. A service whose consumers fetch everything, such as NPÖ, needs only one role for its whole IG: the index says where, and the consumer asks the source what it has.
+- **A change feed with a cursor** for the sync, where deleted pointers appear as `removed` through a deletion log in EI.
 - **System clients only**, with SMART Backend Services and three client roles: support service, sync service and producer. The API does not check blocking (spärr), as today's EI does not; the support service checks it when it releases clinical information.
 
 ### Related repositories
@@ -43,20 +43,17 @@
 | Repository | Relation |
 |---|---|
 | [Inera-AB/ehds-brygga](https://github.com/Inera-AB/ehds-brygga) | Checks the engagement index before calling a care provider's system; the first consumer of use case 1 |
-| [Inera-AB/tjanstekatalog](https://github.com/Inera-AB/tjanstekatalog) | Its organisations' HSA-ids are the logical addresses; the sync service looks up care providers there |
+| [Inera-AB/tjanstekatalog](https://github.com/Inera-AB/tjanstekatalog) | Holds the FHIR endpoints, their care providers and, through the `tk-endpoint-payload-actor` extension on `Endpoint.payload`, the roles (ActorDefinitions) they are connected with |
 
 ### IG artifacts
 
-| Artifact | FSH file |
+| Artifact | File |
 |---|---|
-| Engagement entry profile on R5 `DocumentReference` (`IneraEngagement`) | `input/fsh/profiles/IneraEngagement.fsh` |
-| Extensions: logical address, source system, most recent content, owner | `input/fsh/extensions/Extensions.fsh` |
-| Code systems and value sets | `input/fsh/terminology/Terminology.fsh` |
-| Search parameters `logical-address` and `source-system` | `input/fsh/searchparameters/SearchParameters.fsh` |
+| OperationDefinitions `$locate`, `$changes`, `$register`, `$unregister` | `input/fsh/operations/Operations.fsh` |
+| Code system and value set for pointer changes | `input/fsh/terminology/Terminology.fsh` |
 | Server CapabilityStatement | `input/fsh/capabilitystatements/IneraEngagementIndexServer.fsh` |
-| Examples | `input/fsh/examples/Examples.fsh` |
-
-Bulk Data `$export` is required in narrative only: Bulk Data Access is published for R4, so its OperationDefinition cannot be referenced from an R5 IG.
+| Examples: request and response `Parameters` for each operation | `input/fsh/examples/Examples.fsh` |
+| OpenAPI description, generated from the examples | `input/images/ei-on-fhir-openapi.json` |
 
 An R5 IG validates against the R5 terminology server, so `publish.yml`, `release.yml` and `pr-qa.yml` pass `tx-server: https://tx.fhir.org/r5` to the shared workflows.
 
