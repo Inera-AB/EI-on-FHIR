@@ -7,8 +7,8 @@ Pekaren är ingen resurs. Den är en parameter `pointer` med delar (`part`) i op
 | Fält | Typ | Från EI | Från registret |
 |---|---|---|---|
 | `patient` | Identifier | registeredResidentIdentification | Producentens registrering |
-| `service` | uri | serviceDomain, till exempel `riv:clinicalprocess:healthcond:description` | Tjänstens IG, med sin canonical URL |
-| `actor` | uri | categorization: vilket kontrakt källan stöder inom domänen | Canonical URL för den ActorDefinition i tjänstens IG som endpointen är ansluten med |
+| `service` | uri | serviceDomain, till exempel `riv:clinicalprocess:healthcond:description` | Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version |
+| `actor` | uri | categorization: vilket kontrakt källan stöder inom domänen | Canonical URL med version för den ActorDefinition i tjänstens IG som endpointen är ansluten med |
 | `endpoint` | url | – | Endpointens bas-URL i tjänstekatalogen |
 | `logicalAddress` | Identifier | logicalAddress | – |
 | `careProvider` | Identifier | Härledd, se nedan | Endpointens vårdgivare i tjänstekatalogen |
@@ -19,6 +19,10 @@ Pekaren är ingen resurs. Den är en parameter `pointer` med delar (`part`) i op
 I ändringsflödet har pekaren dessutom `change`, med koden `added` eller `removed` ur [kodsystemet för ändringar](CodeSystem-IneraPointerChangeCodeSystem.html). I svar på `$locate` utelämnas `patient`, eftersom den redan är given i anropet.
 
 `actor` anges alltid i pekare från EI, och i pekare från registret när tjänstens IG har ActorDefinitions. Hur `service` och `actor` hänger ihop mellan EI och en tjänsts FHIR-IG beskrivs under [Tjänster och aktörer](services-and-actors.html).
+
+### Versioner
+
+Från registret anges `service` och `actor` som i tjänstekatalogen: ImplementationGuide-resursens respektive ActorDefinitionens canonical URL med version (`url|version`), till exempel `https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter|0.1.0`. Indexet kontrollerar dem mot endpointens extensioner `tk-endpoint-payload-profile` och `tk-endpoint-payload-actor` i katalogen. En pekare identifieras utan version, så när producenten registrerar samma pekare med en ny version ersätts den gamla. I ett uppslag matchar en URL utan version alla versioner, och `url|version` bara den versionen.
 
 ### Platsen avgör protokollet
 

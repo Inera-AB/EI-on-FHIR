@@ -12,7 +12,7 @@ Den här sidan beskriver vad som har ändrats i varje version. Listan över alla
 - Pekaren som tupel: patient, tjänst, aktör, endpoint eller logisk adress, vårdgivare, källsystem och tidpunkt
 - Vårdgivaren härleds av indexet, och härledningen görs om när HSA ändras
 - Ändringsflöde med cursor, där borttagna pekare syns via en borttagslogg i EI
-- Tjänst och aktör: tjänstedomän och categorization från EI, IG:ns canonical URL och ActorDefinition från registret
+- Tjänst och aktör: tjänstedomän och categorization från EI, IG:n och ActorDefinition från registret, med canonical URL och version som i tjänstekatalogen
 - Registreringar verifieras mot de roller som endpointen är ansluten med i tjänstekatalogen
 - OpenAPI-beskrivning för tjänster utan FHIR-verktyg
 - CapabilityStatement för EI-on-FHIR som server

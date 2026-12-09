@@ -21,9 +21,9 @@ Title: "Uppslag: $locate"
 * insert Param(patient, in, 1, 1, Identifier)
 * parameter[=].documentation = "Patientens personnummer eller samordningsnummer, med systemen http://electronichealth.se/identifier/personnummer och http://electronichealth.se/identifier/samordningsnummer."
 * insert Param(service, in, 0, *, uri)
-* parameter[=].documentation = "Avgränsar till en tjänst: en tjänstedomän i EI eller en tjänsts IG med sin canonical URL."
+* parameter[=].documentation = "Avgränsar till en tjänst: en tjänstedomän i EI eller ImplementationGuide-resursens canonical URL för en tjänsts IG. En URL utan version matchar alla versioner, och url|version bara den versionen."
 * insert Param(actor, in, 0, *, uri)
-* parameter[=].documentation = "Avgränsar till en aktör inom tjänsten: en categorization i EI eller canonical URL för en ActorDefinition."
+* parameter[=].documentation = "Avgränsar till en aktör inom tjänsten: en categorization i EI eller canonical URL för en ActorDefinition, med samma matchning av versioner som service."
 * insert Param(careProvider, in, 0, *, Identifier)
 * parameter[=].documentation = "Avgränsar till en vårdgivare, med HSA-id."
 * parameter[+].name = #pointer
@@ -86,14 +86,14 @@ Title: "Registrering: $register"
 * type = false
 * instance = false
 * affectsState = true
-* description = "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den."
-* comment = "Indexet kontrollerar att sourceSystem är det källsystem som klienten är registrerad för, att endpointen finns i tjänstekatalogen eller en federationsmedlemskatalog, och att endpointen är ansluten med rollen i actor. Katalogen anger rollerna med extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor på Endpoint.payload, med rollens canonical URL och version som värde. actor krävs när tjänstens IG har ActorDefinitions. Vårdgivaren hämtas från endpointens organisation i katalogen. En registrering som bryter mot en kontroll avvisas med 422 Unprocessable Entity. Indexet kan också fylla registret genom att prenumerera hos producenten, vilket ger samma pekare."
+* description = "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service och actor utan version, och endpoint: finns den redan uppdateras den, också till en ny version, annars skapas den."
+* comment = "Indexet kontrollerar att sourceSystem är det källsystem som klienten är registrerad för, att endpointen finns i tjänstekatalogen eller en federationsmedlemskatalog, att den stöder IG:n i service enligt extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile på Endpoint.payload, och att den är ansluten med rollen i actor. Katalogen anger rollerna med extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor på Endpoint.payload, med rollens canonical URL och version som värde. actor krävs när tjänstens IG har ActorDefinitions. Vårdgivaren hämtas från endpointens organisation i katalogen. En registrering som bryter mot en kontroll avvisas med 422 Unprocessable Entity. Indexet kan också fylla registret genom att prenumerera hos producenten, vilket ger samma pekare."
 * insert Param(patient, in, 1, 1, Identifier)
 * parameter[=].documentation = "Patientens personnummer eller samordningsnummer."
 * insert Param(service, in, 1, 1, uri)
-* parameter[=].documentation = "Tjänstens IG, med sin canonical URL."
+* parameter[=].documentation = "Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version (url|version)."
 * insert Param(actor, in, 0, 1, uri)
-* parameter[=].documentation = "Canonical URL för den ActorDefinition i tjänstens IG som endpointen är ansluten med. Krävs när tjänstens IG har ActorDefinitions."
+* parameter[=].documentation = "Canonical URL med version (url|version) för den ActorDefinition i tjänstens IG som endpointen är ansluten med. Krävs när tjänstens IG har ActorDefinitions."
 * insert Param(endpoint, in, 1, 1, url)
 * parameter[=].documentation = "Endpointens bas-URL, som den står i katalogen."
 * insert Param(sourceSystem, in, 1, 1, Identifier)
@@ -127,7 +127,7 @@ Title: "Avregistrering: $unregister"
 * insert Param(patient, in, 1, 1, Identifier)
 * parameter[=].documentation = "Patientens personnummer eller samordningsnummer."
 * insert Param(service, in, 1, 1, uri)
-* parameter[=].documentation = "Tjänstens IG, med sin canonical URL."
+* parameter[=].documentation = "Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version (url|version)."
 * insert Param(actor, in, 0, 1, uri)
 * parameter[=].documentation = "Canonical URL för ActorDefinitionen, om pekaren har en."
 * insert Param(endpoint, in, 1, 1, url)

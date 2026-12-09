@@ -8,7 +8,7 @@ Fel rapporteras med HTTP-statuskod och en `OperationOutcome` i svarskroppen. En 
 | `403 Forbidden` | `forbidden` | En producent registrerar eller avregistrerar för ett annat källsystem än sitt eget |
 | `405 Method Not Allowed` | `not-supported` | Operationen anropas med GET |
 | `410 Gone` | `expired` | `$changes` med en cursor som är äldre än borttagsloggens lagringstid. Klienten gör en ny grundladdning |
-| `422 Unprocessable Entity` | `business-rule` | Endpointen finns inte i katalogen, är inte ansluten med rollen i `actor`, saknar vårdgivare i HSA, eller `actor` saknas fast tjänstens IG har ActorDefinitions |
+| `422 Unprocessable Entity` | `business-rule` | Endpointen finns inte i katalogen, stöder inte IG:n i `service`, är inte ansluten med rollen i `actor`, saknar vårdgivare i HSA, eller `actor` saknas fast tjänstens IG har ActorDefinitions |
 | `429 Too Many Requests` | `throttled` | Klienten har överskridit sin gräns för anrop |
 | `503 Service Unavailable` | `transient` | EI eller katalogen är inte tillgänglig. Klienten försöker igen senare |
 {:.grid}

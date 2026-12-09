@@ -4,7 +4,7 @@ En pekare anger tjänst (`service`) och aktör (`actor`). Sidan beskriver vad de
 
 | | Tjänstekontrakt (pekare från EI) | FHIR-IG (pekare från registret) |
 |---|---|---|
-| Tjänst, `service` | Tjänstedomänen (serviceDomain) | Tjänstens IG, med sin canonical URL |
+| Tjänst, `service` | Tjänstedomänen (serviceDomain) | Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version |
 | Aktör, `actor` | categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis | En ActorDefinition i tjänstens IG: vad källan åtar sig |
 {:.grid}
 
@@ -74,7 +74,7 @@ Tjänsteägaren publicerar kopplingen i tjänstens IG, och indexet läser in den
 | Vilken tjänstedomän IG:n motsvarar | Nej | Ja |
 {:.grid}
 
-I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en roll täcker flera koder.
+I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en roll täcker flera koder.
 
 ### Exempel: Fasta kontakter
 
@@ -101,10 +101,10 @@ Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en 
   "url": "https://fhir.inera.se/ig/[fasta-kontakter]/ConceptMap/[categorization-till-roll]",
   "status": "draft",
   "sourceScopeUri": "[riv:…:fasta-kontakter]",
-  "targetScopeUri": "https://fhir.inera.se/ig/[fasta-kontakter]",
+  "targetScopeUri": "https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]",
   "group": [{
     "source": "[kodsystem för categorization i tjänstedomänen]",
-    "target": "https://fhir.inera.se/ig/[fasta-kontakter]",
+    "target": "https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]",
     "element": [
       { "code": "[flk]", "target": [{ "code": "https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]", "relationship": "source-is-narrower-than-target" }] },
       { "code": "[fvk]", "target": [{ "code": "https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]", "relationship": "source-is-narrower-than-target" }] }
@@ -113,6 +113,6 @@ Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en 
 }
 ```
 
-Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med rollen i `tk-endpoint-payload-actor`. En registrering med den rollen och den endpointen tas emot, se [Registrering: anrop](Parameters-RegisterRequest.html). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
+Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med IG:n i `tk-endpoint-payload-profile` och rollen i `tk-endpoint-payload-actor`, båda med version. En registrering med den rollen och den endpointen tas emot, se [Registrering: anrop](Parameters-RegisterRequest.html). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
 
 Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med `[flk]`. En stödtjänst som kan FHIR väljer den med `endpoint`.

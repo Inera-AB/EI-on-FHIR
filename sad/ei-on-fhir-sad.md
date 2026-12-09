@@ -58,7 +58,7 @@ Den tidigare, bredare visionen för ett FHIR-baserat index, med flera försörjn
 
 - EI är källan och förändras så lite som möjligt. Källor som implementerar tjänstekontrakten registrerar som i dag.
 - Informationen i EI används i dag bara för att hitta vart ett anrop ska gå, och EI prövar inte spärr. Användningsfall 1 håller sig inom det. Användningsfall 2 är ett nytt ändamål och förutsätter vårdgivarnas uppdrag.
-- En engagemangspost i EI anger tjänsten med serviceDomain, och med categorization vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis. I FHIR motsvaras tjänsten av en IG, identifierad med sin canonical URI, och det kontrakt källan stöder av en ActorDefinition. En IG kan ha en ActorDefinition per profil, eller gruppera profiler i roller när de har inbördes beroenden. För tjänster som bara finns som FHIR-IG är roller utgångspunkten (avsnitt 8).
+- En engagemangspost i EI anger tjänsten med serviceDomain, och med categorization vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis. I FHIR motsvaras tjänsten av en IG, identifierad som i tjänstekatalogen med ImplementationGuide-resursens canonical URL och version, och det kontrakt källan stöder av en ActorDefinition. En IG kan ha en ActorDefinition per profil, eller gruppera profiler i roller när de har inbördes beroenden. För tjänster som bara finns som FHIR-IG är roller utgångspunkten (avsnitt 8).
 - EI:s logiska adress är en organisations HSA-id, ofta en vårdenhet. Vårdgivaren får man genom att gå uppåt i HSA. EI:s dataController är ofta vårdgivarens HSA-id, men kan sedan 2015 vara källsystemets.
 - eHM:s patientindex innehåller patient, vårdgivarens organisationsnummer, journalsystem och kontaktuppgifter enligt promemorian S2026/01360. API:et för det är inte specificerat än.
 - Tjänstekatalogen och övriga delar av samverkansinfrastrukturen använder FHIR R5. EHDS-bryggan och EU:s Health Data API (EURIDICE) använder FHIR R4.
@@ -125,14 +125,16 @@ En pekare är en tupel. Den motsvarar en engagemangspost i EI, eller en registre
 | Fält | Krav | Från EI | Från registret |
 |---|---|---|---|
 | `patient` | Krävs | registeredResidentIdentification | Producentens registrering |
-| `service` | Krävs | serviceDomain | Tjänstens IG, med sin canonical URI, till exempel Fasta kontakters |
-| `actor` | Krävs från EI. I registret krävs det när tjänstens IG har roller (avsnitt 8) | categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis | Canonical URI för den ActorDefinition i tjänstens IG som källan uppfyller |
+| `service` | Krävs | serviceDomain | Tjänstens IG som i tjänstekatalogen: ImplementationGuide-resursens canonical URL med version (`url|version`) |
+| `actor` | Krävs från EI. I registret krävs det när tjänstens IG har roller (avsnitt 8) | categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis | Canonical URL med version för den ActorDefinition i tjänstens IG som källan uppfyller |
 | `endpoint` eller `logicalAddress` | Exakt ett av dem | logicalAddress | Endpoint i tjänstekatalogen |
 | `careProvider` | Krävs när den går att härleda | Härledd ur dataController eller logicalAddress via HSA | Endpointens vårdgivare i tjänstekatalogen |
 | `sourceSystem` | Krävs | sourceSystem | Producentens källsystem |
 | `lastUpdated` | Krävs | mostRecentContent | Producentens registrering |
 
 I ändringsflödet har varje pekare dessutom `change` (`added` eller `removed`). Indexet sparar också EI:s råa dataController och logiska adress, så att härledningen kan göras om.
+
+**Versioner.** Från registret anges `service` och `actor` som i tjänstekatalogen: ImplementationGuide-resursens respektive ActorDefinitionens canonical URL med version (`url|version`). Indexet kontrollerar dem mot endpointens `tk-endpoint-payload-profile` och `tk-endpoint-payload-actor` i katalogen, utan översättning. En pekare identifieras utan version, så när producenten registrerar samma pekare med en ny version ersätts den gamla. I ett uppslag matchar en URL utan version alla versioner och `url|version` bara den versionen, som i katalogens sökning.
 
 Ett svar på ett uppslag:
 
@@ -149,7 +151,7 @@ Ett svar på ett uppslag:
 
 ## 7. Tjänster med både tjänstekontrakt och FHIR-IG
 
-För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och tjänstens FHIR-IG, och en vårdgivare kan ha källor av båda slagen. Då finns pekare för samma tjänst från två håll. Från EI anger pekaren tjänstedomänen i `service` och categorization i `actor`. Från registret anger den IG:ns canonical URI i `service` och en ActorDefinition i `actor`. Kopplingen mellan de två formerna behövs av två skäl:
+För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och tjänstens FHIR-IG, och en vårdgivare kan ha källor av båda slagen. Då finns pekare för samma tjänst från två håll. Från EI anger pekaren tjänstedomänen i `service` och categorization i `actor`. Från registret anger den IG:n i `service` och en ActorDefinition i `actor`, båda med canonical URL och version som i tjänstekatalogen. Kopplingen mellan de två formerna behövs av två skäl:
 
 - **Samma svar oavsett väg.** En stödtjänst som avgränsar ett uppslag till en tjänst eller ett kontrakt ska få pekarna från både EI och registret. Indexet översätter därför `service` och `actor` i uppslaget till båda formerna. Pekarna behåller sin egen form i svaret.
 - **Samma källa känns igen.** En källa med båda gränssnitten har två pekare (D13). De går bara att se som samma källa om EI:s categorization och registrets ActorDefinition anger samma kontrakt.
@@ -161,8 +163,8 @@ Synken till PDI påverkas inte, eftersom den bara aggregerar per vårdgivare och
 **Uttryck.** Tjänstens IG innehåller:
 
 1. En ActorDefinition för varje kontrakt som en källa kan stödja. Tjänsten väljer granularitet: en per profil, eller en per roll när profilerna hör ihop och en källa alltid stöder dem tillsammans.
-2. En ConceptMap från tjänstedomänens categorization-koder till ActorDefinitionernas canonical URI:er. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en ActorDefinition för en roll täcker flera koder.
-3. Vilken tjänstedomän IG:n motsvarar, så att indexet kan översätta mellan tjänstedomänen och IG:ns canonical URI.
+2. En ConceptMap från tjänstedomänens categorization-koder till ActorDefinitionernas canonical URL:er utan version. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en ActorDefinition för en roll täcker flera koder.
+3. Vilken tjänstedomän IG:n motsvarar, så att indexet kan översätta mellan tjänstedomänen och IG:ns canonical URL.
 
 **Krav.** En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad. En tjänst som bara finns som FHIR-IG behöver ingen ConceptMap, och beskriver sina roller enligt avsnitt 8.
 
@@ -181,13 +183,13 @@ En vårdgivare har ett källsystem som svarar både på tjänstekontraktet och p
 
 | Fält | Från EI | Från registret |
 |---|---|---|
-| `service` | `[riv:…:fasta-kontakter]` | `https://fhir.inera.se/ig/[fasta-kontakter]` |
-| `actor` | `[flk]` | `…/ActorDefinition/[kalla-fast-lakarkontakt]` |
+| `service` | `[riv:…:fasta-kontakter]` | `https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]|[0.1.0]` |
+| `actor` | `[flk]` | `…/ActorDefinition/[kalla-fast-lakarkontakt]|[0.1.0]` |
 | Plats | `logicalAddress` SE0000000000-VE02 | `endpoint` https://fhir.vg01.example.org/fhir |
 | `careProvider` | SE0000000000-VG01, härledd ur den logiska adressen | SE0000000000-VG01, från tjänstekatalogen |
 | `sourceSystem` | SE0000000000-SYS1 | SE0000000000-SYS1 |
 
-Med kopplingen ser indexet att båda gäller samma tjänst, kontrakt, vårdgivare och källsystem. Ett uppslag med IG:ns URI och ActorDefinitionen för fast läkarkontakt ger båda pekarna, och en stödtjänst som kan FHIR väljer den med `endpoint`. Utan kopplingen ger samma uppslag bara registrets pekare, och en stödtjänst som frågar med tjänstedomänen får bara EI:s.
+Med kopplingen ser indexet att båda gäller samma tjänst, kontrakt, vårdgivare och källsystem. Ett uppslag med IG:ns URL och ActorDefinitionen för fast läkarkontakt, utan version, ger båda pekarna, och en stödtjänst som kan FHIR väljer den med `endpoint`. Utan kopplingen ger samma uppslag bara registrets pekare, och en stödtjänst som frågar med tjänstedomänen får bara EI:s.
 
 ## 8. Renodlade FHIR-tjänster: roller i stället för profiler
 
@@ -199,7 +201,7 @@ Flyttar man den indelningen rakt över till FHIR blir det en categorization, ell
 - **Profilerna hänger ihop.** En resurs refererar ofta till andra, till exempel en vårdkontakt till en roll, en person och en organisation. En konsument som får en pekare för en profil vet inte om källan också svarar på de resurser som profilen refererar till.
 - **Fler pekare utan mer information.** Med en pekare per profil får indexet flera pekare för samma patient och källa, och konsumenten får själv sätta ihop dem till något den kan använda.
 
-**Roller i stället.** För en tjänst som bara finns som FHIR-IG låter vi därför inte varje profil vara en egen categorization. Tjänstens IG beskriver i stället sammansatta roller, med en ActorDefinition per roll. En roll är det en konsument behöver kunna lita på tillsammans: vilka profiler källan lämnar, vilka interaktioner och sökningar den stöder, och vilka refererade resurser den svarar på. ActorDefinitionen pekar med `capabilities` ut ett CapabilityStatement som uttrycker detta. En roll per profil går fortfarande att välja när profilerna verkligen är oberoende av varandra. Tjänsten har ingen categorization och ingen ConceptMap, och pekarens `actor` är rollens canonical URI.
+**Roller i stället.** För en tjänst som bara finns som FHIR-IG låter vi därför inte varje profil vara en egen categorization. Tjänstens IG beskriver i stället sammansatta roller, med en ActorDefinition per roll. En roll är det en konsument behöver kunna lita på tillsammans: vilka profiler källan lämnar, vilka interaktioner och sökningar den stöder, och vilka refererade resurser den svarar på. ActorDefinitionen pekar med `capabilities` ut ett CapabilityStatement som uttrycker detta. En roll per profil går fortfarande att välja när profilerna verkligen är oberoende av varandra. Tjänsten har ingen categorization och ingen ConceptMap, och pekarens `actor` är rollens canonical URL med version.
 
 **Verifierbar anslutning.** Med roller blir det som står i pekaren samma sak som det endpointen ansluts med. Då går det att verifiera att systemet är anslutet med rollen, på ett av två sätt:
 
@@ -222,7 +224,7 @@ Exemplet är illustrativt, och värden inom hakparentes är platshållare.
 | Vad konsumenten vet | Att källan har resurser enligt en viss profil | Att källan kan besvara hela frågan om patientens fasta kontakter |
 | Vad katalogen kan verifiera | Stöd för en profil, utan de refererade resurserna | Att endpointen är ansluten med rollen, efter test mot rollens CapabilityStatement |
 
-Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, ansluten med rollen `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]`, som endpointen anger i `tk-endpoint-payload-actor`. En registrering med den rollen i `actor` och den endpointen tas emot. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
+Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, som anger IG:n `https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]|[0.1.0]` i `tk-endpoint-payload-profile` och rollen `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]|[0.1.0]` i `tk-endpoint-payload-actor`. En registrering med den rollen i `actor` och den endpointen tas emot. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
 
 ## 9. Tjänster som hämtar allt: indexet vet var, källan vet vad
 
@@ -313,7 +315,7 @@ flowchart TB
 | Ändringsflöde | Håller en löpande ordning över tillkomna och borttagna pekare från EI och registret, med en cursor per klient |
 | Borttagslogg | Nytt i EI: sparar varje borttagen post med tidpunkt och rensar efter lagringstiden |
 | Register för FHIR-producenter | EI-on-FHIR:s eget datalager för pekare från FHIR-producenter |
-| Validering av registreringar | Kontrollerar att källsystemet är klientens eget, att endpointen finns i tjänstekatalogen eller federationsmedlemskatalogen, att den är ansluten med rollen i `actor`, och vilken vårdgivare den hör till. Tar bort pekare vars roll har tagits bort från endpointen i katalogen |
+| Validering av registreringar | Kontrollerar att källsystemet är klientens eget, att endpointen finns i tjänstekatalogen eller federationsmedlemskatalogen, att den stöder IG:n i `service` och är ansluten med rollen i `actor`, och vilken vårdgivare den hör till. Tar bort pekare vars roll har tagits bort från endpointen i katalogen |
 
 Synktjänsten är en egen komponent med tre delar: en läsare som håller reda på sin cursor i ändringsflödet, en aggregering per patient, vårdgivare och källsystem med eget tillstånd, och en klient mot eHM:s patientindex. Organisationsnumret hämtar den från vårdgivarens post i HSA eller tjänstekatalogen.
 
@@ -430,7 +432,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | D12 | Platsen avgör protokollet: `endpoint` för FHIR, `logicalAddress` för RIV-TA | Ett eget fält för protokollet | Ett fält mindre, och ingen risk att plats och protokoll säger emot varandra |
 | D13 | En källa med båda gränssnitten har två pekare, som matchas på patient, tjänst, aktör och vårdgivare, via tjänstens koppling mellan EI och IG (avsnitt 7) | Slå ihop till en pekare med två platser | Ingen samordning mellan EI och registret vid skrivning. Med härledd vårdgivare behöver producenten inte ange samma logiska adress som i EI |
 | D14 | Indexet härleder vårdgivaren när pekaren läses in, och gör om det när HSA ändras | Varje konsument går uppåt i HSA själv | Görs en gång och lika för alla. EHDS-bryggan kan avgränsa på vårdgivare, och synken får vårdgivaren direkt |
-| D15 | Pekaren anger tjänst (`service`) och aktör (`actor`). För FHIR är tjänsten IG:ns canonical URI och aktören en ActorDefinition i IG:n | Bara tjänst; profil eller resurstyp i stället för ActorDefinition | EI:s categorization anger vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis, och utan den kan en stödtjänst inte avgöra om källan har något för just det kontraktet. ActorDefinition är FHIR:s sätt att uttrycka vad ett system åtar sig i en IG, och tjänsten väljer själv om den har en per profil eller grupperar profiler i roller. Endpointens CapabilityStatement kan ange samma ActorDefinition, så att pekaren och endpointens förmåga går att stämma av mot varandra |
+| D15 | Pekaren anger tjänst (`service`) och aktör (`actor`). För FHIR är tjänsten IG:n och aktören en ActorDefinition i IG:n, båda med canonical URL och version som i tjänstekatalogen | Bara tjänst; profil eller resurstyp i stället för ActorDefinition | EI:s categorization anger vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis, och utan den kan en stödtjänst inte avgöra om källan har något för just det kontraktet. ActorDefinition är FHIR:s sätt att uttrycka vad ett system åtar sig i en IG, och tjänsten väljer själv om den har en per profil eller grupperar profiler i roller. Endpointens CapabilityStatement kan ange samma ActorDefinition, så att pekaren och endpointens förmåga går att stämma av mot varandra. Med samma form som i tjänstekatalogen kontrollerar indexet en registrering mot katalogen utan översättning |
 | D16 | För tjänster som bara finns som FHIR-IG anger `actor` en sammansatt roll. Indexet kontrollerar mot tjänstekatalogen eller en federationsmedlemskatalog att endpointen är ansluten med rollen (avsnitt 8) | En categorization eller ActorDefinition per profil, som tjänstekontrakt i en tjänstedomän; ingen kontroll av rollen | En profil är inget gränssnitt, och pekare för profiler med inbördes beroenden kan konsumenten inte lita på var för sig. En roll är det som ansluts och testas, så en pekare betyder både att källan har information och att den är ansluten för att lämna ut den |
 | D17 | För tjänster där konsumenten hämtar allt, som NPÖ, har pekaren en roll som täcker hela IG:n. Konsumenten frågar källan vad som finns per resurstyp (avsnitt 9) | En pekare per informationsmängd, som med categorization i EI | I FHIR är frågan om vad som finns ett anrop per källa, inte ett per kontrakt. Pekare per informationsmängd blir fler att hålla aktuella och kan säga emot källan |
 
