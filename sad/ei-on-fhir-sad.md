@@ -208,7 +208,7 @@ Flyttar man den indelningen rakt över till FHIR blir det en categorization, ell
 
 Indexet tar bara emot en registrering om endpointen har rollen i `actor` i katalogen. Det gäller också pekare som indexet hämtar genom att prenumerera hos producenten. Tas rollen bort från endpointen i katalogen, tar indexet bort endpointens pekare för rollen, och de syns som `removed` i ändringsflödet, på samma sätt som när härledningen av vårdgivare görs om. Det motsvarar vägvalet i TAK för tjänstekontrakt, men kontrollen görs när pekaren skapas. En pekare betyder då både att källan har information om patienten och att den är ansluten för att lämna ut den med rollen. Konsumenten behöver inte läsa endpointens CapabilityStatement för att veta vad källan kan. Endpointens CapabilityStatement kan ändå ange rollens CapabilityStatement i `instantiates`, så att källans egen uppgift och katalogens går att stämma av mot varandra.
 
-Hur katalogen anger rollen för en endpoint är inte bestämt. Endpoint i R5 har inget element för en ActorDefinition. Alternativen är ett tillägg på Endpoint med rollens canonical URI, eller en kod för rollen i `Endpoint.payload.type`.
+Endpoint i R5 har inget element för en ActorDefinition. Katalogen anger därför rollerna med ett tillägg (extension) på Endpoint, med ActorDefinitionens canonical URI som värde och en förekomst per roll. Tillägget definieras i tjänstekatalogens IG, som uppdateras separat. En federationsmedlemskatalog använder samma tillägg, så att indexet kan kontrollera rollen på samma sätt oavsett katalog.
 
 ### Exempel: om Fasta kontakter bara fanns som FHIR-IG
 
@@ -222,7 +222,7 @@ Exemplet är illustrativt, och värden inom hakparentes är platshållare.
 | Vad konsumenten vet | Att källan har resurser enligt en viss profil | Att källan kan besvara hela frågan om patientens fasta kontakter |
 | Vad katalogen kan verifiera | Stöd för en profil, utan de refererade resurserna | Att endpointen är ansluten med rollen, efter test mot rollens CapabilityStatement |
 
-Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, ansluten med rollen `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]`. En registrering med den rollen i `actor` och den endpointen tas emot. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
+Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, ansluten med rollen `https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]`, som endpointen bär i tillägget för roller. En registrering med den rollen i `actor` och den endpointen tas emot. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
 
 ## 9. API
 
@@ -416,7 +416,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | Fältlistan och nyckeln i EI är inte avstämda mot TKB:n | Mappningen kan behöva ändras | Stäm av mot TKB:n för `riv:itintegration:engagementindex` |
 | En källa som byter till FHIR slutar med Update innan den registrerar i registret | Engagemangen syns inte under bytet | Rutin vid byte: registrera i registret först |
 | Vårdgivarnas FHIR-endpoints finns inte i tjänstekatalogen | Registreringar avvisas | Stäm av hur endpoints för tjänster som Fasta kontakter registreras |
-| Tjänstekatalogen och federationsmedlemskatalogen kan inte ange vilka roller en endpoint är ansluten med | D16 faller, och registreringar kan inte verifieras mot en roll | Stäm av med katalogernas förvaltning: tillägg på Endpoint eller kod i `Endpoint.payload.type`, och en anslutningsprocess per roll |
+| Tillägget för roller på Endpoint finns ännu inte i tjänstekatalogen, och en federationsmedlemskatalog behöver samma tillägg | Registreringar kan inte verifieras mot en roll förrän katalogen har det (D16) | Tjänstekatalogens IG uppdateras separat med tillägget. Stäm av anslutningsprocessen per roll, och att federationsmedlemskataloger använder samma tillägg |
 
 ## 17. Referenser
 
