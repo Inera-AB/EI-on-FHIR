@@ -15,3 +15,13 @@ The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced
 An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
 An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide
 The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
+
+# Values in the pointer API's Parameters examples that are identifiers, not definitions:
+# Swedish identifier systems, the HSA-id OID, an EI service domain and categorization, and
+# Fasta kontakter's IG and ActorDefinition, whose IG is not yet published.
+Ingen definition kunde hittas för URL-värdet 'http://electronichealth.se/identifier/personnummer'
+Ingen definition kunde hittas för URL-värdet 'urn:oid:1.2.752.29.4.19'
+Ingen definition kunde hittas för URL-värdet 'riv:clinicalprocess:healthcond:description'
+Ingen definition kunde hittas för URL-värdet 'voo'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter'

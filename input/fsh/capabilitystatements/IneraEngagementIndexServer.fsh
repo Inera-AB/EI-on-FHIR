@@ -9,7 +9,6 @@ Title: "EI-on-FHIR server"
 * kind = #requirements
 * fhirVersion = #5.0.0
 * format[0] = #json
-* implementationGuide = "https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex"
 
 * rest[0].mode = #server
 * rest[0].documentation = "Pekar-API ovanpå engagemangsindex, för Ineras interna stödtjänster, synktjänsten och FHIR-producenter. Pekare från EI är skrivskyddade; FHIR-producenter skriver bara i EI-on-FHIR:s register. Varje anrop autentiseras som ett system och loggas. Se sidan Säkerhet och loggning. Operationerna anropas med POST på systemnivå och tar emot Parameters i anropets kropp, aldrig i URL:en."
