@@ -8,6 +8,8 @@ EI-on-FHIR är ett litet pekar-API ovanpå det nationella engagemangsindexet (EI
 2. En synktjänst förser eHM:s patientindex (PDI) med uppgifter om hos vilka vårdgivare en patient har information.
 3. Källor som implementerar en tjänsts FHIR-IG i stället för tjänstekontraktet, till exempel för Fasta kontakter, registrerar sina engagemang så att de syns på samma sätt som EI:s.
 
+För EHDS-bryggan hänger användningsfall 1 och 2 ihop. Externa konsumenter når bryggans FHIR-yta per vårdgivare bara via eHM:s nationella datainfrastruktur (NDI): PDI, som synktjänsten fyller ur EI, pekar ut vårdgivaren, och NTK pekar ut bryggans endpoint för informationsmängden. Bryggan slår sedan upp i EI-on-FHIR vilka logiska adresser hos vårdgivaren som har något, och anropar dem. Bryggan är alltså bara konsument av EI-on-FHIR. Den registrerar inga pekare och publicerar inga egna ActorDefinitions.
+
 API:et bär bara pekare. Det som gäller en endpoint, som adress, organisation och vilka tjänster den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement. Förebilden är NHS Englands National Record Locator (NRL) i vad indexet gör, men inte i hur det uttrycks: pekarna är inga `DocumentReference`, utan tupler som FHIR-operationer tar emot och returnerar (beslut D3).
 
 IG:n i repot beskriver ännu den tidigare modellen med `DocumentReference`. Den uppdateras efter den här versionen av SAD:en.
@@ -59,6 +61,7 @@ Den tidigare, bredare visionen för ett FHIR-baserat index, med flera försörjn
 - EI:s logiska adress är en organisations HSA-id, ofta en vårdenhet. Vårdgivaren får man genom att gå uppåt i HSA. EI:s dataController är ofta vårdgivarens HSA-id, men kan sedan 2015 vara källsystemets.
 - eHM:s patientindex innehåller patient, vårdgivarens organisationsnummer, journalsystem och kontaktuppgifter enligt promemorian S2026/01360. API:et för det är inte specificerat än.
 - Tjänstekatalogen och övriga delar av samverkansinfrastrukturen använder FHIR R5. EHDS-bryggan och EU:s Health Data API (EURIDICE) använder FHIR R4.
+- EHDS-bryggans FHIR-yta per vårdgivare ska bara kunna nås via eHM:s NDI. Bryggans endpoints registreras i NTK med de informationsmängder de stöder, och vårdgivarna finns i PDI genom synken. Bryggan konsumerar EI-on-FHIR och har ingen egen roll i indexet.
 - För vissa tjänster, till exempel Fasta kontakter, kan en vårdgivare välja att implementera tjänstens FHIR-IG i stället för tjänstekontraktet. En sådan källa registrerar inte i EI, och en vårdgivare kan ha källor av båda slagen.
 
 ## 4. Systemkontext
@@ -80,7 +83,10 @@ flowchart LR
   NTJP --> KS
   SYNC[Synktjänst] -- "$changes" --> API
   SYNC -- "organisationsnummer" --> HSA
-  SYNC -- "rapporterar" --> PDI[eHM:s patientindex]
+  SYNC -- "rapporterar" --> NDI[eHM:s NDI: PDI och NTK]
+  EXT[Externa konsumenter, till exempel via EHDS] -- "vilka vårdgivare och endpoints" --> NDI
+  EXT -- "FHIR per vårdgivare" --> BRY
+  BRY -. "registrerad i NTK" .-> NDI
   API -- "härleder vårdgivare" --> HSA[HSA och tjänstekatalogen]
   AUTH[Auktoriseringstjänst] -. token .-> BRY
   AUTH -. token .-> SYNC
@@ -92,10 +98,11 @@ flowchart LR
 | Källsystem med tjänstekontrakt | Registrerar engagemangsposter i EI med Update, som i dag |
 | FHIR-producent | Implementerar en tjänsts FHIR-IG och registrerar sina pekare i EI-on-FHIR:s register |
 | Nationellt engagemangsindex | Källan för pekare från källsystem med tjänstekontrakt. EI-on-FHIR är ett nytt gränssnitt i det |
-| EHDS-bryggan och andra stödtjänster | Slår upp var det finns information, och hämtar med RIV-TA eller FHIR enligt pekaren |
+| EHDS-bryggan och andra stödtjänster | Slår upp var det finns information, och hämtar med RIV-TA eller FHIR enligt pekaren. Bryggan nås av externa konsumenter via NDI och har ingen egen roll i indexet |
+| Externa konsumenter | Till exempel tjänster inom EHDS. Hittar vårdgivare i PDI och bryggans endpoint i NTK, och anropar bryggan |
 | Synktjänst | Läser ändringsflödet och fyller eHM:s patientindex |
 | HSA och tjänstekatalogen | Ger vårdgivaren för en organisation, vårdgivarens organisationsnummer och vårdgivarnas FHIR-endpoints |
-| eHM:s patientindex | Tar emot uppgifter från synktjänsten |
+| eHM:s NDI | PDI tar emot uppgifter om vårdgivare från synktjänsten. NTK listar bryggans FHIR-ytor per vårdgivare och vilka informationsmängder de stöder |
 | Auktoriseringstjänst | Utfärdar token till systemklienterna |
 
 ## 5. Lösningsstrategi
@@ -224,7 +231,7 @@ sequenceDiagram
   end
 ```
 
-EHDS-bryggan arbetar per vårdgivare och anger vårdgivarens HSA-id i `careProvider`. Den behöver inte känna till om EI:s post har vårdenhetens, vårdgivarens eller källsystemets HSA-id som logisk adress.
+Anropet till bryggan kommer från en extern konsument som har hittat vårdgivaren i PDI och bryggans endpoint i NTK. EHDS-bryggan arbetar per vårdgivare och anger vårdgivarens HSA-id i `careProvider`. Den behöver inte känna till om EI:s post har vårdenhetens, vårdgivarens eller källsystemets HSA-id som logisk adress.
 
 ### Användningsfall 2: synk till eHM:s patientindex
 
