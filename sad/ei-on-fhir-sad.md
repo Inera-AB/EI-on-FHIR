@@ -1,18 +1,26 @@
 # SAD: EI-on-FHIR
 
-Utkast 0.1 · 2026-11-13
+Utkast 0.2 · 2026-12-09
 
-EI-on-FHIR är ett FHIR R5-API ovanpå det nationella engagemangsindexet (EI). Det har tre användningsfall: Ineras interna stödtjänster ska kunna hitta var information finns, en synktjänst ska kunna fylla eHM:s patientindex utifrån befintlig data, och källor som implementerar en tjänsts FHIR-IG i stället för tjänstekontraktet, till exempel för Fasta kontakter, ska kunna registrera sina engagemang så att de syns på samma sätt. Förebilden är NHS Englands National Record Locator (NRL). Den formella specifikationen är [IG:n](../input/pagecontent/index.md) i samma repo.
+EI-on-FHIR är ett litet pekar-API ovanpå det nationella engagemangsindexet (EI). Det svarar på var det finns information om en patient: hos vilken endpoint eller logisk adress, inom vilken tjänst, hos vilken vårdgivare och när den senast ändrades. Det har tre användningsfall:
+
+1. EHDS-bryggan och andra interna stödtjänster kontrollerar var det finns information innan de anropar en källa.
+2. En synktjänst förser eHM:s patientindex (PDI) med uppgifter om hos vilka vårdgivare en patient har information.
+3. Källor som implementerar en tjänsts FHIR-IG i stället för tjänstekontraktet, till exempel för Fasta kontakter, registrerar sina engagemang så att de syns på samma sätt som EI:s.
+
+API:et bär bara pekare. Det som gäller en endpoint, som adress, organisation och vilka tjänster den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement. Förebilden är NHS Englands National Record Locator (NRL) i vad indexet gör, men inte i hur det uttrycks: pekarna är inga `DocumentReference`, utan tupler som FHIR-operationer tar emot och returnerar (beslut D3).
+
+IG:n i repot beskriver ännu den tidigare modellen med `DocumentReference`. Den uppdateras efter den här versionen av SAD:en.
 
 ## 1. Omfattning
 
 | Ingår | Ingår inte |
 |---|---|
-| Läsning, sökning och massuttag av engagemangsposter via FHIR R5 | Ändringar i hur källor som implementerar tjänstekontrakten registrerar (Update, ProcessNotification) |
-| Användningsfall 1: interna stödtjänster, till exempel EHDS-bryggan | Prenumerationer och notiser |
-| Användningsfall 2: källa för synk till eHM:s patientindex | Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177 |
-| Användningsfall 3: ett eget register där FHIR-producenter registrerar engagemang | eHM:s API för patientindexet |
-| Synktjänsten som konsument av API:et | |
+| Användningsfall 1: uppslag för EHDS-bryggan och andra interna stödtjänster | Ändringar i hur källor som implementerar tjänstekontrakten registrerar i EI (Update, ProcessNotification) |
+| Användningsfall 2: ändringsflöde för synk till eHM:s patientindex | eHM:s API för patientindexet |
+| Användningsfall 3: ett eget register där FHIR-producenter registrerar engagemang | Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177 |
+| Härledning av vårdgivare för varje pekare | Notiser till konsumenter om ändrade pekare (kan läggas till senare, D8) |
+| Synktjänsten som konsument av API:et | Hämtning av journalinformation från källorna |
 
 Den tidigare, bredare visionen för ett FHIR-baserat index, med flera försörjningssätt, åtkomstkontroll per användare och juridiska frågor, finns kvar på branchen [`arkiv/fhir-ei-vision`](https://github.com/Inera-AB/EI-on-FHIR/tree/arkiv/fhir-ei-vision) och ligger utanför den här lösningen.
 
@@ -22,41 +30,42 @@ Den tidigare, bredare visionen för ett FHIR-baserat index, med flera försörjn
 
 | Id | Krav | Användningsfall |
 |---|---|---|
-| F1 | En stödtjänst kan söka en patients poster, avgränsat till tjänstedomän och logisk adress | 1 |
-| F2 | En klient kan läsa en enskild post | 1, 2 |
-| F3 | Synktjänsten kan ta ut alla poster i ett massuttag | 2 |
-| F4 | Synktjänsten kan hämta alla poster som ändrats eller tagits bort sedan en tidpunkt | 2 |
-| F5 | Varje post innehåller det som behövs för att anropa källan: tjänstedomän och logisk adress | 1 |
-| F6 | Varje post innehåller det som behövs för patientindexet: patient, källsystem och personuppgiftsansvarig | 2 |
-| F7 | En FHIR-producent kan registrera, uppdatera och ta bort sina egna poster | 3 |
-| F8 | Poster från EI och från registret kommer i samma sökresultat och massuttag | 1, 2, 3 |
-| F9 | Varje post anger hur informationen hämtas: med RIV-TA och logisk adress, eller med FHIR och endpoint | 1, 3 |
+| F1 | En stödtjänst kan slå upp var det finns information om en patient, avgränsat till tjänstedomän, tjänst och vårdgivare | 1 |
+| F2 | Varje pekare säger hur informationen hämtas: med RIV-TA och logisk adress, eller med FHIR och endpoint | 1, 3 |
+| F3 | Varje pekare anger vårdgivaren, även när EI bara har en vårdenhets eller ett systems HSA-id | 1, 2 |
+| F4 | Synktjänsten kan hämta alla pekare, och därefter alla som tillkommit eller tagits bort sedan förra hämtningen | 2 |
+| F5 | Varje pekare innehåller det som behövs för patientindexet: patient, vårdgivare och källsystem | 2 |
+| F6 | En FHIR-producent kan registrera och avregistrera sina egna pekare | 3 |
+| F7 | Pekare från EI och från registret kommer i samma uppslag och samma ändringsflöde | 1, 2, 3 |
+| F8 | API:et kan användas av tjänster utan FHIR-stöd, och patientens identitet förs aldrig i en URL | 1, 2, 3 |
 
 ### Kvalitetskrav
 
 | Egenskap | Krav |
 |---|---|
-| Svarstid, användningsfall 1 | En sökning ska inte märkbart förlänga stödtjänstens anrop. Målvärde fastställs med EHDS-bryggan |
+| Overhead | Ett svar bär bara pekarna, inga hela resurser |
+| Svarstid, användningsfall 1 | Ett uppslag ska inte märkbart förlänga stödtjänstens anrop. Målvärde fastställs med EHDS-bryggan |
 | Aktualitet, användningsfall 2 | En ändring i EI ska nå synktjänsten inom ett synkintervall. Intervallet fastställs med eHM |
 | Tillgänglighet | Minst som EI:s FindContent |
 | Last på EI | API:et får inte påverka EI:s förmåga att ta emot Update och svara på FindContent |
 | Säkerhet | Bara registrerade systemklienter. Varje anrop loggas |
-| Förvaltningsbarhet | Ingen ny kopia av indexet att hålla i synk |
+| Förvaltningsbarhet | Ingen kopia av EI att hålla i synk |
 
 ## 3. Förutsättningar och begränsningar
 
-- EI är källan och förändras så lite som möjligt. Källsystemen registrerar som i dag.
+- EI är källan och förändras så lite som möjligt. Källor som implementerar tjänstekontrakten registrerar som i dag.
 - Informationen i EI används i dag bara för att hitta vart ett anrop ska gå, och EI prövar inte spärr. Användningsfall 1 håller sig inom det. Användningsfall 2 är ett nytt ändamål och förutsätter vårdgivarnas uppdrag.
-- Tjänstekatalogen och övriga delar av samverkansinfrastrukturen använder FHIR R5. EHDS-bryggan exponerar FHIR R4 mot sina konsumenter, men är klient mot EI-on-FHIR och läser då R5.
+- En engagemangspost i EI anger tjänstedomän (serviceDomain) och, inom den, den specifika tjänsten (categorization), som oftast motsvarar ett tjänstekontrakt, till exempel GetDiagnosis.
+- EI:s logiska adress är en organisations HSA-id, ofta en vårdenhet. Vårdgivaren får man genom att gå uppåt i HSA. EI:s dataController är ofta vårdgivarens HSA-id, men kan sedan 2015 vara källsystemets.
 - eHM:s patientindex innehåller patient, vårdgivarens organisationsnummer, journalsystem och kontaktuppgifter enligt promemorian S2026/01360. API:et för det är inte specificerat än.
-- EI:s fält dataController är ofta vårdgivarens HSA-id, men kan sedan 2015 vara källsystemets.
+- Tjänstekatalogen och övriga delar av samverkansinfrastrukturen använder FHIR R5. EHDS-bryggan och EU:s Health Data API (EURIDICE) använder FHIR R4.
 - För vissa tjänster, till exempel Fasta kontakter, kan en vårdgivare välja att implementera tjänstens FHIR-IG i stället för tjänstekontraktet. En sådan källa registrerar inte i EI, och en vårdgivare kan ha källor av båda slagen.
 
 ## 4. Systemkontext
 
 ```mermaid
 flowchart LR
-  KS[Källsystem] -- "Update (RIV-TA)" --> EIDB
+  KS[Källsystem med tjänstekontrakt] -- "Update (RIV-TA)" --> EIDB
   subgraph EI [Nationellt engagemangsindex]
     EIDB[(EI-databas)]
     API[EI-on-FHIR]
@@ -64,85 +73,133 @@ flowchart LR
     API -- läser --> EIDB
     API -- läser och skriver --> REG
   end
-  FP[FHIR-producent] -- "FHIR R5: PUT, DELETE" --> API
-  BRY[EHDS-bryggan och andra stödtjänster] -- "FHIR R5: sök, läs" --> API
+  FP[FHIR-producent] -- "$register, $unregister" --> API
+  BRY[EHDS-bryggan och andra stödtjänster] -- "$locate" --> API
   BRY -- "FHIR till endpointen" --> FP
-  SYNC[Synktjänst] -- "FHIR R5: sök, $export" --> API
-  SYNC -- "slår upp vårdgivare" --> HSA[HSA och tjänstekatalogen]
-  SYNC -- "rapporterar" --> PDI[eHM:s patientindex]
   BRY -- "RIV-TA med logisk adress" --> NTJP[Tjänsteplattformen]
   NTJP --> KS
+  SYNC[Synktjänst] -- "$changes" --> API
+  SYNC -- "organisationsnummer" --> HSA
+  SYNC -- "rapporterar" --> PDI[eHM:s patientindex]
+  API -- "härleder vårdgivare" --> HSA[HSA och tjänstekatalogen]
   AUTH[Auktoriseringstjänst] -. token .-> BRY
   AUTH -. token .-> SYNC
+  AUTH -. token .-> FP
 ```
 
 | System | Roll |
 |---|---|
-| Källsystem | Implementerar tjänstekontraktet och registrerar engagemangsposter i EI med Update, som i dag |
-| FHIR-producent | Implementerar en tjänsts FHIR-IG och registrerar sina poster i EI-on-FHIR:s register |
-| Nationellt engagemangsindex | Källan för poster från källsystem som implementerar tjänstekontrakten. EI-on-FHIR är ett nytt gränssnitt i det |
-| EHDS-bryggan och andra stödtjänster | Söker poster för en patient, inom användningsfall 1, och hämtar med RIV-TA eller FHIR enligt posten |
-| Synktjänst | Läser alla poster och ändringar och fyller eHM:s patientindex, inom användningsfall 2 |
-| HSA och tjänstekatalogen | Ger vårdgivare och organisationsnummer för HSA-id, och vårdgivarnas FHIR-endpoints |
+| Källsystem med tjänstekontrakt | Registrerar engagemangsposter i EI med Update, som i dag |
+| FHIR-producent | Implementerar en tjänsts FHIR-IG och registrerar sina pekare i EI-on-FHIR:s register |
+| Nationellt engagemangsindex | Källan för pekare från källsystem med tjänstekontrakt. EI-on-FHIR är ett nytt gränssnitt i det |
+| EHDS-bryggan och andra stödtjänster | Slår upp var det finns information, och hämtar med RIV-TA eller FHIR enligt pekaren |
+| Synktjänst | Läser ändringsflödet och fyller eHM:s patientindex |
+| HSA och tjänstekatalogen | Ger vårdgivaren för en organisation, vårdgivarens organisationsnummer och vårdgivarnas FHIR-endpoints |
 | eHM:s patientindex | Tar emot uppgifter från synktjänsten |
 | Auktoriseringstjänst | Utfärdar token till systemklienterna |
 
 ## 5. Lösningsstrategi
 
-- **Ett läsgränssnitt i det nationella EI, inte en ny tjänst med egen kopia.** API:et läser EI:s data direkt. Det finns då inget nytt register att hålla i synk, och lagringen sker där EI redan får lagra (beslut D2).
-- **En pekare per post, som i NRL.** Varje engagemangspost blir en `DocumentReference` enligt profilen Engagemangspost, utan att poster slås ihop (D3).
-- **Sökning på patient och typ, som i NRL.** Klienten söker med `subject:identifier` och `type`, och med `logical-address` när den vill avgränsa till en vårdgivare.
-- **Standarder för synk.** Massuttag med Bulk Data `$export` och ändringar med `_lastUpdated`, utan egna operationer (D7).
-- **Borttag syns.** Borttagna poster visas med status `superseded` under en lagringstid, så att synken kan ta bort uppgifter i patientindexet (D4).
-- **Eget register för FHIR-producenter.** En källa som implementerar en tjänsts FHIR-IG registrerar i EI-on-FHIR, inte i EI. Läsningen visar posterna från EI och registret tillsammans (D10).
-- **Posten säger hur den hämtas.** `content.profile` anger `riv-ta` eller `fhir`. En källa med båda gränssnitten har två poster, som konsumenten väljer mellan på patient, tjänstedomän och logisk adress (D11, D12).
+- **Ett nytt gränssnitt i det nationella EI, inte en ny tjänst med egen kopia.** API:et läser EI:s data direkt, och lagringen sker där EI redan får lagra (D2).
+- **Ett pekar-API i stället för dokumentresurser.** Tre slags operationer: uppslag (`$locate`), ändringsflöde (`$changes`) och registrering (`$register`, `$unregister`). De tar emot och returnerar korta `Parameters` (D3).
+- **Indexet vet var, konsumenten frågar källan vad.** Pekaren bär patient, tjänst, plats, vårdgivare, källsystem och tidpunkt. Allt annat om endpointen hämtas ur tjänstekatalogen eller CapabilityStatement.
+- **Indexet härleder vårdgivaren, en gång.** Varje pekare får sin vårdgivare när den läses in, så att varken EHDS-bryggan eller synktjänsten behöver gå uppåt i HSA själva (D14).
+- **Platsen avgör protokollet.** En pekare med `endpoint` hämtas med FHIR, en med `logicalAddress` med RIV-TA (D12).
+- **Borttag syns.** Ändringsflödet visar borttagna pekare, så att synken kan ta bort uppgifter i patientindexet (D5).
+- **Eget register för FHIR-producenter.** En källa som implementerar en tjänsts FHIR-IG registrerar i EI-on-FHIR, inte i EI (D11).
 
-Från NRL tar lösningen pekaren som `DocumentReference`, sökningen på patientens identitet och informationens typ, att indexet inte bär innehåll, och att klienter är system med behörighet per organisation. Registret för FHIR-producenter följer NRL:s producent-API, med villkorad update och delete. Källor som implementerar tjänstekontrakten registrerar däremot som i dag i EI, och deras poster pekar ut innehållet med logisk adress via tjänsteplattformen, inte med en URL.
+Från NRL tar lösningen att indexet bara pekar ut var information finns, aldrig bär innehåll, söks på patientens identitet och informationens typ, och att klienterna är system med behörighet per organisation. Den tar inte NRL:s `DocumentReference`: en indexpost är inget dokument, och en hel resurs per pekare är onödig overhead för tjänster utan FHIR-stöd.
 
-## 6. Byggblock
+## 6. Pekaren
+
+En pekare är en tupel. Den motsvarar en engagemangspost i EI, eller en registrering i registret.
+
+| Fält | Krav | Från EI | Från registret |
+|---|---|---|---|
+| `patient` | Krävs | registeredResidentIdentification | Producentens registrering |
+| `domain` | Krävs | serviceDomain | Tjänstens kod, till exempel Fasta kontakter |
+| `service` | Krävs från EI, valfritt i registret | categorization, den specifika tjänsten inom domänen, till exempel motsvarande GetDiagnosis | Den specifika tjänsten, när tjänstens IG delar upp sig så |
+| `endpoint` eller `logicalAddress` | Exakt ett av dem | logicalAddress | Endpoint i tjänstekatalogen |
+| `careProvider` | Krävs när den går att härleda | Härledd ur dataController eller logicalAddress via HSA | Endpointens vårdgivare i tjänstekatalogen |
+| `sourceSystem` | Krävs | sourceSystem | Producentens källsystem |
+| `lastUpdated` | Krävs | mostRecentContent | Producentens registrering |
+
+I ändringsflödet har varje pekare dessutom `change` (`added` eller `removed`). Indexet sparar också EI:s råa dataController och logiska adress, så att härledningen kan göras om.
+
+Ett svar på ett uppslag:
+
+```json
+{ "resourceType": "Parameters", "parameter": [
+  { "name": "location", "part": [
+    { "name": "domain", "valueCode": "riv:clinicalprocess:healthcond:description" },
+    { "name": "service", "valueCode": "[categorization för diagnoser]" },
+    { "name": "logicalAddress", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VE02" } },
+    { "name": "careProvider", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-VG01" } },
+    { "name": "sourceSystem", "valueIdentifier": { "system": "urn:oid:1.2.752.29.4.19", "value": "SE0000000000-SYS1" } },
+    { "name": "lastUpdated", "valueInstant": "2026-11-02T14:30:00+01:00" } ] } ] }
+```
+
+## 7. API
+
+| Operation | Anrop | Användningsfall | Indata | Utdata |
+|---|---|---|---|---|
+| Uppslag | `POST [base]/$locate` | 1 | `patient`, och valfritt `domain`, `service`, `careProvider` | Pekarna som matchar |
+| Ändringsflöde | `POST [base]/$changes` | 2 | `cursor` (utelämnad: alla pekare), valfritt `domain` | Pekare med `change`, och en ny `cursor`. Sidindelat |
+| Registrering | `POST [base]/$register` | 3 | En pekare med `endpoint` | Pekaren skapas, eller uppdateras om producenten redan har en med samma patient, domän, tjänst och endpoint |
+| Avregistrering | `POST [base]/$unregister` | 3 | Patient, domän, tjänst och endpoint | Pekaren tas bort och syns som `removed` i ändringsflödet |
+
+- **POST överallt.** Patientens personnummer förs bara i anropets kropp, aldrig i en URL som hamnar i loggar hos proxyer.
+- **Utan FHIR-stöd.** Indata och utdata är `Parameters`, alltså JSON med namn och värden. IG:n publicerar också en OpenAPI-beskrivning, så att tjänster utan FHIR-verktyg kan anropa API:et.
+- **Från FHIR-producenter som stöder prenumeration** kan indexet i stället fylla registret själv, genom att prenumerera på tjänstens topic hos producentens endpoint. Det ger samma pekare som `$register`.
+- **Uppslag utan `domain`** ger alla pekare för patienten. Det passar konsumenter som NPÖ och 1177 Journalen, som vill hämta allt om en patient.
+
+## 8. Byggblock
 
 ```mermaid
 flowchart TB
   subgraph APIB [EI-on-FHIR]
-    FH[FHIR-gränssnitt]
+    OP[Operations-API]
     AC[Åtkomst och logg]
-    MAP[Mappning]
+    TB[Tupelbyggare]
+    CP[Vårdgivarhärledning]
     RD[EI-läsadapter]
+    CH[Ändringsflöde]
     VAL[Validering av registreringar]
-    EX[Exportjobb]
     REG[(Register för FHIR-producenter)]
   end
   subgraph EIB [Nationellt EI]
     DB[(Engagemangsposter)]
     TL[(Borttagslogg)]
   end
-  FH --> AC
-  FH --> MAP
-  FH --> EX
-  MAP --> RD
-  MAP --> REG
-  FH --> VAL
+  OP --> AC
+  OP --> TB
+  OP --> CH
+  OP --> VAL
   VAL --> REG
-  EX --> RD
-  EX --> REG
+  TB --> RD
+  TB --> REG
+  TB --> CP
+  CH --> RD
+  CH --> REG
   RD --> DB
   RD --> TL
 ```
 
 | Byggblock | Ansvar |
 |---|---|
-| FHIR-gränssnitt | Sökning, läsning, paginering, `$export` och CapabilityStatement. Till exempel med HAPI FHIR, som EHDS-bryggan |
+| Operations-API | `$locate`, `$changes`, `$register` och `$unregister`, och CapabilityStatement och OpenAPI-beskrivning |
 | Åtkomst och logg | Validerar token, avgör klientroll och loggar varje anrop |
-| Mappning | Gör om en EI-post till en Engagemangspost: OID till URI, tidsstämplar med tidszon, stabilt id ur EI:s nyckel |
-| EI-läsadapter | Frågar EI:s databas eller en läsreplika. Sökningarna motsvarar FindContent, plus sökning på uppdateringstid |
-| Exportjobb | Kör massuttag asynkront och skriver NDJSON-filer som klienten hämtar |
+| Tupelbyggare | Gör om en EI-post eller en registrering till en pekare: OID till URI, tidsstämplar med tidszon |
+| Vårdgivarhärledning | Bestämmer vårdgivaren för varje pekare, sparar den och gör om härledningen när HSA ändras. Se avsnitt 10 |
+| EI-läsadapter | Frågar EI:s databas eller en läsreplika. Uppslagen motsvarar FindContent, plus läsning per uppdateringstid för ändringsflödet |
+| Ändringsflöde | Håller en löpande ordning över tillkomna och borttagna pekare från EI och registret, med en cursor per klient |
 | Borttagslogg | Nytt i EI: sparar varje borttagen post med tidpunkt och rensar efter lagringstiden |
-| Register för FHIR-producenter | EI-on-FHIR:s eget datalager för poster från FHIR-producenter, med samma borttagslogg. Sökningar och massuttag läser registret och EI tillsammans |
-| Validering av registreringar | Kontrollerar att posten följer profilen, att källsystemet är klientens eget, att `custodian` är en vårdgivare och att endpointen finns i tjänstekatalogen |
+| Register för FHIR-producenter | EI-on-FHIR:s eget datalager för pekare från FHIR-producenter |
+| Validering av registreringar | Kontrollerar att källsystemet är klientens eget, att endpointen finns i tjänstekatalogen och vilken vårdgivare den hör till |
 
-Synktjänsten är en egen komponent med fyra delar: en läsare som håller reda på senaste `_lastUpdated`, ett uppslag av vårdgivare och organisationsnummer, en aggregering per patient, vårdgivare och journalsystem med eget tillstånd, och en klient mot eHM:s patientindex. Den behöver bara spara postens id, kombinationen och status.
+Synktjänsten är en egen komponent med tre delar: en läsare som håller reda på sin cursor i ändringsflödet, en aggregering per patient, vårdgivare och källsystem med eget tillstånd, och en klient mot eHM:s patientindex. Organisationsnumret hämtar den från vårdgivarens post i HSA eller tjänstekatalogen.
 
-## 7. Körtidsvy
+## 9. Körtidsvy
 
 ### Användningsfall 1: EHDS-bryggan kontrollerar att det finns information
 
@@ -150,20 +207,24 @@ Synktjänsten är en egen komponent med fyra delar: en läsare som håller reda 
 sequenceDiagram
   participant B as EHDS-bryggan
   participant A as EI-on-FHIR
-  participant E as EI-databas
-  participant T as Tjänsteplattformen
-  B->>A: GET DocumentReference?subject:identifier=…&type=…&logical-address=…
+  participant E as EI-databas och register
+  participant T as Källan
+  B->>A: POST $locate (patient, domain, careProvider)
   A->>A: Validera token och klientroll
-  A->>E: Läs poster för patient, tjänstedomän och logisk adress
-  E-->>A: Engagemangsposter
-  A->>A: Mappa och logga
-  A-->>B: searchset-Bundle
-  alt Minst en post
-    B->>T: RIV-TA-anrop med postens logiska adress
-  else Ingen post
+  A->>E: Läs pekare för patient, domän och vårdgivare
+  E-->>A: Pekare
+  A->>A: Logga
+  A-->>B: Parameters med pekare
+  alt Pekare med logicalAddress
+    B->>T: RIV-TA-anrop via tjänsteplattformen
+  else Pekare med endpoint
+    B->>T: FHIR-anrop till endpointen
+  else Inga pekare
     B->>B: Inget anrop till källan
   end
 ```
+
+EHDS-bryggan arbetar per vårdgivare och anger vårdgivarens HSA-id i `careProvider`. Den behöver inte känna till om EI:s post har vårdenhetens, vårdgivarens eller källsystemets HSA-id som logisk adress.
 
 ### Användningsfall 2: synk till eHM:s patientindex
 
@@ -174,19 +235,17 @@ sequenceDiagram
   participant H as HSA och tjänstekatalogen
   participant P as eHM:s patientindex
   Note over S,A: Grundladdning
-  S->>A: GET $export?_type=DocumentReference
-  A-->>S: 202 Accepted och statusadress
-  S->>A: GET statusadress, tills uttaget är klart
-  A-->>S: NDJSON-filer
+  S->>A: POST $changes utan cursor, sida för sida
+  A-->>S: Alla pekare och en cursor
   Note over S,A: Löpande, varje synkintervall
-  S->>A: GET DocumentReference?_lastUpdated=gt…&status=current,superseded&_sort=_lastUpdated
-  A-->>S: Ändrade och borttagna poster
-  S->>H: Slå upp vårdgivare och organisationsnummer
-  S->>S: Aggregera per patient, vårdgivare och journalsystem
+  S->>A: POST $changes (cursor)
+  A-->>S: Tillkomna och borttagna pekare och en ny cursor
+  S->>S: Aggregera per patient, vårdgivare och källsystem
+  S->>H: Slå upp vårdgivarens organisationsnummer
   S->>P: Lägg till eller ta bort uppgifter
 ```
 
-En post vars vårdgivare inte går att bestämma rapporteras inte, utan läggs i en kö för manuell hantering. Med längre intervall jämför synktjänsten ett fullständigt uttag med patientindexet.
+En kombination av patient, vårdgivare och källsystem läggs till i patientindexet när dess första pekare tillkommer, och tas bort när dess sista pekare tas bort. Pekare utan härledd vårdgivare rapporteras inte. Med längre intervall jämför synktjänsten en fullständig hämtning med patientindexet.
 
 ### Användningsfall 3: en FHIR-producent registrerar ett engagemang
 
@@ -194,78 +253,90 @@ En post vars vårdgivare inte går att bestämma rapporteras inte, utan läggs i
 sequenceDiagram
   participant F as FHIR-producent
   participant A as EI-on-FHIR
-  participant K as HSA och tjänstekatalogen
+  participant K as Tjänstekatalogen
   participant R as Register
-  F->>A: PUT DocumentReference?identifier=…
+  F->>A: POST $register (patient, domain, endpoint, sourceSystem, lastUpdated)
   A->>A: Validera token, klientroll och källsystem
-  A->>K: Kontrollera vårdgivare och endpoint
-  A->>R: Sök producentens post med identifieraren
-  alt Ingen träff
-    A->>R: Skapa posten
-    A-->>F: 201 Created
-  else En träff
-    A->>R: Uppdatera posten
-    A-->>F: 200 OK
-  end
+  A->>K: Kontrollera endpoint och slå upp dess vårdgivare
+  A->>R: Skapa eller uppdatera pekaren
+  A-->>F: Pekaren som den sparats
 ```
 
-När en stödtjänst sedan söker patientens poster kommer FHIR-posten med tillsammans med posterna från EI. Har samma källa också en RIV-TA-post för samma patient, tjänstedomän och logiska adress väljer en stödtjänst som kan FHIR FHIR-posten och hoppar över RIV-TA-anropet.
+När samma källa också har en EI-post för samma patient, tjänst och vårdgivare finns två pekare, en med `logicalAddress` och en med `endpoint`. En stödtjänst som kan FHIR väljer den med `endpoint` och hoppar över RIV-TA-anropet. Synken slår ihop dem till en uppgift i patientindexet.
 
-## 8. Driftsättning
+## 10. Härledning av vårdgivare
 
-EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och exponeras bara internt via samverkansinfrastrukturens API-gateway. Registret för FHIR-producenter är en egen databas i samma miljö. Massuttag körs mot en läsreplika om en sådan finns, så att de inte belastar EI:s skrivningar. Synktjänsten driftas för sig.
+Indexet bestämmer vårdgivaren för varje pekare när den läses in, i den här ordningen:
 
-## 9. Tvärgående aspekter
+1. **Från registret:** vårdgivaren för endpointens organisation i tjänstekatalogen.
+2. **Från EI, dataController:** om den är en vårdgivare i HSA.
+3. **Från EI, logicalAddress:** organisationen för den logiska adressen, och därifrån uppåt i HSA till vårdgivaren.
+4. **Från EI, källsystemet:** ett register över källsystem som bara betjänar en vårdgivare.
+
+Går vårdgivaren inte att bestämma saknar pekaren `careProvider`. Den syns ändå i uppslag på patient och domän, men inte i ett uppslag avgränsat till vårdgivare, och synken rapporterar den inte. Sådana pekare läggs i en kö för manuell hantering, och andelen följs upp.
+
+HSA ändras när verksamheter omorganiseras. Indexet gör därför om härledningen när en organisation byter plats i HSA, och med jämna mellanrum för alla pekare. En pekare som får en ny vårdgivare syns i ändringsflödet som borttagen med den gamla och tillkommen med den nya, så att patientindexet flyttar uppgiften.
+
+## 11. Driftsättning
+
+EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och exponeras bara internt via samverkansinfrastrukturens API-gateway. Registret för FHIR-producenter och de härledda vårdgivarna lagras i en egen databas i samma miljö. Fullständiga hämtningar ur ändringsflödet körs mot en läsreplika om en sådan finns, så att de inte belastar EI:s skrivningar. Synktjänsten driftas för sig.
+
+## 12. Tvärgående aspekter
 
 | Aspekt | Lösning |
 |---|---|
 | Autentisering | SMART Backend Services. Klienterna är registrerade system |
-| Behörighet | Tre klientroller. En stödtjänst får läsa och söka med patient; en synktjänst får dessutom söka utan patient och göra massuttag; en producent får bara skriva och ta bort sina egna poster i registret |
+| Behörighet | Tre klientroller. En stödtjänst får göra uppslag; en synktjänst får dessutom läsa ändringsflödet; en producent får bara registrera och avregistrera sina egna pekare |
 | Spärr | Prövas inte i API:t, som i dagens EI. Stödtjänsten prövar när den lämnar ut journalinformation |
-| Loggning | Varje anrop loggas med klient, tidpunkt, interaktion, parametrar och antal poster. Massuttag loggas per uttag |
-| Identifierare | HSA-id anges med `urn:oid:1.2.752.29.4.19`, personnummer och samordningsnummer med HL7 Swedens URI:er. API:et tar emot RIV-TA:s OID:er i sökningar |
+| Loggning | Varje anrop loggas med klient, tidpunkt, operation, parametrar och antal pekare |
+| Identifierare | HSA-id anges med `urn:oid:1.2.752.29.4.19`, personnummer och samordningsnummer med HL7 Swedens URI:er. API:et tar emot RIV-TA:s OID:er |
 | Tid | EI:s tidsstämplar tolkas som svensk tid och anges med tidszon |
 | Fel | `OperationOutcome` med statuskod. `503` när EI inte svarar |
-| Kapacitet | Paginering med `_count`. Gräns för anrop per klient, med `429` |
+| Kapacitet | Sidindelning i `$changes` och i stora uppslag. Gräns för anrop per klient, med `429` |
 
-## 10. Arkitekturbeslut
+## 13. Arkitekturbeslut
 
 | Id | Beslut | Alternativ | Skäl |
 |---|---|---|---|
-| D1 | FHIR R5 (5.0.0) | R4, som NRL, EHDS-bryggan och HL7 Swedens basprofiler | Tjänstekatalogen och övriga delar av samverkansinfrastrukturen är R5. Bulk Data Access finns bara publicerad för R4, så kravet på `$export` står i text. R5 ger också inbyggda prenumerationer, om de behövs senare |
-| D2 | API:et läser EI:s databas eller en läsreplika, som ett nytt gränssnitt i det nationella EI | Anropa FindContent per sökning; egen kopia fylld via ProcessNotification | FindContent kräver patient och kan inte ge ändringar, så användningsfall 2 blir omöjligt. En egen kopia blir ett nytt register att förvalta, och mottagare av notiser får i dag inte lagra posterna |
-| D3 | En resurs per EI-post, ingen sammanslagning | En resurs per patient, källa och tjänstedomän | Enkel och trogen mappning. Den som behöver sammanslagning, som synken, gör den själv |
-| D4 | Borttagna poster visas som `superseded` från en borttagslogg med lagringstid | Bara fullständig avstämning; borttag via egen notismottagare | Synken behöver se borttag snabbt för att kunna ta bort uppgifter i patientindexet |
-| D5 | Poster från EI är skrivskyddade via API:et | Registrering i EI via FHIR | Inga ändringar för källor som implementerar tjänstekontrakten, och EI behöver inget nytt skrivgränssnitt |
-| D6 | Ingen spärrprövning i API:t | Prövning per anrop | Klienterna är tekniska stödtjänster utan användare. Prövningen görs när journalinformation lämnas ut, som i dag |
-| D7 | Synk med `_lastUpdated` och Bulk Data, utan prenumerationer | Prenumerationer enligt Subscriptions Backport | Enklast, och samma mönster som NRL. Prenumerationer kan läggas till senare |
-| D8 | Synktjänsten är en egen komponent | Inbyggd i API:t | API:et blir oberoende av eHM:s API, och synken kan ändras eller bytas utan att API:et påverkas |
-| D9 | SMART Backend Services med tre klientroller | Bara klientcertifikat | Samma mönster som EHDS-bryggan, och behörigheter kan uttryckas per klient |
-| D10 | FHIR-producenter registrerar i ett eget register i EI-on-FHIR | Översätta FHIR-registreringar till Update i EI | En post i EI ska gå att anropa med RIV-TA, och en källa som bara har FHIR kan inte det. Registret kräver ingen ändring i EI |
-| D11 | Hämtningsprotokollet anges i `content.profile` som Coding, med `fhir` och endpointens URL för FHIR-poster | En egen extension; skilda profiler för RIV-TA och FHIR | Standardelement med standardsökparameter (`format-code`), och en profil för båda |
-| D12 | En källa med båda gränssnitten har två poster, som inte slås ihop. De matchas på patient, tjänstedomän och logisk adress | Slå ihop till en resurs med två `content` | Ingen samordning mellan EI och registret vid skrivning, och samma regel som D3 |
+| D1 | FHIR R5 (5.0.0) | R4, som NRL, EHDS-bryggan, EURIDICE och HL7 Swedens basprofiler | Tjänstekatalogen och övriga delar av samverkansinfrastrukturen är R5. Ett API med operationer och `Parameters` skiljer sig lite mellan versionerna, så valet påverkar klienterna mindre än det skulle med resurser |
+| D2 | API:et läser EI:s databas eller en läsreplika, som ett nytt gränssnitt i det nationella EI | Anropa FindContent per uppslag; egen kopia fylld via ProcessNotification | FindContent kan inte ge ett ändringsflöde, så användningsfall 2 blir omöjligt. En egen kopia blir ett nytt register att förvalta, och mottagare av notiser får i dag inte lagra posterna |
+| D3 | Pekar-API med operationer och `Parameters` | En `DocumentReference` per pekare, som i NRL | Minimal overhead, enkelt för tjänster utan FHIR-stöd, personnummer bara i anropets kropp, och tydligt att en pekare inte är ett dokument. Behöver konsumenter enligt EURIDICE fråga indexet med IHE MHD kan en vy med `DocumentReference` läggas ovanpå senare |
+| D4 | En pekare per EI-post eller registrering, ingen sammanslagning | En pekare per patient, källa och domän | Enkel och trogen mappning. Den som behöver sammanslagning, som synken, gör den själv |
+| D5 | Borttagna pekare syns som `removed` i ändringsflödet, via en borttagslogg i EI | Bara fullständig avstämning | Synken behöver se borttag snabbt för att kunna ta bort uppgifter i patientindexet |
+| D6 | EI:s poster är skrivskyddade via API:et | Registrering i EI via API:et | Inga ändringar för källor som implementerar tjänstekontrakten, och EI behöver inget nytt skrivgränssnitt |
+| D7 | Ingen spärrprövning i API:t | Prövning per anrop | Klienterna är tekniska stödtjänster utan användare. Prövningen görs när journalinformation lämnas ut, som i dag |
+| D8 | Synk med ett eget ändringsflöde och cursor. Inga notiser till konsumenter i första versionen | Bulk Data `$export` och sökning på `_lastUpdated`; notiser via prenumeration | Bulk Data finns bara för R4, och ett flöde med cursor ger både grundladdning och löpande synk i en operation. Inget av användningsfallen kräver notiser; en topic per domän kan läggas till senare |
+| D9 | Synktjänsten är en egen komponent | Inbyggd i API:et | API:et blir oberoende av eHM:s API, och synken kan ändras eller bytas utan att API:et påverkas |
+| D10 | SMART Backend Services med tre klientroller | Bara klientcertifikat | Samma mönster som EHDS-bryggan, och behörigheter kan uttryckas per klient |
+| D11 | FHIR-producenter registrerar i ett eget register, med `$register` eller genom att indexet prenumererar hos dem | Översätta registreringar till Update i EI | En post i EI ska gå att anropa med RIV-TA, och en källa som bara har FHIR kan inte det. Registret kräver ingen ändring i EI |
+| D12 | Platsen avgör protokollet: `endpoint` för FHIR, `logicalAddress` för RIV-TA | Ett eget fält för protokollet | Ett fält mindre, och ingen risk att plats och protokoll säger emot varandra |
+| D13 | En källa med båda gränssnitten har två pekare, som matchas på patient, domän, tjänst och vårdgivare | Slå ihop till en pekare med två platser | Ingen samordning mellan EI och registret vid skrivning. Med härledd vårdgivare behöver producenten inte ange samma logiska adress som i EI |
+| D14 | Indexet härleder vårdgivaren när pekaren läses in, och gör om det när HSA ändras | Varje konsument går uppåt i HSA själv | Görs en gång och lika för alla. EHDS-bryggan kan avgränsa på vårdgivare, och synken får vårdgivaren direkt |
+| D15 | Pekaren anger både tjänstedomän (`domain`) och specifik tjänst (`service`) | Bara tjänstedomän | EI:s categorization pekar ut den specifika tjänsten, till exempel GetDiagnosis, och utan den kan en stödtjänst inte avgöra om just den tjänsten har något |
 
-## 11. Risker och öppna frågor
+## 14. Risker och öppna frågor
 
 | Risk eller fråga | Konsekvens | Hantering |
 |---|---|---|
-| EI:s förvaltning kan inte ge läsåtkomst till databasen eller bygga borttagsloggen | D2 och D4 faller | Stäm av tidigt. Reservlösning: egen kopia via ProcessNotification, efter beslut om lagring |
-| Massuttag belastar EI | Sämre svarstider för Update och FindContent | Läsreplika, uttag nattetid |
-| Poster där dataController är källsystemets HSA-id | Synken kan inte bestämma vårdgivaren för alla poster | Uppslag via logisk adress och register över källsystem, kö för manuell hantering, mät andelen |
-| Vårdgivarnas uppdrag för synken saknas | Användningsfall 2 kan inte tas i drift | Uppdraget utreds parallellt |
+| EI:s förvaltning kan inte ge läsåtkomst till databasen eller bygga borttagsloggen | D2 och D5 faller | Stäm av tidigt. Reservlösning: egen kopia via ProcessNotification, efter beslut om lagring |
+| Fullständig hämtning ur ändringsflödet är stor | Grundladdning och avstämning belastar EI och tar lång tid | Läsreplika, hämtning nattetid. Utred om en asynkron variant behövs |
+| Härledningen av vårdgivare: finns ett attribut i HSA för ansvarig vårdgivare, eller krävs att man går uppåt i trädet? | Påverkar hur vårdgivarhärledningen byggs och hur snabbt den kan göras om | Stäm av med HSA:s förvaltning |
+| Omorganisationer i HSA | Pekare med inaktuell vårdgivare, och fel i patientindexet | Gör om härledningen vid ändringar i HSA och periodiskt (avsnitt 10) |
+| Pekare där varken dataController eller logisk adress leder till en vårdgivare | Synken kan inte rapportera dem, och de syns inte i uppslag per vårdgivare | Register över källsystem, kö för manuell hantering, mät andelen |
+| Kodning av `domain` och `service` för FHIR-tjänster | Pekare från registret kan inte jämföras med EI:s | Bestäm per tjänst, till exempel för Fasta kontakter, vilken domän och tjänst den motsvarar i EI |
+| Vårdgivarnas uppdrag för synken saknas | Användningsfall 2 kan inte tas i drift | Uppdraget utreds parallellt, och eHM:s sekretesskydd kontrolleras |
 | eHM:s API är inte specificerat | Synktjänstens klient kan inte byggas färdigt | Bygg läsning och aggregering först |
-| Fältlistan och nyckeln i EI är inte avstämda mot TKB:n | Mappningen eller resursens id kan behöva ändras | Stäm av mot TKB:n för `riv:itintegration:engagementindex` |
-| En FHIR-producent anger inte samma logiska adress som sin RIV-TA-post | Konsumenter kan inte se att två poster är samma källa, och kan anropa båda | Krav i IG:n; uppföljning av poster i registret utan logisk adress för vårdgivare som också finns i EI |
+| EURIDICE och utkastet till EHDS:s formatakt bygger på FHIR R4 och IHE MHD | Konsumenter enligt EURIDICE kan inte fråga indexet direkt | Vy med `DocumentReference` om behovet uppstår (D3) |
+| Fältlistan och nyckeln i EI är inte avstämda mot TKB:n | Mappningen kan behöva ändras | Stäm av mot TKB:n för `riv:itintegration:engagementindex` |
 | En källa som byter till FHIR slutar med Update innan den registrerar i registret | Engagemangen syns inte under bytet | Rutin vid byte: registrera i registret först |
 | Vårdgivarnas FHIR-endpoints finns inte i tjänstekatalogen | Registreringar avvisas | Stäm av hur endpoints för tjänster som Fasta kontakter registreras |
 
-Fler öppna frågor finns i IG:n, på sidan Öppna frågor.
+## 15. Referenser
 
-## 12. Referenser
-
-- IG:n i detta repo: `input/` och `sushi-config.yaml`
+- IG:n i detta repo: `input/` och `sushi-config.yaml` (beskriver ännu den tidigare modellen)
 - [EHDS-bryggans IG](https://github.com/Inera-AB/EHDS-brygga), sidan Arkitektur
 - NHS England, [National Record Locator](https://digital.nhs.uk/services/national-record-locator)
-- [Bulk Data Access](https://hl7.org/fhir/uv/bulkdata/) och [SMART Backend Services](https://hl7.org/fhir/smart-app-launch/backend-services.html)
+- [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html) (EURIDICE), sidorna om medlemsstaternas arkitekturer och capability discovery
+- [FHIR R5 Subscriptions](https://hl7.org/fhir/R5/subscriptions.html) och [SMART Backend Services](https://hl7.org/fhir/smart-app-launch/backend-services.html)
 - Tjänstedomänen `riv:itintegration:engagementindex` och dess TKB
 - Promemorian S2026/01360 om eHM:s patientindex
