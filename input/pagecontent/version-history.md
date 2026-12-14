@@ -6,13 +6,13 @@ Den här sidan beskriver vad som har ändrats i varje version. Listan över alla
 
 ### Features
 
-- Första utkastet av EI-on-FHIR: ett FHIR R5-API ovanpå dagens engagemangsindex, med NHS Englands National Record Locator som förebild
-- Två användningsfall: stödtjänster som hittar var information finns, och synk till eHM:s patientindex
-- Profilen Engagemangspost på `DocumentReference`, med en resurs per post i EI
-- Extensions för logisk adress, källsystem, ägare och senaste innehåll
-- Sökparametrarna `logical-address` och `source-system`
-- Borttagna poster med status `superseded` under borttagsloggens lagringstid
-- Massuttag med Bulk Data `$export`, med kravet i text eftersom Bulk Data Access bara finns för R4
+- Första utkastet av EI-on-FHIR: ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, med NHS Englands National Record Locator som förebild i vad indexet gör
+- Tre användningsfall: stödtjänster som hittar var information finns, synk till eHM:s patientindex, och FHIR-producenter som registrerar engagemang
+- Fyra operationer på systemnivå med `Parameters`: `$locate`, `$changes`, `$register` och `$unregister`, alla med POST
+- Pekaren som tupel: patient, tjänst, aktör, endpoint eller logisk adress, vårdgivare, källsystem och tidpunkt
+- Vårdgivaren härleds av indexet, och härledningen görs om när HSA ändras
+- Ändringsflöde med cursor, där borttagna pekare syns via en borttagslogg i EI
+- Tjänst och aktör: tjänstedomän och categorization från EI, IG:n och ActorDefinition från registret, med canonical URL som i tjänstekatalogen men utan version
+- Registreringar verifieras mot de roller som endpointen är ansluten med i tjänstekatalogen
+- OpenAPI-beskrivning för tjänster utan FHIR-verktyg
 - CapabilityStatement för EI-on-FHIR som server
-- Eget register för källor som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter: registrering med villkorad update och borttag med delete, enligt NRL:s producent-API
-- Hämtningsprotokoll i `content.profile` (`riv-ta`, `fhir`), med regler för hur en konsument väljer när samma källa har båda

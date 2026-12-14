@@ -1,21 +1,15 @@
-Implementatörer, till exempel FHIR-producenter som vill kontrollera sina registreringar, kan validera engagemangsposter mot profilen med [HL7 FHIR Validator](https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator) och IG-paketet (se [Nedladdningar](downloads.html)):
+Exemplen i IG:n visar anrop och svar för varje operation:
 
-```
-java -jar validator_cli.jar engagemangspost.json -version 5.0.0 -ig inera.ei.engagementindex#current \
-  -profile https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement
-```
-
-Exemplen i IG:n visar giltiga instanser:
-
-| Exempel | Profil |
-|---|---|
-| [Aktuell engagemangspost](DocumentReference-EngagemangspostAktuell.html) | Engagemangspost |
-| [Engagemangspost från en FHIR-producent](DocumentReference-EngagemangspostFhir.html) | Engagemangspost |
-| [Engagemangspost med källsystemet som personuppgiftsansvarig](DocumentReference-EngagemangspostKallsystemSomPuA.html) | Engagemangspost |
-| [Borttagen engagemangspost](DocumentReference-EngagemangspostBorttagen.html) | Engagemangspost |
-| [Sökresultat för en patient](Bundle-SokresultatForPatient.html) | Bundle |
+| Operation | Anrop | Svar |
+|---|---|---|
+| `$locate` | [Uppslag: anrop](Parameters-LocateRequest.html) | [Uppslag: svar](Parameters-LocateResponse.html) |
+| `$changes` | [Ändringsflöde: anrop](Parameters-ChangesRequest.html) | [Ändringsflöde: svar](Parameters-ChangesResponse.html) |
+| `$register` | [Registrering: anrop](Parameters-RegisterRequest.html) | [Registrering: svar](Parameters-RegisterResponse.html) |
+| `$unregister` | [Avregistrering: anrop](Parameters-UnregisterRequest.html) | [Avregistrering: svar](Parameters-UnregisterResponse.html) |
 {:.grid}
 
-Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Någon testmiljö för EI-on-FHIR finns inte än.
+Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Fasta kontakters IG-URL och ActorDefinition i exemplen är illustrativa, eftersom tjänstens IG inte är publicerad.
 
-Kodsystemen för tjänstedomäner och kategorier är utdrag. Validatorn varnar därför för koder som inte finns i utdraget; det är väntat.
+Anrop och svar är `Parameters`, så [HL7 FHIR Validator](https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator) kontrollerar dem mot FHIR R5 men inte mot operationens parametrar. En klient utan FHIR-verktyg kan i stället kontrollera sina anrop mot [OpenAPI-beskrivningen](ei-on-fhir-openapi.json), som har samma exempel.
+
+Någon testmiljö för EI-on-FHIR finns inte än.

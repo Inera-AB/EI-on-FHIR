@@ -1,31 +1,41 @@
-Följande frågor är inte avgjorda. Svaren kan ändra profilen, API:et eller arkitekturen.
+Följande frågor är inte avgjorda. Svaren kan ändra API:et eller arkitekturen.
 
 ### Engagemangsindex
 
 - **Åtkomst till EI:s data.** SAD:en föreslår att API:et läser EI:s databas, eller en läsreplika, som ett nytt gränssnitt i det nationella EI. Kan EI:s förvaltning ta det åtagandet, och vilken last tål databasen?
-- **Borttagslogg.** Behåller EI borttagna poster i dag? Om inte behövs en borttagslogg i EI. Hur länge ska den sparas? Lagringstiden avgör hur långt avbrott synken klarar utan fullständig avstämning.
-- **Fältlistan.** Mappningen ska stämmas av mot tjänstekontraktsbeskrivningen för `riv:itintegration:engagementindex`, så att alla fält i en engagemangspost kommer med.
+- **Borttagslogg.** Behåller EI borttagna poster i dag? Om inte behövs en borttagslogg i EI. Hur länge ska den sparas? Lagringstiden avgör hur gammal en cursor i `$changes` får vara.
+- **Fältlistan.** Mappningen ska stämmas av mot tjänstekontraktsbeskrivningen för `riv:itintegration:engagementindex`.
 - **Tidszon.** Bekräfta att EI:s tidsstämplar är svensk tid.
-- **Stabilt id.** Vilken nyckel i EI identifierar en post, så att resursens id kan härledas ur den och inte ändras?
+
+### Vårdgivaren
+
+- **HSA.** Finns ett attribut i HSA för ansvarig vårdgivare, eller måste indexet gå uppåt i trädet?
+- **Andel utan vårdgivare.** Hur stor andel av posterna i EI har källsystemets HSA-id i dataController, och hur många källsystem betjänar flera vårdgivare?
+
+### Tjänster, aktörer och katalogen
+
+- **Extensionen för roller.** Tjänstekatalogen har ett förslag på extensionen `tk-endpoint-payload-actor` på `Endpoint.payload` ([PR #20](https://github.com/Inera-AB/tjanstekatalog/pull/20)). En federationsmedlemskatalog behöver använda samma extension.
+- **Anslutning per roll.** Hur ser anslutningsprocessen ut när en endpoint ansluts med en roll, till exempel test mot rollens CapabilityStatement?
+- **Fasta kontakter.** Vilka roller och, om tjänsten också finns som tjänstekontrakt, vilken ConceptMap publicerar Fasta kontakters IG?
+- **FHIR-endpoints i tjänstekatalogen.** Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst?
 
 ### Register för FHIR-producenter
 
-- **Fasta kontakter.** Vilken tjänstedomän (`type`) har Fasta kontakter, och ska FHIR-poster också kunna ange tjänstens IG?
 - **Koppling mellan klient och källsystem.** Hur binds en producents klient till dess källsystem (HSA-id)?
-- **FHIR-endpoints i tjänstekatalogen.** Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst i tjänstekatalogen, så att API:et kan kontrollera den?
-- **Avstämning för producenter.** Behöver producenterna kunna söka sina egna poster för att stämma av mot sitt källsystem?
+- **Avstämning för producenter.** Behöver producenterna kunna hämta sina egna pekare för att stämma av mot sitt källsystem?
+- **Prenumeration.** Vilka producenter stöder prenumeration, och vilken topic ska indexet prenumerera på?
 
 ### Synk till eHM:s patientindex
 
 - **Uppdrag.** Hur ger vårdgivarna Inera i uppdrag att rapportera till patientindexet för deras räkning, och räcker det för att använda EI:s information för det ändamålet?
 - **eHM:s API.** Hur rapporteras och tas uppgifter bort i patientindexet, och hur identifieras ett journalsystem?
-- **Vårdgivaren.** Hur stor andel av posterna har källsystemets HSA-id i dataController, och hur många källsystem betjänar flera vårdgivare?
 
 ### Säkerhet
 
-- **Behörighet för synk.** Hur uttrycks behörigheten för sökning utan patient och massuttag i token: som en egen scope eller som en klientroll i auktoriseringstjänsten?
+- **Behörighet i token.** Hur uttrycks klientroll och producentens källsystem i token, när API:et inte har resurser som SMART:s scopes kan avse?
 - **Auktoriseringstjänst.** Vilken av Ineras auktoriseringstjänster utfärdar token till stödtjänsterna i samverkansinfrastrukturen?
 
 ### IG:n
 
 - **Paket-id och canonical.** IG:n har tagit över paket-id och canonical från den arkiverade FHIR-EI-specen (branchen `arkiv/fhir-ei-vision`), som aldrig publicerades. Ska en framtida bredare IG få egna?
+- **Vy för EURIDICE.** Behöver konsumenter enligt EU:s Health Data API fråga indexet med IHE MHD? I så fall kan en vy med `DocumentReference` läggas ovanpå pekar-API:t.
