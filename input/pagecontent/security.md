@@ -13,6 +13,8 @@ Klienter autentiserar sig enligt [SMART Backend Services](https://hl7.org/fhir/s
 | Producent | Källsystem som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter | `$register` och `$unregister`, för det källsystem klienten är registrerad för |
 {:.grid}
 
+Patientåtkomst via 1177 är en trolig utökning (se [Användningsfall](use-cases.html)). Den kräver en fjärde roll, invånartjänst, som bara får anropa `$locate` för den inloggade invånaren och dem hen företräder som ombud eller vårdnadshavare. 1177 anropar då för en enskild användares räkning, vilket den här versionen av API:et inte tillåter.
+
 API:et har inga resurser, så SMART:s resursbaserade scopes passar inte. Hur klientrollen och producentens källsystem uttrycks i token är en [öppen fråga](open-issues.html).
 
 ### Spärr och ändamål

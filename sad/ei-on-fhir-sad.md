@@ -1,6 +1,6 @@
 # SAD: EI-on-FHIR
 
-Utkast 0.2 · 2026-12-09
+Utkast 0.3 · 2026-12-14
 
 EI-on-FHIR är ett litet pekar-API ovanpå det nationella engagemangsindexet (EI). Det svarar på var det finns information om en patient: hos vilken endpoint eller logisk adress, inom vilken tjänst, hos vilken vårdgivare och när den senast ändrades. Det har tre användningsfall:
 
@@ -20,11 +20,13 @@ IG:n i repot specificerar API:et: OperationDefinitions för operationerna, exemp
 |---|---|
 | Användningsfall 1: uppslag för EHDS-bryggan och andra interna stödtjänster | Ändringar i hur källor som implementerar tjänstekontrakten registrerar i EI (Update, ProcessNotification) |
 | Användningsfall 2: ändringsflöde för synk till eHM:s patientindex | eHM:s API för patientindexet |
-| Användningsfall 3: ett eget register där FHIR-producenter registrerar engagemang | Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177 |
+| Användningsfall 3: ett eget register där FHIR-producenter registrerar engagemang | Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177. Patientåtkomst via 1177 är en trolig utökning, se nedan |
 | Härledning av vårdgivare för varje pekare | Notiser till konsumenter om ändrade pekare (kan läggas till senare, D8) |
 | Synktjänsten som konsument av API:et | Hämtning av journalinformation från källorna |
 
 Den tidigare, bredare visionen för ett FHIR-baserat index, med flera försörjningssätt, åtkomstkontroll per användare och juridiska frågor, finns kvar på branchen [`arkiv/fhir-ei-vision`](https://github.com/Inera-AB/EI-on-FHIR/tree/arkiv/fhir-ei-vision) och ligger utanför den här lösningen.
+
+**Trolig utökning: patientåtkomst.** Det är troligt att 1177 kommer att vilja använda indexet för att dynamiskt anpassa invånarens upplevelse efter vilka uppgifter som finns om hen, till exempel genom att bara visa de vårdgivare och informationsmängder där det finns något. Utökningen ingår inte i den här versionen, men lösningen ska inte stänga den. Hur den skulle fungera beskrivs i avsnitt 12, och vad den kräver i avsnitt 15 och 17.
 
 ## 2. Krav
 
@@ -110,7 +112,7 @@ flowchart LR
 
 - **Ett nytt gränssnitt i det nationella EI, inte en ny tjänst med egen kopia.** API:et läser EI:s data direkt, och lagringen sker där EI redan får lagra (D2).
 - **Ett pekar-API i stället för dokumentresurser.** Tre slags operationer: uppslag (`$locate`), ändringsflöde (`$changes`) och registrering (`$register`, `$unregister`). De tar emot och returnerar korta `Parameters` (D3).
-- **Indexet vet var, konsumenten frågar källan vad.** Pekaren bär patient, tjänst, plats, vårdgivare, källsystem och tidpunkt. Allt annat om endpointen hämtas ur tjänstekatalogen eller CapabilityStatement.
+- **Indexet vet var, konsumenten frågar källan vad, för REST-FHIR-baserade informationsförsörjningstjänster.** När källan är ett FHIR-API som konsumenten kan fråga direkt bär pekaren patient, tjänst, plats, vårdgivare, källsystem och tidpunkt. Allt annat om endpointen hämtas ur tjänstekatalogen eller endpointens CapabilityStatement, och vad som finns för patienten frågar konsumenten källan om (avsnitt 9). För tjänstekontrakt via tjänsteplattformen gäller principen inte fullt ut: där anropas varje kontrakt för sig, så pekaren anger som i dag också vilket kontrakt källan har information för (categorization i `actor`).
 - **Indexet härleder vårdgivaren, en gång.** Varje pekare får sin vårdgivare när den läses in, så att varken EHDS-bryggan eller synktjänsten behöver gå uppåt i HSA själva (D14).
 - **Platsen avgör protokollet.** En pekare med `endpoint` hämtas med FHIR, en med `logicalAddress` med RIV-TA (D12).
 - **Borttag syns.** Ändringsflödet visar borttagna pekare, så att synken kan ta bort uppgifter i patientindexet (D5).
@@ -386,6 +388,36 @@ sequenceDiagram
 
 När samma källa också har en EI-post för samma patient, tjänst, aktör och vårdgivare finns två pekare, en med `logicalAddress` och en med `endpoint`. En stödtjänst som kan FHIR väljer den med `endpoint` och hoppar över RIV-TA-anropet. Synken slår ihop dem till en uppgift i patientindexet.
 
+### Trolig utökning: 1177 anpassar sig efter vad som finns för patienten
+
+```mermaid
+sequenceDiagram
+  participant I as Invånaren
+  participant W as 1177
+  participant A as EI-on-FHIR
+  participant T as Källorna
+  I->>W: Loggar in
+  W->>A: POST $locate (patient: den inloggade)
+  A->>A: Validera token: invånartjänst, bara den inloggades pekare
+  A-->>W: Pekare
+  W->>W: Välj vilka vårdgivare och informationsmängder vyn ska utgå från
+  opt REST-FHIR-tjänster
+    W->>T: batch med _summary=count per resurstyp
+    T-->>W: Antal per resurstyp, efter källans regler för vad invånaren får se
+  end
+  W-->>I: Anpassad vy
+  I->>W: Väljer
+  W->>T: Hämtar informationen
+```
+
+I dag frågar 1177 Journalen EI var det finns information, och hämtar sedan från källorna. Med utökningen använder 1177 pekarna också för att forma upplevelsen innan invånaren har valt något: vilka vårdgivare och informationsmängder som visas, i vilken ordning, och vad som kan döljas för att det inte finns något. API:et ändras inte. Uppslaget är detsamma som i användningsfall 1, men konsumenten är en invånartjänst. Det kräver:
+
+- **En klientroll för invånartjänster.** 1177 är en systemklient som agerar för en inloggad invånare. Rollen får bara slå upp pekare för den patient som token anger, eller för den som invånaren är ombud eller vårdnadshavare för enligt 1177:s regler (avsnitt 15).
+- **Källan avgör vad som visas.** En pekare säger att källan har något, inte att invånaren får se det. Vårdgivaren bestämmer vad som visas i 1177, till exempel med fördröjd visning. 1177 kan därför använda pekarna för att välja vad den frågar källorna om, men visar inte att något finns förrän källan har svarat. För REST-FHIR-tjänster gör den riktade frågan med `_summary=count` det i ett anrop per källa, och källan prövar sina regler också där (avsnitt 9).
+- **Rätt granularitet.** För att anpassa vyn per informationsmängd behöver 1177 antingen pekare per kontrakt, som categorization i EI, eller en riktad fråga till varje källa. Det är samma avvägning som i avsnitt 9.
+- **Aktualitet.** Ett nytt besök ska synas när invånaren loggar in. Pekarna är lika aktuella som källornas registreringar i EI och registret.
+- **Ändamål.** Visar 1177 något som bara bygger på pekarna, till exempel att det finns uppgifter hos en viss vårdgivare, används indexet till mer än att hitta vart ett anrop ska gå. Det behöver bedömas rättsligt, på samma sätt som synken (avsnitt 3).
+
 ## 13. Härledning av vårdgivare
 
 Indexet bestämmer vårdgivaren för varje pekare när den läses in, i den här ordningen:
@@ -408,7 +440,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | Aspekt | Lösning |
 |---|---|
 | Autentisering | SMART Backend Services. Klienterna är registrerade system |
-| Behörighet | Tre klientroller. En stödtjänst får göra uppslag; en synktjänst får dessutom läsa ändringsflödet; en producent får bara registrera och avregistrera sina egna pekare |
+| Behörighet | Tre klientroller. En stödtjänst får göra uppslag; en synktjänst får dessutom läsa ändringsflödet; en producent får bara registrera och avregistrera sina egna pekare. Patientåtkomst via 1177 (trolig utökning, avsnitt 12) kräver en fjärde roll, som bara får slå upp pekare för den inloggade invånaren och dem hen företräder |
 | Spärr | Prövas inte i API:t, som i dagens EI. Stödtjänsten prövar när den lämnar ut journalinformation |
 | Loggning | Varje anrop loggas med klient, tidpunkt, operation, parametrar och antal pekare |
 | Identifierare | HSA-id anges med `urn:oid:1.2.752.29.4.19`, personnummer och samordningsnummer med HL7 Swedens URI:er. API:et tar emot RIV-TA:s OID:er |
@@ -455,6 +487,7 @@ EI-on-FHIR driftas tillsammans med det nationella EI, nära dess databas, och ex
 | Fältlistan och nyckeln i EI är inte avstämda mot TKB:n | Mappningen kan behöva ändras | Stäm av mot TKB:n för `riv:itintegration:engagementindex` |
 | En källa som byter till FHIR slutar med Update innan den registrerar i registret | Engagemangen syns inte under bytet | Rutin vid byte: registrera i registret först |
 | Vårdgivarnas FHIR-endpoints finns inte i tjänstekatalogen | Registreringar avvisas | Stäm av hur endpoints för tjänster som Fasta kontakter registreras |
+| Patientåtkomst via 1177 är en trolig utökning (avsnitt 12) | En klientroll som agerar för en invånare, och pekare som kan avslöja att det finns uppgifter som invånaren ännu inte får se, till exempel vid fördröjd visning | API:et ändras inte, utökningen läggs i behörigheten. 1177 bekräftar mot källan innan något visas. Ändamålet bedöms rättsligt innan utökningen tas i drift |
 | Extensionen för roller (`tk-endpoint-payload-actor`) är ett förslag i tjänstekatalogen ([PR #20](https://github.com/Inera-AB/tjanstekatalog/pull/20)), och en federationsmedlemskatalog behöver samma extension | Registreringar kan inte verifieras mot en roll förrän katalogen har den (D16) | Följ förslaget till beslut. Stäm av anslutningsprocessen per roll, och att federationsmedlemskataloger använder samma extension |
 
 ## 18. Referenser

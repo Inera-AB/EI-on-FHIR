@@ -35,6 +35,12 @@ Följande frågor är inte avgjorda. Svaren kan ändra API:et eller arkitekturen
 - **Behörighet i token.** Hur uttrycks klientroll och producentens källsystem i token, när API:et inte har resurser som SMART:s scopes kan avse?
 - **Auktoriseringstjänst.** Vilken av Ineras auktoriseringstjänster utfärdar token till stödtjänsterna i samverkansinfrastrukturen?
 
+### Trolig utökning: patientåtkomst
+
+- **Ändamål.** Får 1177 använda pekarna för att anpassa invånarens upplevelse, och vad gäller om 1177 visar något som bara bygger på pekarna?
+- **Klientroll för invånartjänster.** Hur uttrycks den inloggade invånaren, och dem hen företräder som ombud eller vårdnadshavare, i token?
+- **Fördröjd visning.** Hur undviks att en pekare avslöjar uppgifter som invånaren ännu inte får se?
+
 ### IG:n
 
 - **Paket-id och canonical.** IG:n har tagit över paket-id och canonical från den arkiverade FHIR-EI-specen (branchen `arkiv/fhir-ei-vision`), som aldrig publicerades. Ska en framtida bredare IG få egna?
