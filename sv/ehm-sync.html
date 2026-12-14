@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"5"}
-    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -181,19 +182,20 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="markdown-toc">
 <ul id="markdown-toc">
   <li><a href="#vad-patientindexet-innehåller" id="markdown-toc-vad-patientindexet-innehåller">Vad patientindexet innehåller</a></li>
-  <li><a href="#vårdgivaren" id="markdown-toc-vårdgivaren">Vårdgivaren</a></li>
   <li><a href="#flöde" id="markdown-toc-flöde">Flöde</a></li>
   <li><a href="#aggregering-och-borttag" id="markdown-toc-aggregering-och-borttag">Aggregering och borttag</a></li>
 </ul>
 
 </div>
-<p>En synktjänst kan använda API:et för att fylla eHM:s patientindex för vårdgivarnas räkning, utifrån befintlig data i EI och EI-on-FHIR:s register. Sidan beskriver hur synktjänsten använder API:et. eHM:s API för patientindexet är inte specificerat än och beskrivs inte här.</p>
+<p>En synktjänst använder ändringsflödet för att förse eHM:s patientindex (PDI) för vårdgivarnas räkning, utifrån befintlig data i EI och EI-on-FHIR:s register. Sidan beskriver hur synktjänsten använder API:et. eHM:s API för patientindexet är inte specificerat än och beskrivs inte här.</p>
 
 <p>Synken förutsätter att vårdgivarna har gett Inera i uppdrag att rapportera till patientindexet för deras räkning; se <a href="open-issues.html">Öppna frågor</a>.</p>
 
+<p>Synken är också en förutsättning för EHDS-bryggan. Externa konsumenter hittar vårdgivaren i PDI och bryggans endpoint i NTK, så en vårdgivare som inte finns i PDI går inte att nå via bryggan.</p>
+
 <h3 id="vad-patientindexet-innehåller">Vad patientindexet innehåller</h3>
 
-<p>Enligt promemorian S2026/01360 innehåller patientindexet patientens identitet, vårdgivarens organisationsnummer, vilket journalsystem som har uppgifter om patienten och vårdgivarens elektroniska kontaktuppgifter. Det anger inte vårdenhet, tjänst eller informationsmängd. Flera engagemangsposter motsvarar därför en uppgift i patientindexet.</p>
+<p>Enligt promemorian S2026/01360 innehåller patientindexet patientens identitet, vårdgivarens organisationsnummer, vilket journalsystem som har uppgifter om patienten och vårdgivarens elektroniska kontaktuppgifter. Det anger inte vårdenhet, tjänst eller informationsmängd. Flera pekare motsvarar därför en uppgift i patientindexet.</p>
 
 <table class="grid">
   <thead>
@@ -205,15 +207,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>Patientens identitet</td>
-      <td><code class="language-plaintext highlighter-rouge">subject.identifier</code></td>
+      <td><code class="language-plaintext highlighter-rouge">patient</code></td>
     </tr>
     <tr>
       <td>Vårdgivarens organisationsnummer</td>
-      <td>Vårdgivaren bestäms enligt nedan, och dess organisationsnummer hämtas i HSA eller tjänstekatalogen</td>
+      <td><code class="language-plaintext highlighter-rouge">careProvider</code>, som indexet har härlett. Organisationsnumret hämtas i HSA eller tjänstekatalogen</td>
     </tr>
     <tr>
       <td>Journalsystem</td>
-      <td>Extension <code class="language-plaintext highlighter-rouge">sourceSystem</code> (HSA-id). Hur eHM vill identifiera journalsystem är inte bestämt</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceSystem</code> (HSA-id). Hur eHM vill identifiera journalsystem är inte bestämt</td>
     </tr>
     <tr>
       <td>Elektroniska kontaktuppgifter</td>
@@ -222,17 +224,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </tbody>
 </table>
 
-<h3 id="vårdgivaren">Vårdgivaren</h3>
-
-<p>I poster från registret är <code class="language-plaintext highlighter-rouge">custodian</code> alltid vårdgivaren. I poster från EI är <code class="language-plaintext highlighter-rouge">custodian</code> ofta vårdgivarens HSA-id, men kan vara källsystemets; se <a href="engagement.html">Engagemangsposten</a>. För dem bestämmer synktjänsten vårdgivaren i tur och ordning:</p>
-
-<ol>
-  <li><code class="language-plaintext highlighter-rouge">custodian</code>, om det är en vårdgivare i HSA.</li>
-  <li>Organisationen för postens logiska adress, eller den vårdgivare den hör till.</li>
-  <li>Ett register över källsystem som bara betjänar en vårdgivare.</li>
-</ol>
-
-<p>Går vårdgivaren inte att bestämma rapporterar synktjänsten inte posten. Den läggs i en kö för manuell hantering, och synktjänsten följer upp hur stor andelen sådana poster är.</p>
+<p>Pekare utan <code class="language-plaintext highlighter-rouge">careProvider</code> rapporteras inte. Indexet lägger dem i en kö för manuell hantering och följer upp andelen; se <a href="pointer.html#härledning-av-vårdgivaren">Pekaren</a>.</p>
 
 <h3 id="flöde">Flöde</h3>
 
@@ -247,39 +239,40 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>Grundladdning</td>
-      <td><code class="language-plaintext highlighter-rouge">$export?_type=DocumentReference</code></td>
-      <td>Alla poster med status <code class="language-plaintext highlighter-rouge">current</code></td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code> utan <code class="language-plaintext highlighter-rouge">cursor</code>, därefter med den <code class="language-plaintext highlighter-rouge">cursor</code> som kommer tillbaka</td>
+      <td>Tills <code class="language-plaintext highlighter-rouge">more</code> är <code class="language-plaintext highlighter-rouge">false</code></td>
     </tr>
     <tr>
       <td>Löpande synk</td>
-      <td><code class="language-plaintext highlighter-rouge">DocumentReference?_lastUpdated=gt[senast]&amp;status=current,superseded&amp;_sort=_lastUpdated</code></td>
-      <td>Gränsen sätts till det senaste <code class="language-plaintext highlighter-rouge">meta.lastUpdated</code> som synktjänsten har behandlat, minus en säkerhetsmarginal. Samma post kan då komma flera gånger, så behandlingen ska vara idempotent</td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code> med senaste <code class="language-plaintext highlighter-rouge">cursor</code>, varje synkintervall</td>
+      <td>Cursorn sparas först när sidan är behandlad. Samma ändring kan komma flera gånger, så behandlingen är idempotent</td>
     </tr>
     <tr>
-      <td>Återsynk efter avbrott</td>
-      <td><code class="language-plaintext highlighter-rouge">$export?_type=DocumentReference&amp;_since=[senast]</code></td>
-      <td>När avbrottet är kortare än borttagsloggens lagringstid</td>
+      <td>Efter långt avbrott</td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code> utan <code class="language-plaintext highlighter-rouge">cursor</code></td>
+      <td>När API:et svarar <code class="language-plaintext highlighter-rouge">410 Gone</code>, eftersom cursorn är äldre än borttagsloggens lagringstid</td>
     </tr>
     <tr>
       <td>Avstämning</td>
-      <td><code class="language-plaintext highlighter-rouge">$export?_type=DocumentReference</code></td>
-      <td>Ett fullständigt uttag jämförs med patientindexet med jämna mellanrum, och efter avbrott som är längre än lagringstiden</td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code> utan <code class="language-plaintext highlighter-rouge">cursor</code></td>
+      <td>Med längre intervall jämförs en fullständig grundladdning med patientindexet</td>
     </tr>
   </tbody>
 </table>
 
 <h3 id="aggregering-och-borttag">Aggregering och borttag</h3>
 
-<p>Synktjänsten slår ihop poster per patient, vårdgivare och journalsystem:</p>
+<p>Synktjänsten slår ihop pekare per patient, vårdgivare och källsystem:</p>
 
 <ul>
-  <li>Den första posten med status <code class="language-plaintext highlighter-rouge">current</code> för en kombination ger en ny uppgift i patientindexet.</li>
-  <li>När den sista posten för en kombination får status <code class="language-plaintext highlighter-rouge">superseded</code> tas uppgiften bort ur patientindexet.</li>
+  <li>Den första pekaren som tillkommer för en kombination ger en ny uppgift i patientindexet.</li>
+  <li>När den sista pekaren för en kombination tas bort tas uppgiften bort ur patientindexet.</li>
   <li>Övriga ändringar påverkar inte patientindexet.</li>
-  <li>En källa som har både en RIV-TA-post och en FHIR-post för samma patient ger samma kombination, och därmed en uppgift i patientindexet.</li>
+  <li>En källa som har både en pekare från EI och en från registret ger samma kombination, och därmed en uppgift.</li>
+  <li>När en pekare får ny vårdgivare, efter en omorganisation i HSA, kommer den som borttagen och tillkommen. Uppgiften flyttas då till den nya vårdgivaren.</li>
 </ul>
 
-<p>Synktjänsten behöver därför hålla reda på vilka poster som ingår i varje kombination. Den sparar bara det som krävs för det: postens id, kombinationen och status.</p>
+<p>Synktjänsten behöver därför hålla reda på vilka pekare som ingår i varje kombination. Eftersom en pekare saknar id identifierar synktjänsten den med alla dess fält utom <code class="language-plaintext highlighter-rouge">lastUpdated</code>, och sparar bara det som krävs för aggregeringen.</p>
 
 
 
@@ -309,8 +302,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

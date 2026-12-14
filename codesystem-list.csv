@@ -1,4 +1,2 @@
 URL,Version,Status,OIDs,Name,Title,Description,Used
-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem,0.1.0,draft,,IneraEngagementCategoryCodeSystem,Kodsystem för kategorier inom tjänstedomän,"Kategorier inom en tjänstedomän, som de anges i categorization i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas tillsammans med tjänstedomänerna.",
-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem,0.1.0,draft,,IneraRetrievalProtocolCodeSystem,Kodsystem för hämtningsprotokoll,"Hur en konsument hämtar den information som en engagemangspost pekar ut.",
-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem,0.1.0,draft,,IneraServiceDomainCodeSystem,Kodsystem för tjänstedomäner,"Tjänstedomäner, som de anges i serviceDomain i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas i Ineras förteckning över tjänstedomäner.",
+https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem,0.1.0,draft,,IneraPointerChangeCodeSystem,Kodsystem för ändringar av pekare,"Hur en pekare har ändrats, i ändringsflödet från $changes.",

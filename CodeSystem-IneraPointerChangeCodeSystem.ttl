@@ -1,0 +1,56 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "IneraPointerChangeCodeSystem"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: CodeSystem IneraPointerChangeCodeSystem</b></p><a name=\"IneraPointerChangeCodeSystem\"> </a><a name=\"hcIneraPointerChangeCodeSystem\"> </a><p>Detta case-sensitive kodsystem <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code> definierar följande koder:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Kod</b></td><td><b>Visning</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">added<a name=\"IneraPointerChangeCodeSystem-added\"> </a></td><td>Tillkommen</td><td>Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om.</td></tr><tr><td style=\"white-space:nowrap\">removed<a name=\"IneraPointerChangeCodeSystem-removed\"> </a></td><td>Borttagen</td><td>Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom.</td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [ fhir:v "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"^^xsd:anyURI] ; # 
+  fhir:identifier ( [
+     fhir:value [ fhir:v "IneraPointerChangeCodeSystem" ]
+  ] ) ; # 
+  fhir:version [ fhir:v "0.1.0"] ; # 
+  fhir:name [ fhir:v "IneraPointerChangeCodeSystem"] ; # 
+  fhir:title [ fhir:v "Kodsystem för ändringar av pekare"] ; # 
+  fhir:status [ fhir:v "draft"] ; # 
+  fhir:experimental [ fhir:v false] ; # 
+  fhir:date [ fhir:v "2026-12-09"^^xsd:date] ; # 
+  fhir:publisher [ fhir:v "Inera AB"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "Inera AB" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.inera.se" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Hur en pekare har ändrats, i ändringsflödet från $changes."] ; # 
+  fhir:jurisdiction ( [
+     fhir:coding ( [
+       fhir:system [ fhir:v "urn:iso:std:iso:3166"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "SE" ] ;
+       fhir:display [ fhir:v "Sweden" ]
+     ] )
+  ] ) ; # 
+  fhir:caseSensitive [ fhir:v true] ; # 
+  fhir:content [ fhir:v "complete"] ; # 
+  fhir:count [ fhir:v "2"^^xsd:nonNegativeInteger] ; # 
+  fhir:concept ( [
+     fhir:code [ fhir:v "added" ] ;
+     fhir:display [ fhir:v "Tillkommen" ] ;
+     fhir:definition [ fhir:v "Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om." ]
+  ] [
+     fhir:code [ fhir:v "removed" ] ;
+     fhir:display [ fhir:v "Borttagen" ] ;
+     fhir:definition [ fhir:v "Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom." ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

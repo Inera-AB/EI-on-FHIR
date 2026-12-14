@@ -1,0 +1,162 @@
+{
+  "resourceType" : "OperationDefinition",
+  "id" : "changes",
+  "language" : "sv",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: OperationDefinition changes</b></p><a name=\"changes\"> </a><a name=\"hcchanges\"> </a><p>URL: [base]/$changes</p><h3>Parametrar</h3><table class=\"grid\"><tr><td><b>Användning</b></td><td><b>Namn</b></td><td><b>Omfattning</b></td><td><b>Kardinalitet</b></td><td><b>Typ</b></td><td><b>Bindning</b></td><td><b>Dokumentation</b></td></tr><tr><td>IN</td><td>cursor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#string\">string</a></td><td/><td><div><p>Cursorn från förra svaret. Utelämnas vid grundladdning. Klienten ska inte tolka den.</p>\n</div></td></tr><tr><td>IN</td><td>service</td><td/><td>0..*</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Avgränsar till en eller flera tjänster. Klienten ska använda samma avgränsning med en och samma cursor.</p>\n</div></td></tr><tr><td>IN</td><td>count</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#integer\">integer</a></td><td/><td><div><p>Högsta antal pekare i svaret. Servern kan ge färre.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer</td><td/><td>0..*</td><td/><td/><td><div><p>En tillkommen eller borttagen pekare, i den ordning ändringarna skedde.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.change</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#code\">code</a></td><td><a href=\"ValueSet-IneraPointerChangeValueSet.html\">Ändringar av pekare</a> (Required)</td><td><div><p>added eller removed.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.patient</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.service</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.actor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.endpoint</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#url\">url</a></td><td/><td><div><p>FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.logicalAddress</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.careProvider</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.sourceSystem</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Källsystemets HSA-id.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.lastUpdated</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#instant\">instant</a></td><td/><td><div><p>När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.</p>\n</div></td></tr><tr><td>OUT</td><td>cursor</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#string\">string</a></td><td/><td><div><p>Cursorn att använda i nästa anrop.</p>\n</div></td></tr><tr><td>OUT</td><td>more</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#boolean\">boolean</a></td><td/><td><div><p>true om det finns fler ändringar att hämta direkt, false när klienten har kommit ikapp.</p>\n</div></td></tr></table><div><p>Grundladdning: klienten anropar utan cursor och fortsätter med den cursor den får tillbaka så länge more är true. Därefter ger samma cursor de ändringar som har skett sedan dess, också de som skedde under grundladdningen. Klienten sparar cursorn först när den har behandlat sidan, så att ett avbrott bara leder till att samma ändringar kommer igen. Behandlingen ska därför vara idempotent. En cursor som är äldre än borttagsloggens lagringstid avvisas med 410 Gone, och klienten gör då en ny grundladdning. När indexet gör om härledningen av vårdgivare och en pekare får ny vårdgivare kommer den som borttagen med den gamla och tillkommen med den nya.</p>\n</div></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/changes",
+  "version" : "0.1.0",
+  "name" : "Changes",
+  "title" : "Ändringsflöde",
+  "status" : "draft",
+  "kind" : "operation",
+  "experimental" : false,
+  "date" : "2026-12-09",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "Ett ändringsflöde över alla pekare från EI och registret, för synk till eHM:s patientindex. Utan cursor ger flödet alla aktuella pekare som tillkomna. Med cursor ger det de pekare som har tillkommit eller tagits bort sedan cursorn. Svaret är en sida i flödet med en ny cursor.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "affectsState" : false,
+  "code" : "changes",
+  "comment" : "Grundladdning: klienten anropar utan cursor och fortsätter med den cursor den får tillbaka så länge more är true. Därefter ger samma cursor de ändringar som har skett sedan dess, också de som skedde under grundladdningen. Klienten sparar cursorn först när den har behandlat sidan, så att ett avbrott bara leder till att samma ändringar kommer igen. Behandlingen ska därför vara idempotent. En cursor som är äldre än borttagsloggens lagringstid avvisas med 410 Gone, och klienten gör då en ny grundladdning. När indexet gör om härledningen av vårdgivare och en pekare får ny vårdgivare kommer den som borttagen med den gamla och tillkommen med den nya.",
+  "system" : true,
+  "type" : false,
+  "instance" : false,
+  "parameter" : [{
+    "name" : "cursor",
+    "use" : "in",
+    "min" : 0,
+    "max" : "1",
+    "documentation" : "Cursorn från förra svaret. Utelämnas vid grundladdning. Klienten ska inte tolka den.",
+    "type" : "string"
+  },
+  {
+    "name" : "service",
+    "use" : "in",
+    "min" : 0,
+    "max" : "*",
+    "documentation" : "Avgränsar till en eller flera tjänster. Klienten ska använda samma avgränsning med en och samma cursor.",
+    "type" : "uri"
+  },
+  {
+    "name" : "count",
+    "use" : "in",
+    "min" : 0,
+    "max" : "1",
+    "documentation" : "Högsta antal pekare i svaret. Servern kan ge färre.",
+    "type" : "integer"
+  },
+  {
+    "name" : "pointer",
+    "use" : "out",
+    "min" : 0,
+    "max" : "*",
+    "documentation" : "En tillkommen eller borttagen pekare, i den ordning ändringarna skedde.",
+    "part" : [{
+      "name" : "change",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "added eller removed.",
+      "type" : "code",
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"
+      }
+    },
+    {
+      "name" : "patient",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "service",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.",
+      "type" : "uri"
+    },
+    {
+      "name" : "actor",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions.",
+      "type" : "uri"
+    },
+    {
+      "name" : "endpoint",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR.",
+      "type" : "url"
+    },
+    {
+      "name" : "logicalAddress",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "careProvider",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "sourceSystem",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "Källsystemets HSA-id.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "lastUpdated",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.",
+      "type" : "instant"
+    }]
+  },
+  {
+    "name" : "cursor",
+    "use" : "out",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Cursorn att använda i nästa anrop.",
+    "type" : "string"
+  },
+  {
+    "name" : "more",
+    "use" : "out",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "true om det finns fler ändringar att hämta direkt, false när klienten har kommit ikapp.",
+    "type" : "boolean"
+  }]
+}

@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -199,7 +200,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           
 
             per 
-2026-11-13
+2026-12-14
 
           
         
@@ -239,9 +240,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h3 id="ei-on-fhir">EI-on-FHIR</h3>
 
-<p>EI-on-FHIR är ett FHIR R5-API ovanpå dagens engagemangsindex (EI). API:et gör befintlig EI-information tillgänglig för Ineras interna stödtjänster i den nya samverkansinfrastrukturen, till exempel EHDS-bryggan. Det kan också vara källa för en synktjänst som fyller eHM:s patientindex för vårdgivarnas räkning. En källa som implementerar en tjänsts FHIR-IG i stället för tjänstekontraktet registrerar sina engagemang i EI-on-FHIR:s eget register, så att de syns på samma sätt.</p>
+<p>EI-on-FHIR är ett litet pekar-API ovanpå dagens engagemangsindex (EI). Det svarar på var det finns information om en patient: hos vilken endpoint eller logisk adress, inom vilken tjänst, hos vilken vårdgivare och när informationen senast ändrades. API:et gör befintlig EI-information tillgänglig för Ineras interna stödtjänster, till exempel EHDS-bryggan, och för en synktjänst som förser eHM:s patientindex (PDI). En källa som implementerar en tjänsts FHIR-IG i stället för tjänstekontraktet registrerar sina engagemang i EI-on-FHIR:s eget register, så att de syns på samma sätt.</p>
 
-<p>Förebilden är NHS Englands <a href="https://digital.nhs.uk/services/national-record-locator">National Record Locator</a> (NRL): en post i indexet är en pekare som exponeras som <code class="language-plaintext highlighter-rouge">DocumentReference</code>, och den söks på patientens identitet och informationens typ.</p>
+<p>Förebilden är NHS Englands <a href="https://digital.nhs.uk/services/national-record-locator">National Record Locator</a> (NRL) i vad indexet gör, men inte i hur det uttrycks. En pekare är ingen <code class="language-plaintext highlighter-rouge">DocumentReference</code>, utan en kort tupel som FHIR-operationer tar emot och returnerar i <code class="language-plaintext highlighter-rouge">Parameters</code>. Det håller nere overhead och gör API:et enkelt att använda för tjänster utan FHIR-stöd.</p>
 
 <blockquote>
   <p><strong>Status:</strong> utkast. Specifikationen är under arbete och kan ändras utan föregående meddelande. Se <a href="open-issues.html">Öppna frågor</a>.</p>
@@ -254,16 +255,17 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>IG:n omfattar tre <a href="use-cases.html">användningsfall</a>:</p>
 
 <ol>
-  <li><strong>Stödtjänster hittar var information finns.</strong> En intern stödtjänst söker en patients engagemangsposter, till exempel för att se om en vårdgivares system har information innan den anropar det. Det motsvarar FindContent.</li>
-  <li><strong>Synk till eHM:s patientindex.</strong> En synktjänst läser alla poster och alla ändringar och fyller eHM:s patientindex utifrån befintlig data i EI.</li>
-  <li><strong>FHIR-producenter registrerar engagemang.</strong> En källa som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter, registrerar sina engagemang i EI-on-FHIR:s register i stället för med Update i EI.</li>
+  <li><strong>Stödtjänster hittar var information finns.</strong> EHDS-bryggan och andra interna stödtjänster slår upp en patients pekare med <code class="language-plaintext highlighter-rouge">$locate</code> innan de anropar en källa. Det motsvarar FindContent.</li>
+  <li><strong>Synk till eHM:s patientindex.</strong> En synktjänst läser alla pekare och därefter alla ändringar med <code class="language-plaintext highlighter-rouge">$changes</code>, och förser patientindexet med uppgifter om hos vilka vårdgivare en patient har information.</li>
+  <li><strong>FHIR-producenter registrerar engagemang.</strong> En källa som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter, registrerar sina pekare med <code class="language-plaintext highlighter-rouge">$register</code> och tar bort dem med <code class="language-plaintext highlighter-rouge">$unregister</code>.</li>
 </ol>
 
 <p>För det definierar IG:n:</p>
 
 <ul>
-  <li>profilen <a href="StructureDefinition-IneraEngagement.html">Engagemangspost</a> och hur den motsvarar fälten i EI (<a href="engagement.html">Engagemangsposten</a>)</li>
-  <li><a href="api.html">API:et</a>: läsning, sökning, registrering för FHIR-producenter och massuttag med Bulk Data</li>
+  <li><a href="pointer.html">pekaren</a> och hur den motsvarar fälten i EI, och hur indexet härleder vårdgivaren</li>
+  <li>hur <a href="services-and-actors.html">tjänster och aktörer</a> anges, för tjänstekontrakt och för FHIR-IG:ar</li>
+  <li><a href="api.html">API:et</a>: fyra operationer, med OperationDefinitions och en OpenAPI-beskrivning</li>
   <li>hur API:et används för <a href="ehm-sync.html">synk till eHM:s patientindex</a></li>
   <li><a href="security.html">säkerhet och loggning</a></li>
 </ul>
@@ -271,10 +273,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h3 id="utanför-omfattningen">Utanför omfattningen</h3>
 
 <ul>
-  <li>Ändringar i EI. Källor som implementerar tjänstekontrakten registrerar som i dag med Update, och EI behåller sina RIV-TA-kontrakt.</li>
-  <li>Prenumerationer och notiser.</li>
-  <li>Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177, och andra framtida användningar av indexet.</li>
-  <li>eHM:s eget API för patientindexet. Synktjänsten beskrivs bara som konsument av detta API.</li>
+  <li>Ändringar i hur källor som implementerar tjänstekontrakten registrerar i EI. De registrerar som i dag med Update.</li>
+  <li>Notiser till konsumenter om ändrade pekare. De kan läggas till senare.</li>
+  <li>Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177.</li>
+  <li>eHM:s eget API för patientindexet. Synktjänsten beskrivs bara som konsument av EI-on-FHIR.</li>
+  <li>Hämtning av journalinformation från källorna.</li>
 </ul>
 
 <h3 id="arkitektur">Arkitektur</h3>
@@ -289,7 +292,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>Utvecklare av Ineras interna stödtjänster, till exempel EHDS-bryggan</li>
   <li>Utvecklare av synktjänsten mot eHM:s patientindex</li>
   <li>Leverantörer av källsystem som implementerar en tjänsts FHIR-IG</li>
-  <li>Förvaltare av engagemangsindex</li>
+  <li>Tjänsteägare som publicerar en tjänsts FHIR-IG</li>
+  <li>Förvaltare av engagemangsindex och tjänstekatalogen</li>
 </ul>
 
 
@@ -320,8 +324,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

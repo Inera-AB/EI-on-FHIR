@@ -1,47 +1,13 @@
 {
   "codeSystems" : [{
-    "url" : "http://hl7.org/fhir/document-reference-status",
-    "version" : "5.0.0",
-    "status" : "draft",
-    "name" : "DocumentReferenceStatus",
-    "title" : "DocumentReferenceStatus",
-    "description" : "The status of the document reference.",
-    "oids" : ["2.16.840.1.113883.4.642.4.8"],
-    "uses" : {
-    },
-    "ValueSet-IneraEngagementStatusValueSet.html" : "Status för engagemangsposter"
-  },
-  {
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem",
+    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem",
     "version" : "0.1.0",
     "status" : "draft",
-    "name" : "IneraEngagementCategoryCodeSystem",
-    "title" : "Kodsystem för kategorier inom tjänstedomän",
-    "description" : "Kategorier inom en tjänstedomän, som de anges i categorization i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas tillsammans med tjänstedomänerna.",
+    "name" : "IneraPointerChangeCodeSystem",
+    "title" : "Kodsystem för ändringar av pekare",
+    "description" : "Hur en pekare har ändrats, i ändringsflödet från $changes.",
     "uses" : {
     },
-    "ValueSet-IneraEngagementCategoryValueSet.html" : "Kategorier inom tjänstedomän"
-  },
-  {
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "IneraRetrievalProtocolCodeSystem",
-    "title" : "Kodsystem för hämtningsprotokoll",
-    "description" : "Hur en konsument hämtar den information som en engagemangspost pekar ut.",
-    "uses" : {
-    },
-    "ValueSet-IneraRetrievalProtocolValueSet.html" : "Hämtningsprotokoll"
-  },
-  {
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "IneraServiceDomainCodeSystem",
-    "title" : "Kodsystem för tjänstedomäner",
-    "description" : "Tjänstedomäner, som de anges i serviceDomain i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas i Ineras förteckning över tjänstedomäner.",
-    "uses" : {
-    },
-    "ValueSet-IneraServiceDomainValueSet.html" : "Tjänstedomäner"
+    "ValueSet-IneraPointerChangeValueSet.html" : "Ändringar av pekare"
   }]
 }

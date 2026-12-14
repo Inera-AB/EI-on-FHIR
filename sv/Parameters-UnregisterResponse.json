@@ -1,0 +1,9 @@
+{
+  "resourceType" : "Parameters",
+  "id" : "UnregisterResponse",
+  "language" : "sv",
+  "parameter" : [{
+    "name" : "removed",
+    "valueBoolean" : true
+  }]
+}

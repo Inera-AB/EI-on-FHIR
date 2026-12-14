@@ -1,0 +1,157 @@
+{
+  "resourceType" : "OperationDefinition",
+  "id" : "register",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: OperationDefinition register</b></p><a name=\"register\"> </a><a name=\"hcregister\"> </a><p>URL: [base]/$register</p><h3>Parametrar</h3><table class=\"grid\"><tr><td><b>Användning</b></td><td><b>Namn</b></td><td><b>Omfattning</b></td><td><b>Kardinalitet</b></td><td><b>Typ</b></td><td><b>Bindning</b></td><td><b>Dokumentation</b></td></tr><tr><td>IN</td><td>patient</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer.</p>\n</div></td></tr><tr><td>IN</td><td>service</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.</p>\n</div></td></tr><tr><td>IN</td><td>actor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som endpointen är ansluten med. Krävs när tjänstens IG har ActorDefinitions.</p>\n</div></td></tr><tr><td>IN</td><td>endpoint</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#url\">url</a></td><td/><td><div><p>Endpointens bas-URL, som den står i katalogen.</p>\n</div></td></tr><tr><td>IN</td><td>sourceSystem</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Källsystemets HSA-id.</p>\n</div></td></tr><tr><td>IN</td><td>lastUpdated</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#instant\">instant</a></td><td/><td><div><p>När informationen hos källan senast ändrades.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer</td><td/><td>1..1</td><td></td><td/><td><div><p>Pekaren som den har sparats, med härledd vårdgivare.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.patient</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.service</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.actor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.endpoint</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#url\">url</a></td><td/><td><div><p>FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.logicalAddress</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.careProvider</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.sourceSystem</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Källsystemets HSA-id.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.lastUpdated</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#instant\">instant</a></td><td/><td><div><p>När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.</p>\n</div></td></tr></table><div><p>Indexet kontrollerar att sourceSystem är det källsystem som klienten är registrerad för, att endpointen finns i tjänstekatalogen eller en federationsmedlemskatalog, att den stöder IG:n i service enligt extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile på Endpoint.payload, och att den är ansluten med rollen i actor. Katalogen anger rollerna med extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor på Endpoint.payload, med rollens canonical URL och version som värde. En URL utan version i service och actor matchar alla versioner som endpointen anger, så en registrering behöver inte göras om när endpointen går över till en nyare version. actor krävs när tjänstens IG har ActorDefinitions. Vårdgivaren hämtas från endpointens organisation i katalogen. En registrering som bryter mot en kontroll avvisas med 422 Unprocessable Entity. Indexet kan också fylla registret genom att prenumerera hos producenten, vilket ger samma pekare.</p>\n</div></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/register",
+  "version" : "0.1.0",
+  "name" : "Register",
+  "title" : "Registrering",
+  "status" : "draft",
+  "kind" : "operation",
+  "experimental" : false,
+  "date" : "2026-12-09",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "affectsState" : true,
+  "code" : "register",
+  "comment" : "Indexet kontrollerar att sourceSystem är det källsystem som klienten är registrerad för, att endpointen finns i tjänstekatalogen eller en federationsmedlemskatalog, att den stöder IG:n i service enligt extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile på Endpoint.payload, och att den är ansluten med rollen i actor. Katalogen anger rollerna med extensionen https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor på Endpoint.payload, med rollens canonical URL och version som värde. En URL utan version i service och actor matchar alla versioner som endpointen anger, så en registrering behöver inte göras om när endpointen går över till en nyare version. actor krävs när tjänstens IG har ActorDefinitions. Vårdgivaren hämtas från endpointens organisation i katalogen. En registrering som bryter mot en kontroll avvisas med 422 Unprocessable Entity. Indexet kan också fylla registret genom att prenumerera hos producenten, vilket ger samma pekare.",
+  "system" : true,
+  "type" : false,
+  "instance" : false,
+  "parameter" : [{
+    "name" : "patient",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Patientens personnummer eller samordningsnummer.",
+    "type" : "Identifier"
+  },
+  {
+    "name" : "service",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.",
+    "type" : "uri"
+  },
+  {
+    "name" : "actor",
+    "use" : "in",
+    "min" : 0,
+    "max" : "1",
+    "documentation" : "Canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som endpointen är ansluten med. Krävs när tjänstens IG har ActorDefinitions.",
+    "type" : "uri"
+  },
+  {
+    "name" : "endpoint",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Endpointens bas-URL, som den står i katalogen.",
+    "type" : "url"
+  },
+  {
+    "name" : "sourceSystem",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Källsystemets HSA-id.",
+    "type" : "Identifier"
+  },
+  {
+    "name" : "lastUpdated",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "När informationen hos källan senast ändrades.",
+    "type" : "instant"
+  },
+  {
+    "name" : "pointer",
+    "use" : "out",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Pekaren som den har sparats, med härledd vårdgivare.",
+    "part" : [{
+      "name" : "patient",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "service",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.",
+      "type" : "uri"
+    },
+    {
+      "name" : "actor",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions.",
+      "type" : "uri"
+    },
+    {
+      "name" : "endpoint",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR.",
+      "type" : "url"
+    },
+    {
+      "name" : "logicalAddress",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "careProvider",
+      "use" : "out",
+      "min" : 0,
+      "max" : "1",
+      "documentation" : "Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "sourceSystem",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "Källsystemets HSA-id.",
+      "type" : "Identifier"
+    },
+    {
+      "name" : "lastUpdated",
+      "use" : "out",
+      "min" : 1,
+      "max" : "1",
+      "documentation" : "När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.",
+      "type" : "instant"
+    }]
+  }]
+}

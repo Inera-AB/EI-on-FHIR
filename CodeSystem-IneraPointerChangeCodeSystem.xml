@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="IneraPointerChangeCodeSystem"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Genererad berättande text: CodeSystem IneraPointerChangeCodeSystem</b></p><a name="IneraPointerChangeCodeSystem"> </a><a name="hcIneraPointerChangeCodeSystem"> </a><p>Detta case-sensitive kodsystem <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code> definierar följande koder:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Kod</b></td><td><b>Visning</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">added<a name="IneraPointerChangeCodeSystem-added"> </a></td><td>Tillkommen</td><td>Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om.</td></tr><tr><td style="white-space:nowrap">removed<a name="IneraPointerChangeCodeSystem-removed"> </a></td><td>Borttagen</td><td>Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom.</td></tr></table></div>
+  </text>
+  <url value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+  <identifier>
+    <value value="IneraPointerChangeCodeSystem"/>
+  </identifier>
+  <version value="0.1.0"/>
+  <name value="IneraPointerChangeCodeSystem"/>
+  <title value="Kodsystem för ändringar av pekare"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-09"/>
+  <publisher value="Inera AB"/>
+  <contact>
+    <name value="Inera AB"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.inera.se"/>
+    </telecom>
+  </contact>
+  <description value="Hur en pekare har ändrats, i ändringsflödet från $changes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="SE"/>
+      <display value="Sweden"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="2"/>
+  <concept>
+    <code value="added"/>
+    <display value="Tillkommen"/>
+    <definition value="Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om."/>
+  </concept>
+  <concept>
+    <code value="removed"/>
+    <display value="Borttagen"/>
+    <definition value="Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom."/>
+  </concept>
+</CodeSystem>

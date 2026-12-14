@@ -1,5 +1,2 @@
 URL,Version,Status,OIDs,Name,Title,Description,Uses,Used,Sources
-https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet,0.1.0,draft,,IneraEngagementCategoryValueSet,Kategorier inom tjänstedomän,"Alla kategorier i kodsystemet för kategorier inom tjänstedomän.","StructureDefinition/IneraEngagement","Internal"
-https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet,0.1.0,draft,,IneraEngagementStatusValueSet,Status för engagemangsposter,"current för en registrerad post, superseded för en post som har tagits bort och visas under borttagsloggens lagringstid.","StructureDefinition/IneraEngagement","hl7.fhir.r5.core"
-https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet,0.1.0,draft,,IneraRetrievalProtocolValueSet,Hämtningsprotokoll,"Alla hämtningsprotokoll för engagemangsposter.","StructureDefinition/IneraEngagement","Internal"
-https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet,0.1.0,draft,,IneraServiceDomainValueSet,Tjänstedomäner,"Alla tjänstedomäner i kodsystemet för tjänstedomäner.","StructureDefinition/IneraEngagement","Internal"
+https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet,0.1.0,draft,,IneraPointerChangeValueSet,Ändringar av pekare,"Alla koder i kodsystemet för ändringar av pekare.",,"Internal"

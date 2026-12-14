@@ -6,7 +6,16 @@ IG:n definierar ett CapabilityStatement med `kind = requirements`:
 
 | | | |
 | :--- | :--- | :--- |
-| [EI-on-FHIR server](CapabilityStatement-IneraEngagementIndexServer.md) | Server | Läsning och sökning av engagemangsposter, registrering och borttag för FHIR-producenter, och massuttag med Bulk Data`$export` |
+| [EI-on-FHIR server](CapabilityStatement-IneraEngagementIndexServer.md) | Server | Operationerna`$locate`,`$changes`,`$register`och`$unregister`på systemnivå |
 
-Kraven anges per interaktion och sökparameter med extension `capabilitystatement-expectation` (SHALL, SHOULD). Massuttag med Bulk Data `$export` står inte i CapabilityStatementet, eftersom Bulk Data Access bara finns publicerad för R4. Kravet står i text under [API](api.md). Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under [Säkerhet och loggning](security.md).
+Kraven anges per operation med extension `capabilitystatement-expectation`. API:et har inga resurser, så CapabilityStatementet listar bara operationer. Operationerna definieras i OperationDefinitions:
+
+| | |
+| :--- | :--- |
+| [Uppslag](OperationDefinition-locate.md) | SHALL |
+| [Ändringsflöde](OperationDefinition-changes.md) | SHALL |
+| [Registrering](OperationDefinition-register.md) | SHALL |
+| [Avregistrering](OperationDefinition-unregister.md) | SHALL |
+
+Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under [Säkerhet och loggning](security.md). Samma krav finns som [OpenAPI-beskrivning](ei-on-fhir-openapi.json).
 

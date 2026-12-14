@@ -6,25 +6,11 @@
   "name" : "IneraEngagementIndexServer"
 },
 {
-  "id" : "IneraEngagementCategoryCodeSystem",
+  "id" : "IneraPointerChangeCodeSystem",
   "type" : "CodeSystem",
-  "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem",
+  "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem",
   "version" : "0.1.0",
-  "name" : "IneraEngagementCategoryCodeSystem"
-},
-{
-  "id" : "IneraRetrievalProtocolCodeSystem",
-  "type" : "CodeSystem",
-  "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem",
-  "version" : "0.1.0",
-  "name" : "IneraRetrievalProtocolCodeSystem"
-},
-{
-  "id" : "IneraServiceDomainCodeSystem",
-  "type" : "CodeSystem",
-  "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem",
-  "version" : "0.1.0",
-  "name" : "IneraServiceDomainCodeSystem"
+  "name" : "IneraPointerChangeCodeSystem"
 },
 {
   "id" : "inera.ei.engagementindex",
@@ -34,79 +20,37 @@
   "name" : "IneraEngagementIndex"
 },
 {
-  "id" : "DocumentReference-logical-address",
-  "type" : "SearchParameter",
-  "url" : "https://fhir.inera.se/ig/engagementindex/SearchParameter/DocumentReference-logical-address",
+  "id" : "changes",
+  "type" : "OperationDefinition",
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/changes",
   "version" : "0.1.0",
-  "name" : "LogicalAddress"
+  "name" : "Changes"
 },
 {
-  "id" : "DocumentReference-source-system",
-  "type" : "SearchParameter",
-  "url" : "https://fhir.inera.se/ig/engagementindex/SearchParameter/DocumentReference-source-system",
+  "id" : "locate",
+  "type" : "OperationDefinition",
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/locate",
   "version" : "0.1.0",
-  "name" : "SourceSystem"
+  "name" : "Locate"
 },
 {
-  "id" : "IneraEngagement",
-  "type" : "StructureDefinition",
-  "url" : "https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement",
+  "id" : "register",
+  "type" : "OperationDefinition",
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/register",
   "version" : "0.1.0",
-  "name" : "IneraEngagement"
+  "name" : "Register"
 },
 {
-  "id" : "LogicalAddress",
-  "type" : "StructureDefinition",
-  "url" : "https://fhir.inera.se/ig/engagementindex/StructureDefinition/LogicalAddress",
+  "id" : "unregister",
+  "type" : "OperationDefinition",
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/unregister",
   "version" : "0.1.0",
-  "name" : "LogicalAddress"
+  "name" : "Unregister"
 },
 {
-  "id" : "MostRecentContent",
-  "type" : "StructureDefinition",
-  "url" : "https://fhir.inera.se/ig/engagementindex/StructureDefinition/MostRecentContent",
-  "version" : "0.1.0",
-  "name" : "MostRecentContent"
-},
-{
-  "id" : "Owner",
-  "type" : "StructureDefinition",
-  "url" : "https://fhir.inera.se/ig/engagementindex/StructureDefinition/Owner",
-  "version" : "0.1.0",
-  "name" : "Owner"
-},
-{
-  "id" : "SourceSystem",
-  "type" : "StructureDefinition",
-  "url" : "https://fhir.inera.se/ig/engagementindex/StructureDefinition/SourceSystem",
-  "version" : "0.1.0",
-  "name" : "SourceSystem"
-},
-{
-  "id" : "IneraEngagementCategoryValueSet",
+  "id" : "IneraPointerChangeValueSet",
   "type" : "ValueSet",
-  "url" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet",
+  "url" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet",
   "version" : "0.1.0",
-  "name" : "IneraEngagementCategoryValueSet"
-},
-{
-  "id" : "IneraEngagementStatusValueSet",
-  "type" : "ValueSet",
-  "url" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet",
-  "version" : "0.1.0",
-  "name" : "IneraEngagementStatusValueSet"
-},
-{
-  "id" : "IneraRetrievalProtocolValueSet",
-  "type" : "ValueSet",
-  "url" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet",
-  "version" : "0.1.0",
-  "name" : "IneraRetrievalProtocolValueSet"
-},
-{
-  "id" : "IneraServiceDomainValueSet",
-  "type" : "ValueSet",
-  "url" : "https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet",
-  "version" : "0.1.0",
-  "name" : "IneraServiceDomainValueSet"
+  "name" : "IneraPointerChangeValueSet"
 }]

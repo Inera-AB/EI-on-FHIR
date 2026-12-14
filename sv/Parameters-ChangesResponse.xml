@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="ChangesResponse"/>
+  <language value="sv"/>
+  <parameter>
+    <name value="pointer"/>
+    <part>
+      <name value="change"/>
+      <valueCode value="removed"/>
+    </part>
+    <part>
+      <name value="patient"/>
+      <valueIdentifier>
+        <system value="http://electronichealth.se/identifier/personnummer"/>
+        <value value="191212121212"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="service"/>
+      <valueUri value="riv:clinicalprocess:healthcond:description"/>
+    </part>
+    <part>
+      <name value="actor"/>
+      <valueUri value="voo"/>
+    </part>
+    <part>
+      <name value="logicalAddress"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-VE02"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="careProvider"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-VG01"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="sourceSystem"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-SYS1"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="lastUpdated"/>
+      <valueInstant value="2026-11-02T14:30:00+01:00"/>
+    </part>
+  </parameter>
+  <parameter>
+    <name value="pointer"/>
+    <part>
+      <name value="change"/>
+      <valueCode value="added"/>
+    </part>
+    <part>
+      <name value="patient"/>
+      <valueIdentifier>
+        <system value="http://electronichealth.se/identifier/personnummer"/>
+        <value value="191212121212"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="service"/>
+      <valueUri value="riv:clinicalprocess:healthcond:description"/>
+    </part>
+    <part>
+      <name value="actor"/>
+      <valueUri value="voo"/>
+    </part>
+    <part>
+      <name value="logicalAddress"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-VE02"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="careProvider"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-VG02"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="sourceSystem"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-SYS1"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="lastUpdated"/>
+      <valueInstant value="2026-11-02T14:30:00+01:00"/>
+    </part>
+  </parameter>
+  <parameter>
+    <name value="pointer"/>
+    <part>
+      <name value="change"/>
+      <valueCode value="added"/>
+    </part>
+    <part>
+      <name value="patient"/>
+      <valueIdentifier>
+        <system value="http://electronichealth.se/identifier/personnummer"/>
+        <value value="191212121212"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="service"/>
+      <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"/>
+    </part>
+    <part>
+      <name value="actor"/>
+      <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"/>
+    </part>
+    <part>
+      <name value="endpoint"/>
+      <valueUrl value="https://fhir.vg01.example.org/fhir"/>
+    </part>
+    <part>
+      <name value="careProvider"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-VG01"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="sourceSystem"/>
+      <valueIdentifier>
+        <system value="urn:oid:1.2.752.29.4.19"/>
+        <value value="SE0000000000-SYS1"/>
+      </valueIdentifier>
+    </part>
+    <part>
+      <name value="lastUpdated"/>
+      <valueInstant value="2026-11-12T09:40:00+01:00"/>
+    </part>
+  </parameter>
+  <parameter>
+    <name value="cursor"/>
+    <valueString value="c-000184470"/>
+  </parameter>
+  <parameter>
+    <name value="more"/>
+    <valueBoolean value="false"/>
+  </parameter>
+</Parameters>

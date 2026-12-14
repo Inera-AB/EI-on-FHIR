@@ -1,0 +1,19 @@
+{
+  "resourceType" : "Parameters",
+  "id" : "LocateRequest",
+  "language" : "sv",
+  "parameter" : [{
+    "name" : "patient",
+    "valueIdentifier" : {
+      "system" : "http://electronichealth.se/identifier/personnummer",
+      "value" : "191212121212"
+    }
+  },
+  {
+    "name" : "careProvider",
+    "valueIdentifier" : {
+      "system" : "urn:oid:1.2.752.29.4.19",
+      "value" : "SE0000000000-VG01"
+    }
+  }]
+}

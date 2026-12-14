@@ -1,0 +1,78 @@
+{
+  "resourceType" : "OperationDefinition",
+  "id" : "unregister",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: OperationDefinition unregister</b></p><a name=\"unregister\"> </a><a name=\"hcunregister\"> </a><p>URL: [base]/$unregister</p><h3>Parametrar</h3><table class=\"grid\"><tr><td><b>Användning</b></td><td><b>Namn</b></td><td><b>Omfattning</b></td><td><b>Kardinalitet</b></td><td><b>Typ</b></td><td><b>Bindning</b></td><td><b>Dokumentation</b></td></tr><tr><td>IN</td><td>patient</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer.</p>\n</div></td></tr><tr><td>IN</td><td>service</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.</p>\n</div></td></tr><tr><td>IN</td><td>actor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Canonical URL för ActorDefinitionen, om pekaren har en.</p>\n</div></td></tr><tr><td>IN</td><td>endpoint</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#url\">url</a></td><td/><td><div><p>Endpointens bas-URL.</p>\n</div></td></tr><tr><td>OUT</td><td>removed</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#boolean\">boolean</a></td><td/><td><div><p>true om en pekare togs bort, false om det inte fanns någon.</p>\n</div></td></tr></table><div><p>Pekaren identifieras som i $register. Producenten kan bara ta bort pekare för sitt eget källsystem. Anropet är idempotent: finns ingen sådan pekare blir svaret removed = false. Pekare från EI kan inte tas bort via API:et.</p>\n</div></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/engagementindex/OperationDefinition/unregister",
+  "version" : "0.1.0",
+  "name" : "Unregister",
+  "title" : "Avregistrering",
+  "status" : "draft",
+  "kind" : "operation",
+  "experimental" : false,
+  "date" : "2026-12-09",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "En FHIR-producent tar bort en av sina pekare ur registret, när källan inte längre har information om patienten inom tjänsten. Pekaren syns som borttagen i ändringsflödet.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "affectsState" : true,
+  "code" : "unregister",
+  "comment" : "Pekaren identifieras som i $register. Producenten kan bara ta bort pekare för sitt eget källsystem. Anropet är idempotent: finns ingen sådan pekare blir svaret removed = false. Pekare från EI kan inte tas bort via API:et.",
+  "system" : true,
+  "type" : false,
+  "instance" : false,
+  "parameter" : [{
+    "name" : "patient",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Patientens personnummer eller samordningsnummer.",
+    "type" : "Identifier"
+  },
+  {
+    "name" : "service",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.",
+    "type" : "uri"
+  },
+  {
+    "name" : "actor",
+    "use" : "in",
+    "min" : 0,
+    "max" : "1",
+    "documentation" : "Canonical URL för ActorDefinitionen, om pekaren har en.",
+    "type" : "uri"
+  },
+  {
+    "name" : "endpoint",
+    "use" : "in",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "Endpointens bas-URL.",
+    "type" : "url"
+  },
+  {
+    "name" : "removed",
+    "use" : "out",
+    "min" : 1,
+    "max" : "1",
+    "documentation" : "true om en pekare togs bort, false om det inte fanns någon.",
+    "type" : "boolean"
+  }]
+}

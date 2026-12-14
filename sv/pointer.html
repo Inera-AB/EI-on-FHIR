@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Pekaren - EI-on-FHIR: FHIR-API för engagemangsindex v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/inera.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/images/inera-thumbnail.png"/>
+<link rel="shortcut icon" href="assets/images/inera-thumbnail.png"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4"}
+    h3,h4,h5,h6{--heading-prefix:"4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="inera-nav">
+  <a id="inera-logo" data-no-external="true" href="https://www.inera.se">
+    <img height="50" alt="Inera" src="assets/images/inera-logo-header.svg"/>
+  </a>
+</div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">EI-on-FHIR: FHIR-API för engagemangsindex</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flagga" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R5/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul class="nav navbar-nav">
+  <li><a href="index.html">Hem</a></li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Funktionellt<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="information-basis.html">Informationsunderlag</a></li>
+      <li><a href="use-cases.html">Användningsfall</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
+      <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Implementering<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="api.html">API</a></li>
+      <li><a href="capabilitystatement.html">CapabilityStatement</a></li>
+      <li><a href="security.html">Säkerhet och loggning</a></li>
+      <li><a href="error-handling.html">Felhantering</a></li>
+      <li><a href="testing.html">Testning och validering</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Om<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="about.html">Styrning och förvaltning</a></li>
+      <li><a href="open-issues.html">Öppna frågor</a></li>
+      <li><a href="downloads.html">Nedladdningar</a></li>
+      <li><a href="version-history.html">Versionshistorik</a></li>
+    </ul>
+  </li>
+  <li><a href="artifacts.html">Artefakter</a></li>
+  <li><a href="https://fhir.inera.se/" target="_blank" rel="noopener">FHIR på Inera <span aria-hidden="true">&#8599;</span></a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Pekaren</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">EI-on-FHIR: FHIR-API för engagemangsindex - Lokal utvecklingsbygge (v0.1.0) byggt av FHIR (HL7® FHIR® Standard) Build Tools. Se <a href='https://fhir.inera.se/ig/engagementindex/history.html'>katalogen över publicerade versioner</a></p><!--EndReleaseHeader-->
+  <h2>Pekaren</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#fälten" id="markdown-toc-fälten">Fälten</a></li>
+  <li><a href="#versioner" id="markdown-toc-versioner">Versioner</a></li>
+  <li><a href="#platsen-avgör-protokollet" id="markdown-toc-platsen-avgör-protokollet">Platsen avgör protokollet</a></li>
+  <li><a href="#när-samma-källa-har-båda-gränssnitten" id="markdown-toc-när-samma-källa-har-båda-gränssnitten">När samma källa har båda gränssnitten</a></li>
+  <li><a href="#härledning-av-vårdgivaren" id="markdown-toc-härledning-av-vårdgivaren">Härledning av vårdgivaren</a></li>
+  <li><a href="#mappning-från-ei" id="markdown-toc-mappning-från-ei">Mappning från EI</a></li>
+  <li><a href="#identifierare" id="markdown-toc-identifierare">Identifierare</a></li>
+  <li><a href="#tidpunkter" id="markdown-toc-tidpunkter">Tidpunkter</a></li>
+</ul>
+
+</div>
+<p>En pekare säger att ett källsystem har information om en patient inom en tjänst, och var den hämtas. Den bär inget journalinnehåll. En pekare motsvarar en engagemangspost i EI eller en registrering i EI-on-FHIR:s register, utan sammanslagning.</p>
+
+<p>Pekaren är ingen resurs. Den är en parameter <code class="language-plaintext highlighter-rouge">pointer</code> med delar (<code class="language-plaintext highlighter-rouge">part</code>) i operationernas <code class="language-plaintext highlighter-rouge">Parameters</code>, och delarna definieras i <a href="api.html">OperationDefinitions för API:et</a>.</p>
+
+<h3 id="fälten">Fälten</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Fält</th>
+      <th>Typ</th>
+      <th>Från EI</th>
+      <th>Från registret</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">patient</code></td>
+      <td>Identifier</td>
+      <td>registeredResidentIdentification</td>
+      <td>Producentens registrering</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">service</code></td>
+      <td>uri</td>
+      <td>serviceDomain, till exempel <code class="language-plaintext highlighter-rouge">riv:clinicalprocess:healthcond:description</code></td>
+      <td>Tjänstens IG: ImplementationGuide-resursens canonical URL, som i tjänstekatalogen men utan version</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">actor</code></td>
+      <td>uri</td>
+      <td>categorization: vilket kontrakt källan stöder inom domänen</td>
+      <td>Canonical URL, utan version, för den ActorDefinition i tjänstens IG som endpointen är ansluten med</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">endpoint</code></td>
+      <td>url</td>
+      <td>–</td>
+      <td>Endpointens bas-URL i tjänstekatalogen</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">logicalAddress</code></td>
+      <td>Identifier</td>
+      <td>logicalAddress</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">careProvider</code></td>
+      <td>Identifier</td>
+      <td>Härledd, se nedan</td>
+      <td>Endpointens vårdgivare i tjänstekatalogen</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sourceSystem</code></td>
+      <td>Identifier</td>
+      <td>sourceSystem</td>
+      <td>Producentens källsystem</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lastUpdated</code></td>
+      <td>instant</td>
+      <td>mostRecentContent, eller updateTime när den saknas</td>
+      <td>Producentens registrering</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>I ändringsflödet har pekaren dessutom <code class="language-plaintext highlighter-rouge">change</code>, med koden <code class="language-plaintext highlighter-rouge">added</code> eller <code class="language-plaintext highlighter-rouge">removed</code> ur <a href="CodeSystem-IneraPointerChangeCodeSystem.html">kodsystemet för ändringar</a>. I svar på <code class="language-plaintext highlighter-rouge">$locate</code> utelämnas <code class="language-plaintext highlighter-rouge">patient</code>, eftersom den redan är given i anropet.</p>
+
+<p><code class="language-plaintext highlighter-rouge">actor</code> anges alltid i pekare från EI, och i pekare från registret när tjänstens IG har ActorDefinitions. Hur <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> hänger ihop mellan EI och en tjänsts FHIR-IG beskrivs under <a href="services-and-actors.html">Tjänster och aktörer</a>.</p>
+
+<h3 id="versioner">Versioner</h3>
+
+<p>Från registret anges <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> med ImplementationGuide-resursens respektive ActorDefinitionens canonical URL, som i tjänstekatalogen men utan version, till exempel <code class="language-plaintext highlighter-rouge">https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter</code>. Version hålls utanför indexet: uppdaterar en region sin implementation till en nyare version av IG:n ändras bara endpointens uppgifter i tjänstekatalogen, och regionens pekare behåller sin identitet. Vilka versioner en endpoint stöder får konsumenten från katalogen eller från endpointens CapabilityStatement. Indexet kontrollerar en registrering mot endpointens extensioner <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, där en URL utan version matchar alla versioner.</p>
+
+<p>En tjänst kan ha tjänstespecifika skäl att ta med version, till exempel att ny information inte nås via en äldre version, eller tvärtom. Då anger tjänstens IG det, och pekarna har <code class="language-plaintext highlighter-rouge">url|version</code>. Version ingår då i pekarens identitet, och indexet kontrollerar att endpointen stöder just den versionen. I ett uppslag jämförs URL:en utan version, och anger uppslaget en version utesluts bara pekare med en annan version.</p>
+
+<h3 id="platsen-avgör-protokollet">Platsen avgör protokollet</h3>
+
+<p>En pekare har exakt en av <code class="language-plaintext highlighter-rouge">endpoint</code> och <code class="language-plaintext highlighter-rouge">logicalAddress</code>. En pekare med <code class="language-plaintext highlighter-rouge">endpoint</code> hämtas med FHIR från endpointen, i den FHIR-version som tjänstens IG anger. En pekare med <code class="language-plaintext highlighter-rouge">logicalAddress</code> hämtas med ett tjänstekontrakt i tjänstedomänen via tjänsteplattformen. Det behövs inget eget fält för protokollet.</p>
+
+<h3 id="när-samma-källa-har-båda-gränssnitten">När samma källa har båda gränssnitten</h3>
+
+<p>En källa som svarar både på tjänstekontraktet och på tjänstens FHIR-IG har en pekare från EI och en från registret. De är två vägar till samma information, inte en dubblett. Pekarna har samma patient, källsystem och vårdgivare, och tjänst och aktör motsvarar varandra enligt den koppling som tjänstens IG publicerar. Producenten behöver inte ange samma logiska adress som i EI, eftersom indexet härleder vårdgivaren för båda.</p>
+
+<ul>
+  <li>En stödtjänst som kan FHIR, till exempel EHDS-bryggan, väljer pekaren med <code class="language-plaintext highlighter-rouge">endpoint</code> och hoppar över RIV-TA-anropet.</li>
+  <li>Övriga stödtjänster använder pekaren med <code class="language-plaintext highlighter-rouge">logicalAddress</code>.</li>
+  <li>Synken till eHM:s patientindex slår ihop pekare per patient, vårdgivare och källsystem, så de två vägarna ger en uppgift där.</li>
+</ul>
+
+<p>En källa som går över helt från tjänstekontraktet till FHIR registrerar först i registret och slutar sedan med Update i EI. Annars uppstår ett glapp där engagemanget inte syns.</p>
+
+<h3 id="härledning-av-vårdgivaren">Härledning av vårdgivaren</h3>
+
+<p>Indexet bestämmer vårdgivaren för varje pekare när den läses in, så att varken stödtjänsterna eller synken behöver gå uppåt i HSA själva. Ordningen är:</p>
+
+<ol>
+  <li><strong>Från registret:</strong> vårdgivaren för endpointens organisation i tjänstekatalogen.</li>
+  <li><strong>Från EI, dataController:</strong> om den är en vårdgivare i HSA. dataController är ofta vårdgivarens HSA-id, men sedan migreringen från NPÖ:s index 2015 godtar EI också källsystemets.</li>
+  <li><strong>Från EI, logicalAddress:</strong> organisationen för den logiska adressen, ofta en vårdenhet, och därifrån uppåt i HSA till vårdgivaren.</li>
+  <li><strong>Från EI, källsystemet:</strong> ett register över källsystem som bara betjänar en vårdgivare.</li>
+</ol>
+
+<p>Går vårdgivaren inte att bestämma saknar pekaren <code class="language-plaintext highlighter-rouge">careProvider</code>. Den kommer med i uppslag på patient och tjänst, men inte i ett uppslag avgränsat till vårdgivare, och synken rapporterar den inte.</p>
+
+<p>HSA ändras när verksamheter omorganiseras. Indexet gör därför om härledningen när en organisation byter plats i HSA, och med jämna mellanrum för alla pekare. En pekare som får en ny vårdgivare syns i ändringsflödet som borttagen med den gamla och tillkommen med den nya. Se exemplet <a href="Parameters-ChangesResponse.html">Ändringsflöde: svar</a>.</p>
+
+<h3 id="mappning-från-ei">Mappning från EI</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Fält i EI</th>
+      <th>Fält i pekaren</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>registeredResidentIdentification</td>
+      <td><code class="language-plaintext highlighter-rouge">patient</code></td>
+      <td>Personnummer eller samordningsnummer, med systemen <code class="language-plaintext highlighter-rouge">http://electronichealth.se/identifier/personnummer</code> och <code class="language-plaintext highlighter-rouge">…/samordningsnummer</code></td>
+    </tr>
+    <tr>
+      <td>serviceDomain</td>
+      <td><code class="language-plaintext highlighter-rouge">service</code></td>
+      <td>Som den står i EI</td>
+    </tr>
+    <tr>
+      <td>categorization</td>
+      <td><code class="language-plaintext highlighter-rouge">actor</code></td>
+      <td>Som den står i EI</td>
+    </tr>
+    <tr>
+      <td>logicalAddress</td>
+      <td><code class="language-plaintext highlighter-rouge">logicalAddress</code></td>
+      <td>HSA-id</td>
+    </tr>
+    <tr>
+      <td>sourceSystem</td>
+      <td><code class="language-plaintext highlighter-rouge">sourceSystem</code></td>
+      <td>HSA-id</td>
+    </tr>
+    <tr>
+      <td>dataController</td>
+      <td>–</td>
+      <td>Används för att härleda <code class="language-plaintext highlighter-rouge">careProvider</code>. Indexet sparar värdet så att härledningen kan göras om</td>
+    </tr>
+    <tr>
+      <td>mostRecentContent</td>
+      <td><code class="language-plaintext highlighter-rouge">lastUpdated</code></td>
+      <td>När informationen ändrades hos källsystemet</td>
+    </tr>
+    <tr>
+      <td>updateTime</td>
+      <td><code class="language-plaintext highlighter-rouge">lastUpdated</code></td>
+      <td>När mostRecentContent saknas</td>
+    </tr>
+    <tr>
+      <td>businessObjectInstanceIdentifier, owner, creationTime</td>
+      <td>–</td>
+      <td>Ingår inte i pekaren</td>
+    </tr>
+    <tr>
+      <td>Borttagen post</td>
+      <td><code class="language-plaintext highlighter-rouge">change</code> = <code class="language-plaintext highlighter-rouge">removed</code></td>
+      <td>Via en borttagslogg i EI, under dess lagringstid</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="identifierare">Identifierare</h3>
+
+<p>EI anger HSA-id med RIV-TA:s OID <code class="language-plaintext highlighter-rouge">1.2.752.129.2.1.4.1</code>. API:et anger det med systemet <code class="language-plaintext highlighter-rouge">urn:oid:1.2.752.29.4.19</code>, som HL7 Swedens basprofiler och tjänstekatalogen, och tar emot båda i anrop. Personnummer och samordningsnummer anges med OID:er i EI och med HL7 Swedens URI:er i API:et.</p>
+
+<h3 id="tidpunkter">Tidpunkter</h3>
+
+<p>EI:s tidsstämplar saknar tidszon. API:et tolkar dem som svensk tid och anger dem med tidszon, till exempel <code class="language-plaintext highlighter-rouge">2026-11-02T14:30:00+01:00</code>.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
+          Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
+          Genererad 
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Länkar: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Innehållsförteckning</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-rapport</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

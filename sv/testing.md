@@ -2,25 +2,18 @@
 
 ## Testning och validering
 
-Implementatörer, till exempel FHIR-producenter som vill kontrollera sina registreringar, kan validera engagemangsposter mot profilen med [HL7 FHIR Validator](https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator) och IG-paketet (se [Nedladdningar](downloads.md)):
+Exemplen i IG:n visar anrop och svar för varje operation:
 
-```
-java -jar validator_cli.jar engagemangspost.json -version 5.0.0 -ig inera.ei.engagementindex#current \
-  -profile https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement
+| | | |
+| :--- | :--- | :--- |
+| `$locate` | [Uppslag: anrop](Parameters-LocateRequest.md) | [Uppslag: svar](Parameters-LocateResponse.md) |
+| `$changes` | [Ändringsflöde: anrop](Parameters-ChangesRequest.md) | [Ändringsflöde: svar](Parameters-ChangesResponse.md) |
+| `$register` | [Registrering: anrop](Parameters-RegisterRequest.md) | [Registrering: svar](Parameters-RegisterResponse.md) |
+| `$unregister` | [Avregistrering: anrop](Parameters-UnregisterRequest.md) | [Avregistrering: svar](Parameters-UnregisterResponse.md) |
 
-```
+Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Fasta kontakters IG-URL och ActorDefinition i exemplen är illustrativa, eftersom tjänstens IG inte är publicerad.
 
-Exemplen i IG:n visar giltiga instanser:
+Anrop och svar är `Parameters`, så [HL7 FHIR Validator](https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator) kontrollerar dem mot FHIR R5 men inte mot operationens parametrar. En klient utan FHIR-verktyg kan i stället kontrollera sina anrop mot [OpenAPI-beskrivningen](ei-on-fhir-openapi.json), som har samma exempel.
 
-| | |
-| :--- | :--- |
-| [Aktuell engagemangspost](DocumentReference-EngagemangspostAktuell.md) | Engagemangspost |
-| [Engagemangspost från en FHIR-producent](DocumentReference-EngagemangspostFhir.md) | Engagemangspost |
-| [Engagemangspost med källsystemet som personuppgiftsansvarig](DocumentReference-EngagemangspostKallsystemSomPuA.md) | Engagemangspost |
-| [Borttagen engagemangspost](DocumentReference-EngagemangspostBorttagen.md) | Engagemangspost |
-| [Sökresultat för en patient](Bundle-SokresultatForPatient.md) | Bundle |
-
-Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Någon testmiljö för EI-on-FHIR finns inte än.
-
-Kodsystemen för tjänstedomäner och kategorier är utdrag. Validatorn varnar därför för koder som inte finns i utdraget; det är väntat.
+Någon testmiljö för EI-on-FHIR finns inte än.
 

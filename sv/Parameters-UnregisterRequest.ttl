@@ -1,0 +1,41 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/engagementindex/Parameters/UnregisterRequest> a fhir:Parameters ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "UnregisterRequest"] ; # 
+  fhir:language [ fhir:v "sv"] ; # 
+  fhir:parameter ( [
+     fhir:name [ fhir:v "patient" ] ;
+     fhir:value [
+       a fhir:Identifier ;
+       fhir:system [ fhir:v "http://electronichealth.se/identifier/personnummer"^^xsd:anyURI ] ;
+       fhir:value [ fhir:v "191212121212" ]
+     ]
+  ] [
+     fhir:name [ fhir:v "service" ] ;
+     fhir:value [
+       a fhir:uri ;
+       fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"^^xsd:anyURI
+     ]
+  ] [
+     fhir:name [ fhir:v "actor" ] ;
+     fhir:value [
+       a fhir:uri ;
+       fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"^^xsd:anyURI
+     ]
+  ] [
+     fhir:name [ fhir:v "endpoint" ] ;
+     fhir:value [
+       a fhir:url ;
+       fhir:v "https://fhir.vg01.example.org/fhir"^^xsd:anyURI
+     ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

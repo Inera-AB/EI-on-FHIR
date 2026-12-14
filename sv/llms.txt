@@ -3,46 +3,31 @@
 ## Pages
 
 * [Hem](index.md)
+* [Tjänster och aktörer](services-and-actors.md)
+* [Nedladdningar](downloads.md)
+* [Säkerhet och loggning](security.md)
+* [CapabilityStatement](capabilitystatement.md)
+* [Informationsunderlag](information-basis.md)
+* [Öppna frågor](open-issues.md)
+* [API](api.md)
 * [Testning och validering](testing.md)
-* [Om](about.md)
+* [Pekaren](pointer.md)
+* [Synk till eHM:s patientindex](ehm-sync.md)
+* [Användningsfall](use-cases.md)
 * [Felhantering](error-handling.md)
 * [Sammanfattning av artefakter](artifacts.md)
-* [Användningsfall](use-cases.md)
-* [API](api.md)
-* [Synk till eHM:s patientindex](ehm-sync.md)
-* [Säkerhet och loggning](security.md)
 * [Versionshistorik](version-history.md)
-* [Engagemangsposten](engagement.md)
-* [Öppna frågor](open-issues.md)
-* [Informationsunderlag](information-basis.md)
-* [CapabilityStatement](capabilitystatement.md)
-* [Nedladdningar](downloads.md)
+* [Om](about.md)
 
 ## Resources
 
 ### CodeSystems
 
-* [Kodsystem för kategorier inom tjänstedomän](CodeSystem-IneraEngagementCategoryCodeSystem.md)
-* [Kodsystem för hämtningsprotokoll](CodeSystem-IneraRetrievalProtocolCodeSystem.md)
-* [Kodsystem för tjänstedomäner](CodeSystem-IneraServiceDomainCodeSystem.md)
+* [Kodsystem för ändringar av pekare](CodeSystem-IneraPointerChangeCodeSystem.md)
 
 ### ValueSets
 
-* [Kategorier inom tjänstedomän](ValueSet-IneraEngagementCategoryValueSet.md)
-* [Status för engagemangsposter](ValueSet-IneraEngagementStatusValueSet.md)
-* [Hämtningsprotokoll](ValueSet-IneraRetrievalProtocolValueSet.md)
-* [Tjänstedomäner](ValueSet-IneraServiceDomainValueSet.md)
-
-### Resource Profiles
-
-* [Engagemangspost](StructureDefinition-IneraEngagement.md)
-
-### Extensions
-
-* [Logisk adress](StructureDefinition-LogicalAddress.md)
-* [Senaste innehåll](StructureDefinition-MostRecentContent.md)
-* [Ägare](StructureDefinition-Owner.md)
-* [Källsystem](StructureDefinition-SourceSystem.md)
+* [Ändringar av pekare](ValueSet-IneraPointerChangeValueSet.md)
 
 ### CapabilityStatements
 
@@ -52,15 +37,20 @@
 
 * [EI-on-FHIR: FHIR-API för engagemangsindex](ImplementationGuide-inera.ei.engagementindex.md)
 
-### SearchParameters
+### OperationDefinitions
 
-* [Sökparameter logical-address](SearchParameter-DocumentReference-logical-address.md)
-* [Sökparameter source-system](SearchParameter-DocumentReference-source-system.md)
+* [Ändringsflöde](OperationDefinition-changes.md)
+* [Uppslag](OperationDefinition-locate.md)
+* [Registrering](OperationDefinition-register.md)
+* [Avregistrering](OperationDefinition-unregister.md)
 
 ### Examples
 
-* [SokresultatForPatient (Bundle)](Bundle-SokresultatForPatient.md)
-* [EngagemangspostAktuell (DocumentReference)](DocumentReference-EngagemangspostAktuell.md)
-* [EngagemangspostBorttagen (DocumentReference)](DocumentReference-EngagemangspostBorttagen.md)
-* [EngagemangspostFhir (DocumentReference)](DocumentReference-EngagemangspostFhir.md)
-* [EngagemangspostKallsystemSomPuA (DocumentReference)](DocumentReference-EngagemangspostKallsystemSomPuA.md)
+* [ChangesRequest (Parameters)](Parameters-ChangesRequest.md)
+* [ChangesResponse (Parameters)](Parameters-ChangesResponse.md)
+* [LocateRequest (Parameters)](Parameters-LocateRequest.md)
+* [LocateResponse (Parameters)](Parameters-LocateResponse.md)
+* [RegisterRequest (Parameters)](Parameters-RegisterRequest.md)
+* [RegisterResponse (Parameters)](Parameters-RegisterResponse.md)
+* [UnregisterRequest (Parameters)](Parameters-UnregisterRequest.md)
+* [UnregisterResponse (Parameters)](Parameters-UnregisterResponse.md)

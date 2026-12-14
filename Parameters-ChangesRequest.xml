@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="ChangesRequest"/>
+  <parameter>
+    <name value="cursor"/>
+    <valueString value="c-000184467"/>
+  </parameter>
+  <parameter>
+    <name value="count"/>
+    <valueInteger value="500"/>
+  </parameter>
+</Parameters>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="UnregisterRequest"/>
+  <parameter>
+    <name value="patient"/>
+    <valueIdentifier>
+      <system value="http://electronichealth.se/identifier/personnummer"/>
+      <value value="191212121212"/>
+    </valueIdentifier>
+  </parameter>
+  <parameter>
+    <name value="service"/>
+    <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"/>
+  </parameter>
+  <parameter>
+    <name value="actor"/>
+    <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"/>
+  </parameter>
+  <parameter>
+    <name value="endpoint"/>
+    <valueUrl value="https://fhir.vg01.example.org/fhir"/>
+  </parameter>
+</Parameters>

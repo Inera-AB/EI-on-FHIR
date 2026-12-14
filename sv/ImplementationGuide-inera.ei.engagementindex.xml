@@ -4,7 +4,7 @@
   <id value="inera.ei.engagementindex"/>
   <language value="sv"/>
   <text>
-    <status value="generated"/><div xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv"><p class="res-header-id"><b>Genererad berättande text: ImplementationGuide inera.ei.engagementindex</b></p><a name="inera.ei.engagementindex"> </a><a name="hcinera.ei.engagementindex"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Språk: sv</p></div><h2>IneraEngagementIndex</h2><p>Den officiella URL:en för denna implementationsguide är: </p><pre>https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex</pre><div><p>Ett FHIR R5-API ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.</p>
+    <status value="generated"/><div xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv"><p class="res-header-id"><b>Genererad berättande text: ImplementationGuide inera.ei.engagementindex</b></p><a name="inera.ei.engagementindex"> </a><a name="hcinera.ei.engagementindex"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Språk: sv</p></div><h2>IneraEngagementIndex</h2><p>Den officiella URL:en för denna implementationsguide är: </p><pre>https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex</pre><div><p>Ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.</p>
 </div></div>
   </text>
   <url value="https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex"/>
@@ -12,7 +12,7 @@
   <name value="IneraEngagementIndex"/>
   <title value="EI-on-FHIR: FHIR-API för engagemangsindex"/>
   <status value="draft"/>
-  <date value="2026-11-13T10:47:11+00:00"/>
+  <date value="2026-12-14T08:46:47+00:00"/>
   <publisher value="Inera AB"/>
   <contact>
     <name value="Inera AB"/>
@@ -21,7 +21,7 @@
       <value value="https://www.inera.se"/>
     </telecom>
   </contact>
-  <description value="Ett FHIR R5-API ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG."/>
+  <description value="Ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>
@@ -45,7 +45,7 @@
     </extension>
     <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
     <packageId value="hl7.fhir.uv.extensions.r5"/>
-    <version value="5.4.0"/>
+    <version value="5.4.1"/>
   </dependsOn>
   <definition>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency">
@@ -53,27 +53,36 @@
     </extension>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="DocumentReference"/>
+        <valueString value="OperationDefinition"/>
       </extension>
       <reference>
-        <reference value="DocumentReference/EngagemangspostAktuell"/>
+        <reference value="OperationDefinition/unregister"/>
       </reference>
-      <name value="Aktuell engagemangspost"/>
-      <description value="En engagemangspost i tjänstedomänen riv:clinicalprocess:healthcond:description, där vårdgivarens HSA-id är både logisk adress och personuppgiftsansvarig."/>
-      <isExample value="true"/>
-      <profile value="https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"/>
+      <name value="Avregistrering: $unregister"/>
+      <description value="En FHIR-producent tar bort en av sina pekare ur registret, när källan inte längre har information om patienten inom tjänsten. Pekaren syns som borttagen i ändringsflödet."/>
+      <isExample value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="DocumentReference"/>
+        <valueString value="Parameters"/>
       </extension>
       <reference>
-        <reference value="DocumentReference/EngagemangspostBorttagen"/>
+        <reference value="Parameters/UnregisterRequest"/>
       </reference>
-      <name value="Borttagen engagemangspost"/>
-      <description value="En post som har tagits bort ur EI. Den visas med status superseded under borttagsloggens lagringstid, så att synken till eHM:s patientindex ser borttaget."/>
+      <name value="Avregistrering: anrop"/>
+      <description value="Källsystemet har inte längre information om patientens fasta kontakter. POST [base]/$unregister med detta i kroppen."/>
       <isExample value="true"/>
-      <profile value="https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/UnregisterResponse"/>
+      </reference>
+      <name value="Avregistrering: svar"/>
+      <description value="Pekaren togs bort, och syns som borttagen i ändringsflödet."/>
+      <isExample value="true"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -83,64 +92,7 @@
         <reference value="CapabilityStatement/IneraEngagementIndexServer"/>
       </reference>
       <name value="EI-on-FHIR server"/>
-      <description value="Krav på EI-on-FHIR som server: läsning och sökning av engagemangsposter från EI och från EI-on-FHIR:s register, registrering i registret för FHIR-producenter. Massuttag med Bulk Data $export krävs i text på IG-sidan API, eftersom Bulk Data Access bara finns för R4."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/IneraEngagement"/>
-      </reference>
-      <name value="Engagemangspost"/>
-      <description value="En engagemangspost, exponerad som DocumentReference. Posten pekar ut att ett källsystem har information om en patient inom en tjänstedomän, och hur den hämtas: med RIV-TA via tjänsteplattformen och en logisk adress, eller med FHIR från en endpoint. Den bär inget journalinnehåll. Posten kommer antingen från engagemangsindex (EI) eller från EI-on-FHIR:s eget register för FHIR-producenter. En resurs motsvarar en post, utan sammanslagning."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="DocumentReference"/>
-      </extension>
-      <reference>
-        <reference value="DocumentReference/EngagemangspostFhir"/>
-      </reference>
-      <name value="Engagemangspost från en FHIR-producent"/>
-      <description value="En post i EI-on-FHIR:s register. Källsystemet SE0000000000-SYS1 svarar både på tjänstekontraktet och på tjänstens FHIR-IG, och har därför också en RIV-TA-post i EI (Aktuell engagemangspost). Posterna har samma patient, tjänstedomän och logiska adress, så en konsument kan välja väg."/>
-      <isExample value="true"/>
-      <profile value="https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="DocumentReference"/>
-      </extension>
-      <reference>
-        <reference value="DocumentReference/EngagemangspostKallsystemSomPuA"/>
-      </reference>
-      <name value="Engagemangspost med källsystemet som personuppgiftsansvarig"/>
-      <description value="En engagemangspost där dataController är källsystemets HSA-id, som EI har godtagit sedan migreringen från NPÖ:s index. Vårdgivaren går inte att läsa ut ur custodian."/>
-      <isExample value="true"/>
-      <profile value="https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/IneraRetrievalProtocolValueSet"/>
-      </reference>
-      <name value="Hämtningsprotokoll"/>
-      <description value="Alla hämtningsprotokoll för engagemangsposter."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/IneraEngagementCategoryValueSet"/>
-      </reference>
-      <name value="Kategorier inom tjänstedomän"/>
-      <description value="Alla kategorier i kodsystemet för kategorier inom tjänstedomän."/>
+      <description value="Krav på EI-on-FHIR som server: pekar-API:t med uppslag, ändringsflöde, registrering och avregistrering. Alla operationer anropas med POST och tar emot och returnerar Parameters. API:et har inga resurser."/>
       <isExample value="false"/>
     </resource>
     <resource>
@@ -148,109 +100,76 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/IneraRetrievalProtocolCodeSystem"/>
+        <reference value="CodeSystem/IneraPointerChangeCodeSystem"/>
       </reference>
-      <name value="Kodsystem för hämtningsprotokoll"/>
-      <description value="Hur en konsument hämtar den information som en engagemangspost pekar ut."/>
+      <name value="Kodsystem för ändringar av pekare"/>
+      <description value="Hur en pekare har ändrats, i ändringsflödet från $changes."/>
       <isExample value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
+        <valueString value="OperationDefinition"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/IneraEngagementCategoryCodeSystem"/>
+        <reference value="OperationDefinition/register"/>
       </reference>
-      <name value="Kodsystem för kategorier inom tjänstedomän"/>
-      <description value="Kategorier inom en tjänstedomän, som de anges i categorization i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas tillsammans med tjänstedomänerna."/>
+      <name value="Registrering: $register"/>
+      <description value="En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den."/>
       <isExample value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
+        <valueString value="Parameters"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/IneraServiceDomainCodeSystem"/>
+        <reference value="Parameters/RegisterRequest"/>
       </reference>
-      <name value="Kodsystem för tjänstedomäner"/>
-      <description value="Tjänstedomäner, som de anges i serviceDomain i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas i Ineras förteckning över tjänstedomäner."/>
+      <name value="Registrering: anrop"/>
+      <description value="Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Fasta kontakters IG-URL och ActorDefinition är illustrativa."/>
+      <isExample value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/RegisterResponse"/>
+      </reference>
+      <name value="Registrering: svar"/>
+      <description value="Pekaren som den har sparats. Indexet har hämtat vårdgivaren från endpointens organisation i tjänstekatalogen."/>
+      <isExample value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="OperationDefinition"/>
+      </extension>
+      <reference>
+        <reference value="OperationDefinition/locate"/>
+      </reference>
+      <name value="Uppslag: $locate"/>
+      <description value="Slår upp var det finns information om en patient. Svaret innehåller de pekare från EI och från registret som matchar, avgränsat till tjänst, aktör och vårdgivare när de anges. Anropas med POST, så att patientens identitet bara förs i anropets kropp."/>
       <isExample value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:extension"/>
+        <valueString value="Parameters"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/SourceSystem"/>
+        <reference value="Parameters/LocateRequest"/>
       </reference>
-      <name value="Källsystem"/>
-      <description value="Det system som har informationen och har registrerat posten (sourceSystem i EI). Ett HSA-id."/>
-      <isExample value="false"/>
+      <name value="Uppslag: anrop"/>
+      <description value="EHDS-bryggan slår upp var det finns information om patienten hos vårdgivaren SE0000000000-VG01, för alla tjänster. POST [base]/$locate med detta i kroppen."/>
+      <isExample value="true"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:extension"/>
+        <valueString value="Parameters"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/LogicalAddress"/>
+        <reference value="Parameters/LocateResponse"/>
       </reference>
-      <name value="Logisk adress"/>
-      <description value="Den logiska adress som konsumenten anger när den anropar ett tjänstekontrakt i postens tjänstedomän via tjänsteplattformen (logicalAddress i EI). Ett HSA-id, oftast vårdgivarens eller vårdenhetens. En FHIR-post anger samma logiska adress som källans RIV-TA-post, när källan svarar på båda."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:extension"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/MostRecentContent"/>
-      </reference>
-      <name value="Senaste innehåll"/>
-      <description value="När informationen hos källsystemet senast ändrades, enligt källsystemet (mostRecentContent i EI). Skiljer sig från meta.lastUpdated, som anger när posten senast ändrades i EI."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/IneraEngagementStatusValueSet"/>
-      </reference>
-      <name value="Status för engagemangsposter"/>
-      <description value="current för en registrerad post, superseded för en post som har tagits bort och visas under borttagsloggens lagringstid."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="SearchParameter"/>
-      </extension>
-      <reference>
-        <reference value="SearchParameter/DocumentReference-logical-address"/>
-      </reference>
-      <name value="Sökparameter logical-address"/>
-      <description value="Söker engagemangsposter på logisk adress (extension logicalAddress), till exempel en vårdgivares HSA-id."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="SearchParameter"/>
-      </extension>
-      <reference>
-        <reference value="SearchParameter/DocumentReference-source-system"/>
-      </reference>
-      <name value="Sökparameter source-system"/>
-      <description value="Söker engagemangsposter på källsystem (extension sourceSystem)."/>
-      <isExample value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Bundle"/>
-      </extension>
-      <reference>
-        <reference value="Bundle/SokresultatForPatient"/>
-      </reference>
-      <name value="Sökresultat för en patient"/>
-      <description value="Svar på GET [base]/DocumentReference?subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212. Resultatet innehåller poster från både EI och EI-on-FHIR:s register. Den borttagna posten kommer inte med, eftersom sökningen inte anger status."/>
+      <name value="Uppslag: svar"/>
+      <description value="Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Fasta kontakters IG-URL och ActorDefinition är illustrativa."/>
       <isExample value="true"/>
     </resource>
     <resource>
@@ -258,22 +177,44 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/IneraServiceDomainValueSet"/>
+        <reference value="ValueSet/IneraPointerChangeValueSet"/>
       </reference>
-      <name value="Tjänstedomäner"/>
-      <description value="Alla tjänstedomäner i kodsystemet för tjänstedomäner."/>
+      <name value="Ändringar av pekare"/>
+      <description value="Alla koder i kodsystemet för ändringar av pekare."/>
       <isExample value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:extension"/>
+        <valueString value="OperationDefinition"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/Owner"/>
+        <reference value="OperationDefinition/changes"/>
       </reference>
-      <name value="Ägare"/>
-      <description value="Var posten förvaltas (owner i EI): det nationella EI för poster från EI, eller EI-on-FHIR för poster i dess register. Ett HSA-id."/>
+      <name value="Ändringsflöde: $changes"/>
+      <description value="Ett ändringsflöde över alla pekare från EI och registret, för synk till eHM:s patientindex. Utan cursor ger flödet alla aktuella pekare som tillkomna. Med cursor ger det de pekare som har tillkommit eller tagits bort sedan cursorn. Svaret är en sida i flödet med en ny cursor."/>
       <isExample value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/ChangesRequest"/>
+      </reference>
+      <name value="Ändringsflöde: anrop"/>
+      <description value="Synktjänsten hämtar ändringar sedan förra anropet. POST [base]/$changes med detta i kroppen."/>
+      <isExample value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/ChangesResponse"/>
+      </reference>
+      <name value="Ändringsflöde: svar"/>
+      <description value="Tre ändringar. Vårdenheten SE0000000000-VE02 har flyttats till vårdgivaren SE0000000000-VG02 i HSA, så EI-pekaren kommer som borttagen med den gamla vårdgivaren och tillkommen med den nya. Dessutom har en FHIR-producent registrerat en pekare. Synktjänsten är ikapp, eftersom more är false."/>
+      <isExample value="true"/>
     </resource>
     <page>
       <sourceUrl value="toc.html"/>
@@ -299,9 +240,15 @@
         <generation value="markdown"/>
       </page>
       <page>
-        <sourceUrl value="engagement.html"/>
-        <name value="engagement.html"/>
-        <title value="Engagemangsposten"/>
+        <sourceUrl value="pointer.html"/>
+        <name value="pointer.html"/>
+        <title value="Pekaren"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <sourceUrl value="services-and-actors.html"/>
+        <name value="services-and-actors.html"/>
+        <title value="Tjänster och aktörer"/>
         <generation value="markdown"/>
       </page>
       <page>

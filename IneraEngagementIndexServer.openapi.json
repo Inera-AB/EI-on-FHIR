@@ -2,7 +2,7 @@
   "openapi": "3.0.2",
   "info": {
     "title": "EI-on-FHIR server",
-    "description": "Krav på EI-on-FHIR som server: läsning och sökning av engagemangsposter från EI och från EI-on-FHIR:s register, registrering i registret för FHIR-producenter. Massuttag med Bulk Data $export krävs i text på IG-sidan API, eftersom Bulk Data Access bara finns för R4.",
+    "description": "Krav på EI-on-FHIR som server: pekar-API:t med uppslag, ändringsflöde, registrering och avregistrering. Alla operationer anropas med POST och tar emot och returnerar Parameters. API:et har inga resurser.",
     "license": {
       "name": "Creative Commons Zero v1.0 Universal",
       "url": "http://spdx.org/licenses/CC0-1.0.html"
@@ -62,12 +62,13 @@
         ]
       }
     },
-    "/DocumentReference": {
-      "summary": "manage the collection of resources of type DocumentReference",
-      "description": "Access to services to manage the collection of all resources of type DocumentReference",
+    "/$locate": {
+      "summary": "System level operation $locate",
+      "description": "Operation $locate invoked at the system level",
       "get": {
-        "summary": "Search all resources of type DocumentReference based on a set of criteria",
-        "operationId": "searchDocumentReference",
+        "summary": "$locate (system)",
+        "description": "Slår upp var det finns information om en patient. Svaret innehåller de pekare från EI och från registret som matchar, avgränsat till tjänst, aktör och vårdgivare när de anges. Anropas med POST, så att patientens identitet bara förs i anropets kropp.",
+        "operationId": "op-locate-system",
         "responses": {
           "default": {
             "description": "Error, with details",
@@ -80,127 +81,25 @@
             }
           },
           "200": {
-            "description": "the resource being returned",
+            "description": "Operation response",
             "content": {
               "application/fhir+json": {
                 "schema": {
-                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Bundle"
+                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
                 }
               }
             }
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/format"
-          },
-          {
-            "$ref": "#/components/parameters/pretty"
-          },
-          {
-            "$ref": "#/components/parameters/summary"
-          },
-          {
-            "$ref": "#/components/parameters/elements"
-          },
-          {
-            "name": "subject",
-            "in": "query",
-            "description": "Who/what is the subject of the document",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Multiple Resources: \r\n\r\n* [Account](account.html): E.g. patient, expense, depreciation\r\n* [AllergyIntolerance](allergyintolerance.html): allergy | intolerance - Underlying mechanism (if known)\r\n* [Composition](composition.html): Kind of composition (LOINC if possible)\r\n* [Coverage](coverage.html): The kind of coverage (health plan, auto, Workers Compensation)\r\n* [DocumentReference](documentreference.html): Kind of document (LOINC if possible)\r\n* [Encounter](encounter.html): Specific type of encounter\r\n* [EpisodeOfCare](episodeofcare.html): Type/class  - e.g. specialist referral, disease management\r\n* [Invoice](invoice.html): Type of Invoice\r\n* [MedicationDispense](medicationdispense.html): Returns dispenses of a specific type\r\n* [MolecularSequence](molecularsequence.html): Amino Acid Sequence/ DNA Sequence / RNA Sequence\r\n* [Specimen](specimen.html): The specimen type\r\n"
-          },
-          {
-            "name": "logical-address",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Söker engagemangsposter på logisk adress (extension logicalAddress), till exempel en vårdgivares HSA-id."
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "description": "current | superseded | entered-in-error",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_lastUpdated",
-            "in": "query",
-            "description": "When the resource version last changed",
-            "schema": {
-              "type": "string",
-              "pattern": "([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?"
-            }
-          },
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Categorization of document"
-          },
-          {
-            "name": "custodian",
-            "in": "query",
-            "description": "Organization which maintains the document",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "source-system",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Söker engagemangsposter på källsystem (extension sourceSystem)."
-          },
-          {
-            "name": "format-code",
-            "in": "query",
-            "description": "Format code content rules for the document",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "identifier",
-            "in": "query",
-            "description": "Multiple Resources: \r\n\r\n* [Account](account.html): Account number\r\n* [AdverseEvent](adverseevent.html): Business identifier for the event\r\n* [AllergyIntolerance](allergyintolerance.html): External ids for this item\r\n* [Appointment](appointment.html): An Identifier of the Appointment\r\n* [AppointmentResponse](appointmentresponse.html): An Identifier in this appointment response\r\n* [Basic](basic.html): Business identifier\r\n* [BodyStructure](bodystructure.html): Bodystructure identifier\r\n* [CarePlan](careplan.html): External Ids for this plan\r\n* [CareTeam](careteam.html): External Ids for this team\r\n* [ChargeItem](chargeitem.html): Business Identifier for item\r\n* [Claim](claim.html): The primary identifier of the financial resource\r\n* [ClaimResponse](claimresponse.html): The identity of the ClaimResponse\r\n* [ClinicalImpression](clinicalimpression.html): Business identifier\r\n* [Communication](communication.html): Unique identifier\r\n* [CommunicationRequest](communicationrequest.html): Unique identifier\r\n* [Composition](composition.html): Version-independent identifier for the Composition\r\n* [Condition](condition.html): A unique identifier of the condition record\r\n* [Consent](consent.html): Identifier for this record (external references)\r\n* [Contract](contract.html): The identity of the contract\r\n* [Coverage](coverage.html): The primary identifier of the insured and the coverage\r\n* [CoverageEligibilityRequest](coverageeligibilityrequest.html): The business identifier of the Eligibility\r\n* [CoverageEligibilityResponse](coverageeligibilityresponse.html): The business identifier\r\n* [DetectedIssue](detectedissue.html): Unique id for the detected issue\r\n* [DeviceRequest](devicerequest.html): Business identifier for request/order\r\n* [DeviceUsage](deviceusage.html): Search by identifier\r\n* [DiagnosticReport](diagnosticreport.html): An identifier for the report\r\n* [DocumentReference](documentreference.html): Identifier of the attachment binary\r\n* [Encounter](encounter.html): Identifier(s) by which this encounter is known\r\n* [EnrollmentRequest](enrollmentrequest.html): The business identifier of the Enrollment\r\n* [EpisodeOfCare](episodeofcare.html): Business Identifier(s) relevant for this EpisodeOfCare\r\n* [ExplanationOfBenefit](explanationofbenefit.html): The business identifier of the Explanation of Benefit\r\n* [FamilyMemberHistory](familymemberhistory.html): A search by a record identifier\r\n* [Flag](flag.html): Business identifier\r\n* [Goal](goal.html): External Ids for this goal\r\n* [GuidanceResponse](guidanceresponse.html): The identifier of the guidance response\r\n* [ImagingSelection](imagingselection.html): Identifiers for the imaging selection\r\n* [ImagingStudy](imagingstudy.html): Identifiers for the Study, such as DICOM Study Instance UID\r\n* [Immunization](immunization.html): Business identifier\r\n* [ImmunizationEvaluation](immunizationevaluation.html): ID of the evaluation\r\n* [ImmunizationRecommendation](immunizationrecommendation.html): Business identifier\r\n* [Invoice](invoice.html): Business Identifier for item\r\n* [List](list.html): Business identifier\r\n* [MeasureReport](measurereport.html): External identifier of the measure report to be returned\r\n* [Medication](medication.html): Returns medications with this external identifier\r\n* [MedicationAdministration](medicationadministration.html): Return administrations with this external identifier\r\n* [MedicationDispense](medicationdispense.html): Returns dispenses with this external identifier\r\n* [MedicationRequest](medicationrequest.html): Return prescriptions with this external identifier\r\n* [MedicationStatement](medicationstatement.html): Return statements with this external identifier\r\n* [MolecularSequence](molecularsequence.html): The unique identity for a particular sequence\r\n* [NutritionIntake](nutritionintake.html): Return statements with this external identifier\r\n* [NutritionOrder](nutritionorder.html): Return nutrition orders with this external identifier\r\n* [Observation](observation.html): The unique id for a particular observation\r\n* [Person](person.html): A person Identifier\r\n* [Procedure](procedure.html): A unique identifier for a procedure\r\n* [QuestionnaireResponse](questionnaireresponse.html): The unique identifier for the questionnaire response\r\n* [RelatedPerson](relatedperson.html): An Identifier of the RelatedPerson\r\n* [RequestOrchestration](requestorchestration.html): External identifiers for the request orchestration\r\n* [ResearchSubject](researchsubject.html): Business Identifier for research subject in a study\r\n* [RiskAssessment](riskassessment.html): Unique identifier for the assessment\r\n* [ServiceRequest](servicerequest.html): Identifiers assigned to this order\r\n* [Specimen](specimen.html): The unique identifier associated with the specimen\r\n* [SupplyDelivery](supplydelivery.html): External identifier\r\n* [SupplyRequest](supplyrequest.html): Business Identifier for SupplyRequest\r\n* [Task](task.html): Search for a task instance by its business identifier\r\n* [VisionPrescription](visionprescription.html): Return prescriptions with this external identifier\r\n",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_id",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Logical id of this artifact"
-          }
-        ]
+        }
       }
     },
-    "/DocumentReference/{rid}": {
-      "summary": "Read/Write/etc resource instance of type DocumentReference",
-      "description": "Access to services to manage the state of a single resource of type DocumentReference",
+    "/$changes": {
+      "summary": "System level operation $changes",
+      "description": "Operation $changes invoked at the system level",
       "get": {
-        "summary": "Read the current state of the resource",
-        "operationId": "readDocumentReference",
+        "summary": "$changes (system)",
+        "description": "Ett ändringsflöde över alla pekare från EI och registret, för synk till eHM:s patientindex. Utan cursor ger flödet alla aktuella pekare som tillkomna. Med cursor ger det de pekare som har tillkommit eller tagits bort sedan cursorn. Svaret är en sida i flödet med en ny cursor.",
+        "operationId": "op-changes-system",
         "responses": {
           "default": {
             "description": "Error, with details",
@@ -213,44 +112,32 @@
             }
           },
           "200": {
-            "description": "the resource being returned",
+            "description": "Operation response",
             "content": {
               "application/fhir+json": {
                 "schema": {
-                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/DocumentReference"
+                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
                 }
               }
             }
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/rid"
-          },
-          {
-            "$ref": "#/components/parameters/summary"
-          },
-          {
-            "$ref": "#/components/parameters/format"
-          },
-          {
-            "$ref": "#/components/parameters/pretty"
-          },
-          {
-            "$ref": "#/components/parameters/elements"
-          }
-        ]
-      },
-      "put": {
-        "summary": "Update the current state of the resource",
-        "operationId": "updateDocumentReference",
+        }
+      }
+    },
+    "/$register": {
+      "summary": "System level operation $register",
+      "description": "Operation $register invoked at the system level",
+      "post": {
+        "summary": "$register (system)",
+        "description": "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den.",
+        "operationId": "op-register-system",
         "requestBody": {
-          "description": "The new state of the resource",
-          "required": true,
+          "description": "Operation parameters",
+          "required": false,
           "content": {
             "application/fhir+json": {
               "schema": {
-                "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/DocumentReference"
+                "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
               }
             }
           }
@@ -267,37 +154,36 @@
             }
           },
           "200": {
-            "description": "the resource being returned after being updated",
+            "description": "Operation response",
             "content": {
               "application/fhir+json": {
                 "schema": {
-                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/DocumentReference"
+                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
                 }
               }
             }
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/rid"
-          },
-          {
-            "$ref": "#/components/parameters/summary"
-          },
-          {
-            "$ref": "#/components/parameters/format"
-          },
-          {
-            "$ref": "#/components/parameters/pretty"
-          },
-          {
-            "$ref": "#/components/parameters/elements"
+        }
+      }
+    },
+    "/$unregister": {
+      "summary": "System level operation $unregister",
+      "description": "Operation $unregister invoked at the system level",
+      "post": {
+        "summary": "$unregister (system)",
+        "description": "En FHIR-producent tar bort en av sina pekare ur registret, när källan inte längre har information om patienten inom tjänsten. Pekaren syns som borttagen i ändringsflödet.",
+        "operationId": "op-unregister-system",
+        "requestBody": {
+          "description": "Operation parameters",
+          "required": false,
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
+              }
+            }
           }
-        ]
-      },
-      "delete": {
-        "summary": "Delete the resource so that it no exists (no read, search etc)",
-        "operationId": "deleteDocumentReference",
+        },
         "responses": {
           "default": {
             "description": "Error, with details",
@@ -309,15 +195,17 @@
               }
             }
           },
-          "204": {
-            "description": "If the resource is deleted - no content is returned"
+          "200": {
+            "description": "Operation response",
+            "content": {
+              "application/fhir+json": {
+                "schema": {
+                  "$ref": "https://build.fhir.org/fhir.schema.json#/definitions/Parameters"
+                }
+              }
+            }
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/rid"
-          }
-        ]
+        }
       }
     }
   },

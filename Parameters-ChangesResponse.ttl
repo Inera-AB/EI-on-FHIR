@@ -1,0 +1,191 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/engagementindex/Parameters/ChangesResponse> a fhir:Parameters ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "ChangesResponse"] ; # 
+  fhir:parameter ( [
+     fhir:name [ fhir:v "pointer" ] ;
+     fhir:part ( [
+       fhir:name [ fhir:v "change" ] ;
+       fhir:value [
+         a fhir:code ;
+         fhir:v "removed"
+       ]
+     ] [
+       fhir:name [ fhir:v "patient" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "http://electronichealth.se/identifier/personnummer"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "191212121212" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "service" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "riv:clinicalprocess:healthcond:description"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "actor" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "voo"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "logicalAddress" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-VE02" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "careProvider" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-VG01" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "sourceSystem" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-SYS1" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "lastUpdated" ] ;
+       fhir:value [
+         a fhir:instant ;
+         fhir:v "2026-11-02T14:30:00+01:00"^^xsd:dateTime
+       ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "pointer" ] ;
+     fhir:part ( [
+       fhir:name [ fhir:v "change" ] ;
+       fhir:value [
+         a fhir:code ;
+         fhir:v "added"
+       ]
+     ] [
+       fhir:name [ fhir:v "patient" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "http://electronichealth.se/identifier/personnummer"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "191212121212" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "service" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "riv:clinicalprocess:healthcond:description"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "actor" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "voo"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "logicalAddress" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-VE02" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "careProvider" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-VG02" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "sourceSystem" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-SYS1" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "lastUpdated" ] ;
+       fhir:value [
+         a fhir:instant ;
+         fhir:v "2026-11-02T14:30:00+01:00"^^xsd:dateTime
+       ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "pointer" ] ;
+     fhir:part ( [
+       fhir:name [ fhir:v "change" ] ;
+       fhir:value [
+         a fhir:code ;
+         fhir:v "added"
+       ]
+     ] [
+       fhir:name [ fhir:v "patient" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "http://electronichealth.se/identifier/personnummer"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "191212121212" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "service" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "actor" ] ;
+       fhir:value [
+         a fhir:uri ;
+         fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "endpoint" ] ;
+       fhir:value [
+         a fhir:url ;
+         fhir:v "https://fhir.vg01.example.org/fhir"^^xsd:anyURI
+       ]
+     ] [
+       fhir:name [ fhir:v "careProvider" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-VG01" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "sourceSystem" ] ;
+       fhir:value [
+         a fhir:Identifier ;
+         fhir:system [ fhir:v "urn:oid:1.2.752.29.4.19"^^xsd:anyURI ] ;
+         fhir:value [ fhir:v "SE0000000000-SYS1" ]
+       ]
+     ] [
+       fhir:name [ fhir:v "lastUpdated" ] ;
+       fhir:value [
+         a fhir:instant ;
+         fhir:v "2026-11-12T09:40:00+01:00"^^xsd:dateTime
+       ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "cursor" ] ;
+     fhir:value [
+       a fhir:string ;
+       fhir:v "c-000184470"
+     ]
+  ] [
+     fhir:name [ fhir:v "more" ] ;
+     fhir:value [
+       a fhir:boolean ;
+       fhir:v false
+     ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

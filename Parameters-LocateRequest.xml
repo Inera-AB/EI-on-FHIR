@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="LocateRequest"/>
+  <parameter>
+    <name value="patient"/>
+    <valueIdentifier>
+      <system value="http://electronichealth.se/identifier/personnummer"/>
+      <value value="191212121212"/>
+    </valueIdentifier>
+  </parameter>
+  <parameter>
+    <name value="careProvider"/>
+    <valueIdentifier>
+      <system value="urn:oid:1.2.752.29.4.19"/>
+      <value value="SE0000000000-VG01"/>
+    </valueIdentifier>
+  </parameter>
+</Parameters>

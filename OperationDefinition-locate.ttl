@@ -1,0 +1,140 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/engagementindex/OperationDefinition/locate> a fhir:OperationDefinition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "locate"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: OperationDefinition locate</b></p><a name=\"locate\"> </a><a name=\"hclocate\"> </a><p>URL: [base]/$locate</p><h3>Parametrar</h3><table class=\"grid\"><tr><td><b>Användning</b></td><td><b>Namn</b></td><td><b>Omfattning</b></td><td><b>Kardinalitet</b></td><td><b>Typ</b></td><td><b>Bindning</b></td><td><b>Dokumentation</b></td></tr><tr><td>IN</td><td>patient</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer, med systemen http://electronichealth.se/identifier/personnummer och http://electronichealth.se/identifier/samordningsnummer.</p>\n</div></td></tr><tr><td>IN</td><td>service</td><td/><td>0..*</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Avgränsar till en tjänst: en tjänstedomän i EI eller ImplementationGuide-resursens canonical URL för en tjänsts IG. Jämförs utan version. Anges en version utesluts bara pekare med en annan version.</p>\n</div></td></tr><tr><td>IN</td><td>actor</td><td/><td>0..*</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Avgränsar till en aktör inom tjänsten: en categorization i EI eller canonical URL för en ActorDefinition, jämförd på samma sätt som service.</p>\n</div></td></tr><tr><td>IN</td><td>careProvider</td><td/><td>0..*</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Avgränsar till en vårdgivare, med HSA-id.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer</td><td/><td>0..*</td><td></td><td/><td><div><p>En pekare per post i EI eller registrering i registret, utan sammanslagning. Inga pekare betyder att det saknas information för urvalet.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.patient</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.service</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.actor</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#uri\">uri</a></td><td/><td><div><p>Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.endpoint</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#url\">url</a></td><td/><td><div><p>FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.logicalAddress</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.careProvider</td><td/><td>0..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.sourceSystem</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#Identifier\">Identifier</a></td><td/><td><div><p>Källsystemets HSA-id.</p>\n</div></td></tr><tr><td>OUT</td><td>pointer.lastUpdated</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R5/datatypes.html#instant\">instant</a></td><td/><td><div><p>När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.</p>\n</div></td></tr></table><div><p>Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.</p>\n</div></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [ fhir:v "https://fhir.inera.se/ig/engagementindex/OperationDefinition/locate"^^xsd:anyURI] ; # 
+  fhir:version [ fhir:v "0.1.0"] ; # 
+  fhir:name [ fhir:v "Locate"] ; # 
+  fhir:title [ fhir:v "Uppslag"] ; # 
+  fhir:status [ fhir:v "draft"] ; # 
+  fhir:kind [ fhir:v "operation"] ; # 
+  fhir:experimental [ fhir:v false] ; # 
+  fhir:date [ fhir:v "2026-12-09"^^xsd:date] ; # 
+  fhir:publisher [ fhir:v "Inera AB"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "Inera AB" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.inera.se" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Slår upp var det finns information om en patient. Svaret innehåller de pekare från EI och från registret som matchar, avgränsat till tjänst, aktör och vårdgivare när de anges. Anropas med POST, så att patientens identitet bara förs i anropets kropp."] ; # 
+  fhir:jurisdiction ( [
+     fhir:coding ( [
+       fhir:system [ fhir:v "urn:iso:std:iso:3166"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "SE" ] ;
+       fhir:display [ fhir:v "Sweden" ]
+     ] )
+  ] ) ; # 
+  fhir:affectsState [ fhir:v false] ; # 
+  fhir:code [ fhir:v "locate"] ; # 
+  fhir:comment [ fhir:v "Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges."] ; # 
+  fhir:system [ fhir:v true] ; # 
+  fhir:type [ fhir:v false] ; # 
+  fhir:instance [ fhir:v false] ; # 
+  fhir:parameter ( [
+     fhir:name [ fhir:v "patient" ] ;
+     fhir:use [ fhir:v "in" ] ;
+     fhir:min [ fhir:v 1 ] ;
+     fhir:max [ fhir:v "1" ] ;
+     fhir:documentation [ fhir:v "Patientens personnummer eller samordningsnummer, med systemen http://electronichealth.se/identifier/personnummer och http://electronichealth.se/identifier/samordningsnummer." ] ;
+     fhir:type [ fhir:v "Identifier" ]
+  ] [
+     fhir:name [ fhir:v "service" ] ;
+     fhir:use [ fhir:v "in" ] ;
+     fhir:min [ fhir:v 0 ] ;
+     fhir:max [ fhir:v "*" ] ;
+     fhir:documentation [ fhir:v "Avgränsar till en tjänst: en tjänstedomän i EI eller ImplementationGuide-resursens canonical URL för en tjänsts IG. Jämförs utan version. Anges en version utesluts bara pekare med en annan version." ] ;
+     fhir:type [ fhir:v "uri" ]
+  ] [
+     fhir:name [ fhir:v "actor" ] ;
+     fhir:use [ fhir:v "in" ] ;
+     fhir:min [ fhir:v 0 ] ;
+     fhir:max [ fhir:v "*" ] ;
+     fhir:documentation [ fhir:v "Avgränsar till en aktör inom tjänsten: en categorization i EI eller canonical URL för en ActorDefinition, jämförd på samma sätt som service." ] ;
+     fhir:type [ fhir:v "uri" ]
+  ] [
+     fhir:name [ fhir:v "careProvider" ] ;
+     fhir:use [ fhir:v "in" ] ;
+     fhir:min [ fhir:v 0 ] ;
+     fhir:max [ fhir:v "*" ] ;
+     fhir:documentation [ fhir:v "Avgränsar till en vårdgivare, med HSA-id." ] ;
+     fhir:type [ fhir:v "Identifier" ]
+  ] [
+     fhir:name [ fhir:v "pointer" ] ;
+     fhir:use [ fhir:v "out" ] ;
+     fhir:min [ fhir:v 0 ] ;
+     fhir:max [ fhir:v "*" ] ;
+     fhir:documentation [ fhir:v "En pekare per post i EI eller registrering i registret, utan sammanslagning. Inga pekare betyder att det saknas information för urvalet." ] ;
+     fhir:part ( [
+       fhir:name [ fhir:v "patient" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 0 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Patientens personnummer eller samordningsnummer. Utelämnas i svar på $locate, där patienten redan är given." ] ;
+       fhir:type [ fhir:v "Identifier" ]
+     ] [
+       fhir:name [ fhir:v "service" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 1 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Tjänsten. Från EI tjänstedomänen (serviceDomain), till exempel riv:clinicalprocess:healthcond:description. Från registret tjänstens IG: ImplementationGuide-resursens canonical URL, utan version om inte tjänstens IG kräver den." ] ;
+       fhir:type [ fhir:v "uri" ]
+     ] [
+       fhir:name [ fhir:v "actor" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 0 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Vad källan stöder inom tjänsten. Från EI categorization, alltså vilket kontrakt källan stöder inom domänen. Från registret canonical URL, utan version om inte tjänstens IG kräver den, för den ActorDefinition i tjänstens IG som källan är ansluten med. Anges alltid från EI, och från registret när tjänstens IG har ActorDefinitions." ] ;
+       fhir:type [ fhir:v "uri" ]
+     ] [
+       fhir:name [ fhir:v "endpoint" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 0 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "FHIR-endpointens bas-URL, som den står i tjänstekatalogen. En pekare har exakt en av endpoint och logicalAddress, och platsen avgör protokollet: endpoint hämtas med FHIR." ] ;
+       fhir:type [ fhir:v "url" ]
+     ] [
+       fhir:name [ fhir:v "logicalAddress" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 0 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Logisk adress (HSA-id) för anrop med RIV-TA via tjänsteplattformen. En pekare har exakt en av endpoint och logicalAddress." ] ;
+       fhir:type [ fhir:v "Identifier" ]
+     ] [
+       fhir:name [ fhir:v "careProvider" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 0 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda." ] ;
+       fhir:type [ fhir:v "Identifier" ]
+     ] [
+       fhir:name [ fhir:v "sourceSystem" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 1 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "Källsystemets HSA-id." ] ;
+       fhir:type [ fhir:v "Identifier" ]
+     ] [
+       fhir:name [ fhir:v "lastUpdated" ] ;
+       fhir:use [ fhir:v "out" ] ;
+       fhir:min [ fhir:v 1 ] ;
+       fhir:max [ fhir:v "1" ] ;
+       fhir:documentation [ fhir:v "När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas." ] ;
+       fhir:type [ fhir:v "instant" ]
+     ] )
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

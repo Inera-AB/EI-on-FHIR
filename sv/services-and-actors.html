@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="sv" xmlns="http://www.w3.org/1999/xhtml" lang="sv" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Tjänster och aktörer - EI-on-FHIR: FHIR-API för engagemangsindex v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<link href="assets/css/inera.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/images/inera-thumbnail.png"/>
+<link rel="shortcut icon" href="assets/images/inera-thumbnail.png"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="inera-nav">
+  <a id="inera-logo" data-no-external="true" href="https://www.inera.se">
+    <img height="50" alt="Inera" src="assets/images/inera-logo-header.svg"/>
+  </a>
+</div>
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">EI-on-FHIR: FHIR-API för engagemangsindex</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Sweden flagga" src="../assets/images/swe.svg" height="16" title="Sweden"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R5/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul class="nav navbar-nav">
+  <li><a href="index.html">Hem</a></li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Funktionellt<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="information-basis.html">Informationsunderlag</a></li>
+      <li><a href="use-cases.html">Användningsfall</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
+      <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Implementering<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="api.html">API</a></li>
+      <li><a href="capabilitystatement.html">CapabilityStatement</a></li>
+      <li><a href="security.html">Säkerhet och loggning</a></li>
+      <li><a href="error-handling.html">Felhantering</a></li>
+      <li><a href="testing.html">Testning och validering</a></li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Om<b class="caret"> </b></a>
+    <ul class="dropdown-menu">
+      <li><a href="about.html">Styrning och förvaltning</a></li>
+      <li><a href="open-issues.html">Öppna frågor</a></li>
+      <li><a href="downloads.html">Nedladdningar</a></li>
+      <li><a href="version-history.html">Versionshistorik</a></li>
+    </ul>
+  </li>
+  <li><a href="artifacts.html">Artefakter</a></li>
+  <li><a href="https://fhir.inera.se/" target="_blank" rel="noopener">FHIR på Inera <span aria-hidden="true">&#8599;</span></a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Tjänster och aktörer</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">EI-on-FHIR: FHIR-API för engagemangsindex - Lokal utvecklingsbygge (v0.1.0) byggt av FHIR (HL7® FHIR® Standard) Build Tools. Se <a href='https://fhir.inera.se/ig/engagementindex/history.html'>katalogen över publicerade versioner</a></p><!--EndReleaseHeader-->
+  <h2>Tjänster och aktörer</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#tjänst-och-aktör" id="markdown-toc-tjänst-och-aktör">Tjänst och aktör</a></li>
+  <li><a href="#renodlade-fhir-tjänster-roller-i-stället-för-profiler" id="markdown-toc-renodlade-fhir-tjänster-roller-i-stället-för-profiler">Renodlade FHIR-tjänster: roller i stället för profiler</a></li>
+  <li><a href="#verifierad-anslutning" id="markdown-toc-verifierad-anslutning">Verifierad anslutning</a></li>
+  <li><a href="#tjänster-som-hämtar-allt" id="markdown-toc-tjänster-som-hämtar-allt">Tjänster som hämtar allt</a></li>
+  <li><a href="#tjänster-med-både-tjänstekontrakt-och-fhir-ig" id="markdown-toc-tjänster-med-både-tjänstekontrakt-och-fhir-ig">Tjänster med både tjänstekontrakt och FHIR-IG</a></li>
+  <li><a href="#vad-tjänstens-ig-publicerar" id="markdown-toc-vad-tjänstens-ig-publicerar">Vad tjänstens IG publicerar</a></li>
+  <li><a href="#exempel-fasta-kontakter" id="markdown-toc-exempel-fasta-kontakter">Exempel: Fasta kontakter</a></li>
+</ul>
+
+</div>
+<p>En pekare anger tjänst (<code class="language-plaintext highlighter-rouge">service</code>) och aktör (<code class="language-plaintext highlighter-rouge">actor</code>). Sidan beskriver vad de betyder för tjänster som finns som tjänstekontrakt, som FHIR-IG eller som båda, och vad en tjänsts IG behöver publicera för att dess pekare ska fungera i indexet.</p>
+
+<h3 id="tjänst-och-aktör">Tjänst och aktör</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Tjänstekontrakt (pekare från EI)</th>
+      <th>FHIR-IG (pekare från registret)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tjänst, <code class="language-plaintext highlighter-rouge">service</code></td>
+      <td>Tjänstedomänen (serviceDomain)</td>
+      <td>Tjänstens IG: ImplementationGuide-resursens canonical URL, som i tjänstekatalogen men utan version</td>
+    </tr>
+    <tr>
+      <td>Aktör, <code class="language-plaintext highlighter-rouge">actor</code></td>
+      <td>categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis</td>
+      <td>En ActorDefinition i tjänstens IG: vad källan åtar sig</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>ActorDefinition är FHIR R5:s sätt att beskriva vad ett system åtar sig i en IG. Med <code class="language-plaintext highlighter-rouge">capabilities</code> pekar den ut ett CapabilityStatement som anger profiler, interaktioner, sökparametrar och operationer. Endpointens eget CapabilityStatement kan ange rollens CapabilityStatement i <code class="language-plaintext highlighter-rouge">instantiates</code>.</p>
+
+<h3 id="renodlade-fhir-tjänster-roller-i-stället-för-profiler">Renodlade FHIR-tjänster: roller i stället för profiler</h3>
+
+<p>I RIV-TA är tjänstekontraktet det en källa ansluts med, ett kontrakt i taget, och EI:s categorization följer den indelningen. Flyttar man den rakt över till FHIR blir det en aktör per profil. Det passar dåligt:</p>
+
+<ul>
+  <li><strong>En profil är inget gränssnitt.</strong> Den beskriver hur en resurs ser ut, inte vilka anrop källan svarar på.</li>
+  <li><strong>Profilerna hänger ihop.</strong> En resurs refererar ofta till andra. En konsument som får en pekare för en profil vet inte om källan också svarar på de resurser som profilen refererar till.</li>
+  <li><strong>Fler pekare utan mer information.</strong> Med en pekare per profil får konsumenten själv sätta ihop flera pekare för samma patient och källa.</li>
+</ul>
+
+<p>En tjänst som bara finns som FHIR-IG beskriver därför sammansatta roller, med en ActorDefinition per roll. En roll är det en konsument behöver kunna lita på tillsammans: vilka profiler källan lämnar, vilka interaktioner och sökningar den stöder och vilka refererade resurser den svarar på. En roll per profil går fortfarande att välja när profilerna verkligen är oberoende av varandra. Tjänsten behöver ingen categorization.</p>
+
+<h3 id="verifierad-anslutning">Verifierad anslutning</h3>
+
+<p>Med roller är det som står i pekaren samma sak som det endpointen ansluts med. Därför kan indexet verifiera att endpointen är ansluten med rollen innan det tar emot en registrering:</p>
+
+<ul>
+  <li><strong>I tjänstekatalogen,</strong> som är centralt kurerad, ansluts endpointen med en eller flera roller efter en anslutningsprocess, till exempel test mot rollens CapabilityStatement.</li>
+  <li><strong>I en federationsmedlemskatalog</strong> publicerar varje medlem sina endpoints och roller, och federationen ansvarar för vilka som är medlemmar och vad de får intyga.</li>
+</ul>
+
+<p>Endpoint i R5 har inget element för en ActorDefinition. Tjänstekatalogen anger därför rollerna med extensionen <a href="https://github.com/Inera-AB/tjanstekatalog/pull/20"><code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code></a> på <code class="language-plaintext highlighter-rouge">Endpoint.payload</code>, bredvid den extension som anger IG:n, med en förekomst per roll. Värdet är rollens canonical URL med version (<code class="language-plaintext highlighter-rouge">url|version</code>). Indexet söker med katalogens sökparameter <code class="language-plaintext highlighter-rouge">actor</code> på Endpoint, där en URL utan version matchar alla versioner. En federationsmedlemskatalog använder samma extension.</p>
+
+<p><code class="language-plaintext highlighter-rouge">$register</code> tar bara emot en pekare om endpointen har rollen i <code class="language-plaintext highlighter-rouge">actor</code> i katalogen, och det gäller också pekare som indexet hämtar genom prenumeration. Tas rollen bort från endpointen tar indexet bort endpointens pekare för rollen, och de syns som <code class="language-plaintext highlighter-rouge">removed</code> i ändringsflödet. En pekare betyder då både att källan har information om patienten och att den är ansluten för att lämna ut den.</p>
+
+<h3 id="tjänster-som-hämtar-allt">Tjänster som hämtar allt</h3>
+
+<p>Vissa konsumenter, som NPÖ och 1177 Journalen, vill hämta allt om en patient från varje källa som har något. För en sådan FHIR-tjänst behöver indexet inte veta vilka informationsmängder det finns information för hos patienten. Konsumenten behöver veta var det finns något om patienten, vilket pekaren säger, och att källan stöder tjänstens IG, vilket rollen säger. Pekaren har då en roll som täcker hela IG:n, och det blir en pekare per patient, källa och tjänst.</p>
+
+<p>Vad som finns för patienten frågar konsumenten källan om:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Sätt</th>
+      <th>Svarar på</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tjänstekatalogen: IG och roll på endpointen, och rollens CapabilityStatement</td>
+      <td>Vad källan kan lämna</td>
+    </tr>
+    <tr>
+      <td>Capability discovery: endpointens CapabilityStatement (<code class="language-plaintext highlighter-rouge">/metadata</code>)</td>
+      <td>Vad just den källan stöder</td>
+    </tr>
+    <tr>
+      <td>En riktad fråga: en <code class="language-plaintext highlighter-rouge">batch</code> med en sökning per resurstyp och <code class="language-plaintext highlighter-rouge">_summary=count</code></td>
+      <td>Vad som finns för patienten, per resurstyp</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bundle"</span><span class="p">,</span><span class="w"> </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"batch"</span><span class="p">,</span><span class="w"> </span><span class="nl">"entry"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="w"> </span><span class="nl">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Condition?patient:identifier=http://electronichealth.se/identifier/personnummer|191212121212&amp;_summary=count"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="p">{</span><span class="w"> </span><span class="nl">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MedicationStatement?patient:identifier=http://electronichealth.se/identifier/personnummer|191212121212&amp;_summary=count"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Den riktade frågan är ett anrop per källa. Svaret har en <code class="language-plaintext highlighter-rouge">searchset</code> med <code class="language-plaintext highlighter-rouge">total</code> per sökning, och sökningarna ligger i anropets kropp, så patientens identitet hamnar inte i en URL. Källan prövar sin åtkomstkontroll också på den, så antalet avser det konsumenten får se.</p>
+
+<p>Indexet svarar alltså på var, och källan på vad. Pekaren ändras bara när källan får sin första eller förlorar sin sista information om patienten inom tjänsten, och indexet kan inte säga emot källan om vilka informationsmängder som har innehåll. Det är samma uppdelning som i eHM:s NDI: PDI anger vårdgivare och journalsystem per patient, och NTK vilka informationsmängder en endpoint stöder.</p>
+
+<p>En roll för en sådan tjänst ska kräva sökning per patient på alla resurstyper i IG:n, och <code class="language-plaintext highlighter-rouge">batch</code> med <code class="language-plaintext highlighter-rouge">_summary=count</code>. Flera roller behövs när källor stöder olika delar av IG:n, eller när konsumenter bara vill ha en informationsmängd som de flesta källor saknar.</p>
+
+<h3 id="tjänster-med-både-tjänstekontrakt-och-fhir-ig">Tjänster med både tjänstekontrakt och FHIR-IG</h3>
+
+<p>För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem:</p>
+
+<ul>
+  <li><strong>Samma svar oavsett väg.</strong> Ett uppslag avgränsat till en tjänst eller aktör ska ge pekarna från både EI och registret. Indexet översätter <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> i anropet till båda formerna, och pekarna behåller sin egen form i svaret.</li>
+  <li><strong>Samma källa känns igen.</strong> En källa med båda gränssnitten har två pekare, och de går bara att se som samma källa om categorization och ActorDefinition anger samma kontrakt.</li>
+</ul>
+
+<p>Tjänsteägaren publicerar kopplingen i tjänstens IG, och indexet läser in den därifrån. En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad.</p>
+
+<h3 id="vad-tjänstens-ig-publicerar">Vad tjänstens IG publicerar</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Bara FHIR-IG</th>
+      <th>Både tjänstekontrakt och FHIR-IG</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ActorDefinition per roll, med <code class="language-plaintext highlighter-rouge">capabilities</code></td>
+      <td>Ja</td>
+      <td>Ja</td>
+    </tr>
+    <tr>
+      <td>ConceptMap från categorization till ActorDefinition</td>
+      <td>Nej</td>
+      <td>Ja</td>
+    </tr>
+    <tr>
+      <td>Vilken tjänstedomän IG:n motsvarar</td>
+      <td>Nej</td>
+      <td>Ja</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är <code class="language-plaintext highlighter-rouge">equivalent</code> när en kod och en ActorDefinition motsvarar varandra exakt, och <code class="language-plaintext highlighter-rouge">source-is-narrower-than-target</code> när en roll täcker flera koder.</p>
+
+<h3 id="exempel-fasta-kontakter">Exempel: Fasta kontakter</h3>
+
+<p>Exemplet är illustrativt. Fasta kontakters IG är inte publicerad, och koder och URL:er inom hakparentes är platshållare. Antag att tjänsten omfattar patientens fasta läkarkontakt och fasta vårdkontakt, och att IG:n beskriver en roll för källor som lämnar båda:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ActorDefinition"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KallaFastaKontakter"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Källa för fasta kontakter"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"documentation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lämnar patientens fasta läkarkontakt och fasta vårdkontakt, svarar på sökning per patient och på läsning av de roller, personer och organisationer som kontakterna refererar till."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/CapabilityStatement/[kalla-fasta-kontakter]"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en ConceptMap där båda koderna är snävare än rollen:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ConceptMap"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ConceptMap/[categorization-till-roll]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"sourceScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[riv:…:fasta-kontakter]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"targetScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[kodsystem för categorization i tjänstedomänen]"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"element"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[flk]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"relationship"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source-is-narrower-than-target"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[fvk]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"relationship"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source-is-narrower-than-target"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Tjänstekatalogen har endpointen <code class="language-plaintext highlighter-rouge">https://fhir.vg01.example.org/fhir</code> för vårdgivaren SE0000000000-VG01, med IG:n i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och rollen i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, båda med version. En registrering med rollens URL utan version och den endpointen tas emot, och den behöver inte göras om när endpointen går över till en nyare version; se <a href="Parameters-RegisterRequest.html">Registrering: anrop</a>. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.</p>
+
+<p>Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med <code class="language-plaintext highlighter-rouge">[flk]</code>. En stödtjänst som kan FHIR väljer den med <code class="language-plaintext highlighter-rouge">endpoint</code>.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
+          Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
+          Genererad 
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Länkar: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Innehållsförteckning</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-rapport</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

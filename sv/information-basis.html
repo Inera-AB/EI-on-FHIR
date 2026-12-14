@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -181,7 +182,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div>
 <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
-<p>EI-on-FHIR exponerar samma information som dagens engagemangsindex, utan att lägga till eller ta bort något. Informationsunderlaget är därför EI och dess tjänstekontrakt.</p>
+<p>EI-on-FHIR exponerar informationen i dagens engagemangsindex som pekare, och lägger till pekare från källor som implementerar en tjänsts FHIR-IG. Informationsunderlaget är därför EI och dess tjänstekontrakt.</p>
 
 <table class="grid">
   <thead>
@@ -199,10 +200,14 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td><strong>Version</strong></td>
       <td>Den version av tjänstedomänen som det nationella engagemangsindexet implementerar</td>
     </tr>
+    <tr>
+      <td><strong>Övriga källor</strong></td>
+      <td>HSA, för vårdgivaren till en organisation. Tjänstekatalogen, för FHIR-endpoints, deras vårdgivare och de roller de är anslutna med</td>
+    </tr>
   </tbody>
 </table>
 
-<p>Hur fälten i en engagemangspost motsvaras av FHIR-element beskrivs under <a href="engagement.html">Engagemangsposten</a>.</p>
+<p>Hur fälten i en engagemangspost motsvaras av en pekare beskrivs under <a href="pointer.html">Pekaren</a>.</p>
 
 
 
@@ -232,8 +237,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

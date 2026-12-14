@@ -4,14 +4,14 @@
   "language" : "sv",
   "text" : {
     "status" : "generated",
-    "div" : "<div xml:lang=\"sv\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"sv\"><p class=\"res-header-id\"><b>Genererad berättande text: ImplementationGuide inera.ei.engagementindex</b></p><a name=\"inera.ei.engagementindex\"> </a><a name=\"hcinera.ei.engagementindex\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Språk: sv</p></div><h2>IneraEngagementIndex</h2><p>Den officiella URL:en för denna implementationsguide är: </p><pre>https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex</pre><div><p>Ett FHIR R5-API ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.</p>\n</div></div>"
+    "div" : "<div xml:lang=\"sv\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"sv\"><p class=\"res-header-id\"><b>Genererad berättande text: ImplementationGuide inera.ei.engagementindex</b></p><a name=\"inera.ei.engagementindex\"> </a><a name=\"hcinera.ei.engagementindex\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Språk: sv</p></div><h2>IneraEngagementIndex</h2><p>Den officiella URL:en för denna implementationsguide är: </p><pre>https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex</pre><div><p>Ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.</p>\n</div></div>"
   },
   "url" : "https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex",
   "version" : "0.1.0",
   "name" : "IneraEngagementIndex",
   "title" : "EI-on-FHIR: FHIR-API för engagemangsindex",
   "status" : "draft",
-  "date" : "2026-11-13T10:47:11+00:00",
+  "date" : "2026-12-14T08:46:47+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",
@@ -20,7 +20,7 @@
       "value" : "https://www.inera.se"
     }]
   }],
-  "description" : "Ett FHIR R5-API ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.",
+  "description" : "Ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, för Ineras interna stödtjänster och för synk till eHM:s patientindex, med ett eget register för källor som implementerar en tjänsts FHIR-IG.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -48,7 +48,7 @@
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r5",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   }],
   "definition" : {
     "extension" : [{
@@ -58,28 +58,38 @@
     "resource" : [{
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "DocumentReference"
+        "valueString" : "OperationDefinition"
       }],
       "reference" : {
-        "reference" : "DocumentReference/EngagemangspostAktuell"
+        "reference" : "OperationDefinition/unregister"
       },
-      "name" : "Aktuell engagemangspost",
-      "description" : "En engagemangspost i tjänstedomänen riv:clinicalprocess:healthcond:description, där vårdgivarens HSA-id är både logisk adress och personuppgiftsansvarig.",
-      "isExample" : true,
-      "profile" : ["https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"]
+      "name" : "Avregistrering: $unregister",
+      "description" : "En FHIR-producent tar bort en av sina pekare ur registret, när källan inte längre har information om patienten inom tjänsten. Pekaren syns som borttagen i ändringsflödet.",
+      "isExample" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "DocumentReference"
+        "valueString" : "Parameters"
       }],
       "reference" : {
-        "reference" : "DocumentReference/EngagemangspostBorttagen"
+        "reference" : "Parameters/UnregisterRequest"
       },
-      "name" : "Borttagen engagemangspost",
-      "description" : "En post som har tagits bort ur EI. Den visas med status superseded under borttagsloggens lagringstid, så att synken till eHM:s patientindex ser borttaget.",
-      "isExample" : true,
-      "profile" : ["https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"]
+      "name" : "Avregistrering: anrop",
+      "description" : "Källsystemet har inte längre information om patientens fasta kontakter. POST [base]/$unregister med detta i kroppen.",
+      "isExample" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Parameters"
+      }],
+      "reference" : {
+        "reference" : "Parameters/UnregisterResponse"
+      },
+      "name" : "Avregistrering: svar",
+      "description" : "Pekaren togs bort, och syns som borttagen i ändringsflödet.",
+      "isExample" : true
     },
     {
       "extension" : [{
@@ -90,69 +100,7 @@
         "reference" : "CapabilityStatement/IneraEngagementIndexServer"
       },
       "name" : "EI-on-FHIR server",
-      "description" : "Krav på EI-on-FHIR som server: läsning och sökning av engagemangsposter från EI och från EI-on-FHIR:s register, registrering i registret för FHIR-producenter. Massuttag med Bulk Data $export krävs i text på IG-sidan API, eftersom Bulk Data Access bara finns för R4.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/IneraEngagement"
-      },
-      "name" : "Engagemangspost",
-      "description" : "En engagemangspost, exponerad som DocumentReference. Posten pekar ut att ett källsystem har information om en patient inom en tjänstedomän, och hur den hämtas: med RIV-TA via tjänsteplattformen och en logisk adress, eller med FHIR från en endpoint. Den bär inget journalinnehåll. Posten kommer antingen från engagemangsindex (EI) eller från EI-on-FHIR:s eget register för FHIR-producenter. En resurs motsvarar en post, utan sammanslagning.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "DocumentReference"
-      }],
-      "reference" : {
-        "reference" : "DocumentReference/EngagemangspostFhir"
-      },
-      "name" : "Engagemangspost från en FHIR-producent",
-      "description" : "En post i EI-on-FHIR:s register. Källsystemet SE0000000000-SYS1 svarar både på tjänstekontraktet och på tjänstens FHIR-IG, och har därför också en RIV-TA-post i EI (Aktuell engagemangspost). Posterna har samma patient, tjänstedomän och logiska adress, så en konsument kan välja väg.",
-      "isExample" : true,
-      "profile" : ["https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"]
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "DocumentReference"
-      }],
-      "reference" : {
-        "reference" : "DocumentReference/EngagemangspostKallsystemSomPuA"
-      },
-      "name" : "Engagemangspost med källsystemet som personuppgiftsansvarig",
-      "description" : "En engagemangspost där dataController är källsystemets HSA-id, som EI har godtagit sedan migreringen från NPÖ:s index. Vårdgivaren går inte att läsa ut ur custodian.",
-      "isExample" : true,
-      "profile" : ["https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement"]
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/IneraRetrievalProtocolValueSet"
-      },
-      "name" : "Hämtningsprotokoll",
-      "description" : "Alla hämtningsprotokoll för engagemangsposter.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/IneraEngagementCategoryValueSet"
-      },
-      "name" : "Kategorier inom tjänstedomän",
-      "description" : "Alla kategorier i kodsystemet för kategorier inom tjänstedomän.",
+      "description" : "Krav på EI-on-FHIR som server: pekar-API:t med uppslag, ändringsflöde, registrering och avregistrering. Alla operationer anropas med POST och tar emot och returnerar Parameters. API:et har inga resurser.",
       "isExample" : false
     },
     {
@@ -161,118 +109,82 @@
         "valueString" : "CodeSystem"
       }],
       "reference" : {
-        "reference" : "CodeSystem/IneraRetrievalProtocolCodeSystem"
+        "reference" : "CodeSystem/IneraPointerChangeCodeSystem"
       },
-      "name" : "Kodsystem för hämtningsprotokoll",
-      "description" : "Hur en konsument hämtar den information som en engagemangspost pekar ut.",
+      "name" : "Kodsystem för ändringar av pekare",
+      "description" : "Hur en pekare har ändrats, i ändringsflödet från $changes.",
       "isExample" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
+        "valueString" : "OperationDefinition"
       }],
       "reference" : {
-        "reference" : "CodeSystem/IneraEngagementCategoryCodeSystem"
+        "reference" : "OperationDefinition/register"
       },
-      "name" : "Kodsystem för kategorier inom tjänstedomän",
-      "description" : "Kategorier inom en tjänstedomän, som de anges i categorization i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas tillsammans med tjänstedomänerna.",
+      "name" : "Registrering: $register",
+      "description" : "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den.",
       "isExample" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
+        "valueString" : "Parameters"
       }],
       "reference" : {
-        "reference" : "CodeSystem/IneraServiceDomainCodeSystem"
+        "reference" : "Parameters/RegisterRequest"
       },
-      "name" : "Kodsystem för tjänstedomäner",
-      "description" : "Tjänstedomäner, som de anges i serviceDomain i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas i Ineras förteckning över tjänstedomäner.",
+      "name" : "Registrering: anrop",
+      "description" : "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Fasta kontakters IG-URL och ActorDefinition är illustrativa.",
+      "isExample" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Parameters"
+      }],
+      "reference" : {
+        "reference" : "Parameters/RegisterResponse"
+      },
+      "name" : "Registrering: svar",
+      "description" : "Pekaren som den har sparats. Indexet har hämtat vårdgivaren från endpointens organisation i tjänstekatalogen.",
+      "isExample" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "OperationDefinition"
+      }],
+      "reference" : {
+        "reference" : "OperationDefinition/locate"
+      },
+      "name" : "Uppslag: $locate",
+      "description" : "Slår upp var det finns information om en patient. Svaret innehåller de pekare från EI och från registret som matchar, avgränsat till tjänst, aktör och vårdgivare när de anges. Anropas med POST, så att patientens identitet bara förs i anropets kropp.",
       "isExample" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:extension"
+        "valueString" : "Parameters"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/SourceSystem"
+        "reference" : "Parameters/LocateRequest"
       },
-      "name" : "Källsystem",
-      "description" : "Det system som har informationen och har registrerat posten (sourceSystem i EI). Ett HSA-id.",
-      "isExample" : false
+      "name" : "Uppslag: anrop",
+      "description" : "EHDS-bryggan slår upp var det finns information om patienten hos vårdgivaren SE0000000000-VG01, för alla tjänster. POST [base]/$locate med detta i kroppen.",
+      "isExample" : true
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:extension"
+        "valueString" : "Parameters"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/LogicalAddress"
+        "reference" : "Parameters/LocateResponse"
       },
-      "name" : "Logisk adress",
-      "description" : "Den logiska adress som konsumenten anger när den anropar ett tjänstekontrakt i postens tjänstedomän via tjänsteplattformen (logicalAddress i EI). Ett HSA-id, oftast vårdgivarens eller vårdenhetens. En FHIR-post anger samma logiska adress som källans RIV-TA-post, när källan svarar på båda.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:extension"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/MostRecentContent"
-      },
-      "name" : "Senaste innehåll",
-      "description" : "När informationen hos källsystemet senast ändrades, enligt källsystemet (mostRecentContent i EI). Skiljer sig från meta.lastUpdated, som anger när posten senast ändrades i EI.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/IneraEngagementStatusValueSet"
-      },
-      "name" : "Status för engagemangsposter",
-      "description" : "current för en registrerad post, superseded för en post som har tagits bort och visas under borttagsloggens lagringstid.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "SearchParameter"
-      }],
-      "reference" : {
-        "reference" : "SearchParameter/DocumentReference-logical-address"
-      },
-      "name" : "Sökparameter logical-address",
-      "description" : "Söker engagemangsposter på logisk adress (extension logicalAddress), till exempel en vårdgivares HSA-id.",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "SearchParameter"
-      }],
-      "reference" : {
-        "reference" : "SearchParameter/DocumentReference-source-system"
-      },
-      "name" : "Sökparameter source-system",
-      "description" : "Söker engagemangsposter på källsystem (extension sourceSystem).",
-      "isExample" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Bundle"
-      }],
-      "reference" : {
-        "reference" : "Bundle/SokresultatForPatient"
-      },
-      "name" : "Sökresultat för en patient",
-      "description" : "Svar på GET [base]/DocumentReference?subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212. Resultatet innehåller poster från både EI och EI-on-FHIR:s register. Den borttagna posten kommer inte med, eftersom sökningen inte anger status.",
+      "name" : "Uppslag: svar",
+      "description" : "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Fasta kontakters IG-URL och ActorDefinition är illustrativa.",
       "isExample" : true
     },
     {
@@ -281,23 +193,47 @@
         "valueString" : "ValueSet"
       }],
       "reference" : {
-        "reference" : "ValueSet/IneraServiceDomainValueSet"
+        "reference" : "ValueSet/IneraPointerChangeValueSet"
       },
-      "name" : "Tjänstedomäner",
-      "description" : "Alla tjänstedomäner i kodsystemet för tjänstedomäner.",
+      "name" : "Ändringar av pekare",
+      "description" : "Alla koder i kodsystemet för ändringar av pekare.",
       "isExample" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:extension"
+        "valueString" : "OperationDefinition"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/Owner"
+        "reference" : "OperationDefinition/changes"
       },
-      "name" : "Ägare",
-      "description" : "Var posten förvaltas (owner i EI): det nationella EI för poster från EI, eller EI-on-FHIR för poster i dess register. Ett HSA-id.",
+      "name" : "Ändringsflöde: $changes",
+      "description" : "Ett ändringsflöde över alla pekare från EI och registret, för synk till eHM:s patientindex. Utan cursor ger flödet alla aktuella pekare som tillkomna. Med cursor ger det de pekare som har tillkommit eller tagits bort sedan cursorn. Svaret är en sida i flödet med en ny cursor.",
       "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Parameters"
+      }],
+      "reference" : {
+        "reference" : "Parameters/ChangesRequest"
+      },
+      "name" : "Ändringsflöde: anrop",
+      "description" : "Synktjänsten hämtar ändringar sedan förra anropet. POST [base]/$changes med detta i kroppen.",
+      "isExample" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Parameters"
+      }],
+      "reference" : {
+        "reference" : "Parameters/ChangesResponse"
+      },
+      "name" : "Ändringsflöde: svar",
+      "description" : "Tre ändringar. Vårdenheten SE0000000000-VE02 har flyttats till vårdgivaren SE0000000000-VG02 i HSA, så EI-pekaren kommer som borttagen med den gamla vårdgivaren och tillkommen med den nya. Dessutom har en FHIR-producent registrerat en pekare. Synktjänsten är ikapp, eftersom more är false.",
+      "isExample" : true
     }],
     "page" : {
       "sourceUrl" : "toc.html",
@@ -323,9 +259,15 @@
         "generation" : "markdown"
       },
       {
-        "sourceUrl" : "engagement.html",
-        "name" : "engagement.html",
-        "title" : "Engagemangsposten",
+        "sourceUrl" : "pointer.html",
+        "name" : "pointer.html",
+        "title" : "Pekaren",
+        "generation" : "markdown"
+      },
+      {
+        "sourceUrl" : "services-and-actors.html",
+        "name" : "services-and-actors.html",
+        "title" : "Tjänster och aktörer",
         "generation" : "markdown"
       },
       {

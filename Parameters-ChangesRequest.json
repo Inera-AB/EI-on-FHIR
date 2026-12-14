@@ -1,0 +1,12 @@
+{
+  "resourceType" : "Parameters",
+  "id" : "ChangesRequest",
+  "parameter" : [{
+    "name" : "cursor",
+    "valueString" : "c-000184467"
+  },
+  {
+    "name" : "count",
+    "valueInteger" : 500
+  }]
+}

@@ -46,8 +46,8 @@
 	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
 	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
     <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
-    <style type="text/css">h2{--heading-prefix:"13"}
-    h3,h4,h5,h6{--heading-prefix:"13"}</style>
+    <style type="text/css">h2{--heading-prefix:"14"}
+    h3,h4,h5,h6{--heading-prefix:"14"}</style>
     <div id="segment-header" class="segment">    <!-- segment-header -->
       <div class="container">    <!-- container -->
 
@@ -97,7 +97,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -175,8 +176,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
     <p>  <!-- white space is critical inside of capture --></p>
-<div>
-  <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown. -->
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#fullständigt-ig-paket" id="markdown-toc-fullständigt-ig-paket">Fullständigt IG-paket</a></li>
+  <li><a href="#openapi" id="markdown-toc-openapi">OpenAPI</a></li>
+</ul>
+
 </div>
 <p>Följande nedladdningar är tillgängliga för denna Implementation Guide.</p>
 
@@ -185,10 +190,18 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>Det fullständiga npm-paketet för denna IG, för användning med FHIR-validatorn och andra verktyg:</p>
 
 <ul>
-  <li><a name="l345">​</a><a href="https://fhir.inera.se/ig/engagementindex/package.tgz">Paket (tgz)</a></li>
+  <li><a name="l358">​</a><a href="https://fhir.inera.se/ig/engagementindex/package.tgz">Paket (tgz)</a></li>
 </ul>
 
-<p>Se <a href="testing.html">Testning och validering</a> för instruktioner om hur paketet används för att validera instanser mot profilerna i denna IG.</p>
+<h3 id="openapi">OpenAPI</h3>
+
+<p>En OpenAPI 3-beskrivning av API:et, med exempel på anrop och svar, för tjänster utan FHIR-verktyg:</p>
+
+<ul>
+  <li><a href="ei-on-fhir-openapi.json">ei-on-fhir-openapi.json</a></li>
+</ul>
+
+<p>Se <a href="testing.html">Testning och validering</a> för hur exemplen kan användas.</p>
 
 
 
@@ -218,8 +231,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

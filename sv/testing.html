@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"10"}
-    h3,h4,h5,h6{--heading-prefix:"10"}</style>
+    <style type="text/css">h2{--heading-prefix:"11"}
+    h3,h4,h5,h6{--heading-prefix:"11"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -181,48 +182,45 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div>
 <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
-<p>Implementatörer, till exempel FHIR-producenter som vill kontrollera sina registreringar, kan validera engagemangsposter mot profilen med <a href="https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator">HL7 FHIR Validator</a> och IG-paketet (se <a href="downloads.html">Nedladdningar</a>):</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>java -jar validator_cli.jar engagemangspost.json -version 5.0.0 -ig inera.ei.engagementindex#current \
-  -profile https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement
-</code></pre></div></div>
-
-<p>Exemplen i IG:n visar giltiga instanser:</p>
+<p>Exemplen i IG:n visar anrop och svar för varje operation:</p>
 
 <table class="grid">
   <thead>
     <tr>
-      <th>Exempel</th>
-      <th>Profil</th>
+      <th>Operation</th>
+      <th>Anrop</th>
+      <th>Svar</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="DocumentReference-EngagemangspostAktuell.html">Aktuell engagemangspost</a></td>
-      <td>Engagemangspost</td>
+      <td><code class="language-plaintext highlighter-rouge">$locate</code></td>
+      <td><a href="Parameters-LocateRequest.html">Uppslag: anrop</a></td>
+      <td><a href="Parameters-LocateResponse.html">Uppslag: svar</a></td>
     </tr>
     <tr>
-      <td><a href="DocumentReference-EngagemangspostFhir.html">Engagemangspost från en FHIR-producent</a></td>
-      <td>Engagemangspost</td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code></td>
+      <td><a href="Parameters-ChangesRequest.html">Ändringsflöde: anrop</a></td>
+      <td><a href="Parameters-ChangesResponse.html">Ändringsflöde: svar</a></td>
     </tr>
     <tr>
-      <td><a href="DocumentReference-EngagemangspostKallsystemSomPuA.html">Engagemangspost med källsystemet som personuppgiftsansvarig</a></td>
-      <td>Engagemangspost</td>
+      <td><code class="language-plaintext highlighter-rouge">$register</code></td>
+      <td><a href="Parameters-RegisterRequest.html">Registrering: anrop</a></td>
+      <td><a href="Parameters-RegisterResponse.html">Registrering: svar</a></td>
     </tr>
     <tr>
-      <td><a href="DocumentReference-EngagemangspostBorttagen.html">Borttagen engagemangspost</a></td>
-      <td>Engagemangspost</td>
-    </tr>
-    <tr>
-      <td><a href="Bundle-SokresultatForPatient.html">Sökresultat för en patient</a></td>
-      <td>Bundle</td>
+      <td><code class="language-plaintext highlighter-rouge">$unregister</code></td>
+      <td><a href="Parameters-UnregisterRequest.html">Avregistrering: anrop</a></td>
+      <td><a href="Parameters-UnregisterResponse.html">Avregistrering: svar</a></td>
     </tr>
   </tbody>
 </table>
 
-<p>Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Någon testmiljö för EI-on-FHIR finns inte än.</p>
+<p>Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Fasta kontakters IG-URL och ActorDefinition i exemplen är illustrativa, eftersom tjänstens IG inte är publicerad.</p>
 
-<p>Kodsystemen för tjänstedomäner och kategorier är utdrag. Validatorn varnar därför för koder som inte finns i utdraget; det är väntat.</p>
+<p>Anrop och svar är <code class="language-plaintext highlighter-rouge">Parameters</code>, så <a href="https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator">HL7 FHIR Validator</a> kontrollerar dem mot FHIR R5 men inte mot operationens parametrar. En klient utan FHIR-verktyg kan i stället kontrollera sina anrop mot <a href="ei-on-fhir-openapi.json">OpenAPI-beskrivningen</a>, som har samma exempel.</p>
+
+<p>Någon testmiljö för EI-on-FHIR finns inte än.</p>
 
 
 
@@ -252,8 +250,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

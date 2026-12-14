@@ -1,0 +1,28 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/engagementindex/Parameters/ChangesRequest> a fhir:Parameters ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "ChangesRequest"] ; # 
+  fhir:language [ fhir:v "sv"] ; # 
+  fhir:parameter ( [
+     fhir:name [ fhir:v "cursor" ] ;
+     fhir:value [
+       a fhir:string ;
+       fhir:v "c-000184467"
+     ]
+  ] [
+     fhir:name [ fhir:v "count" ] ;
+     fhir:value [
+       a fhir:integer ;
+       fhir:v 500
+     ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

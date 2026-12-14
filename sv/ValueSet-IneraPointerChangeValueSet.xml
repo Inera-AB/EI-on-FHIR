@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="IneraPointerChangeValueSet"/>
+  <language value="sv"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Genererad berättande text: ValueSet IneraPointerChangeValueSet</b></p><a name="IneraPointerChangeValueSet"> </a><a name="hcIneraPointerChangeValueSet"> </a><ul><li>Include alla koder som definieras i <a href="CodeSystem-IneraPointerChangeCodeSystem.html"><code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code></a><span title="Versionen är inte uttryckligen angiven, vilket innebär att den är fast till den version som tillhandahålls i denna specifikation"> version &#x1F4E6;0.1.0</span></li></ul></div>
+  </text>
+  <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"/>
+  <identifier>
+    <value value="IneraPointerChangeValueSet"/>
+  </identifier>
+  <version value="0.1.0"/>
+  <name value="IneraPointerChangeValueSet"/>
+  <title value="Ändringar av pekare"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-09"/>
+  <publisher value="Inera AB"/>
+  <contact>
+    <name value="Inera AB"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.inera.se"/>
+    </telecom>
+  </contact>
+  <description value="Alla koder i kodsystemet för ändringar av pekare."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="SE"/>
+      <display value="Sweden"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+    </include>
+  </compose>
+</ValueSet>

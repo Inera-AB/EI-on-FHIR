@@ -1,0 +1,48 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "IneraPointerChangeCodeSystem",
+  "language" : "sv",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: CodeSystem IneraPointerChangeCodeSystem</b></p><a name=\"IneraPointerChangeCodeSystem\"> </a><a name=\"hcIneraPointerChangeCodeSystem\"> </a><p>Detta case-sensitive kodsystem <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code> definierar följande koder:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Kod</b></td><td><b>Visning</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">added<a name=\"IneraPointerChangeCodeSystem-added\"> </a></td><td>Tillkommen</td><td>Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om.</td></tr><tr><td style=\"white-space:nowrap\">removed<a name=\"IneraPointerChangeCodeSystem-removed\"> </a></td><td>Borttagen</td><td>Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom.</td></tr></table></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem",
+  "identifier" : [{
+    "value" : "IneraPointerChangeCodeSystem"
+  }],
+  "version" : "0.1.0",
+  "name" : "IneraPointerChangeCodeSystem",
+  "title" : "Kodsystem för ändringar av pekare",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-09",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "Hur en pekare har ändrats, i ändringsflödet från $changes.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 2,
+  "concept" : [{
+    "code" : "added",
+    "display" : "Tillkommen",
+    "definition" : "Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om."
+  },
+  {
+    "code" : "removed",
+    "display" : "Borttagen",
+    "definition" : "Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom."
+  }]
+}

@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"9"}
-    h3,h4,h5,h6{--heading-prefix:"9"}</style>
+    <style type="text/css">h2{--heading-prefix:"10"}
+    h3,h4,h5,h6{--heading-prefix:"10"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -195,7 +196,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><code class="language-plaintext highlighter-rouge">400 Bad Request</code></td>
       <td><code class="language-plaintext highlighter-rouge">invalid</code></td>
-      <td>Sökningen saknar <code class="language-plaintext highlighter-rouge">subject:identifier</code> och klienten har inte behörighet för synk, eller en parameter är ogiltig</td>
+      <td>En parameter saknas, är ogiltig eller har fel typ, till exempel ett uppslag utan <code class="language-plaintext highlighter-rouge">patient</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">401 Unauthorized</code></td>
@@ -205,27 +206,27 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><code class="language-plaintext highlighter-rouge">403 Forbidden</code></td>
       <td><code class="language-plaintext highlighter-rouge">forbidden</code></td>
-      <td>Klienten saknar behörighet för interaktionen, till exempel massuttag utan behörighet för synk</td>
+      <td>Klienten saknar behörighet för operationen, till exempel <code class="language-plaintext highlighter-rouge">$changes</code> utan behörighet som synktjänst</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">403 Forbidden</code></td>
       <td><code class="language-plaintext highlighter-rouge">forbidden</code></td>
-      <td>En producent försöker skriva en post med ett annat källsystem än sitt eget, eller ta bort en post från EI</td>
+      <td>En producent registrerar eller avregistrerar för ett annat källsystem än sitt eget</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">404 Not Found</code></td>
-      <td><code class="language-plaintext highlighter-rouge">not-found</code></td>
-      <td>Posten finns inte, eller borttagsloggens lagringstid har gått ut</td>
+      <td><code class="language-plaintext highlighter-rouge">405 Method Not Allowed</code></td>
+      <td><code class="language-plaintext highlighter-rouge">not-supported</code></td>
+      <td>Operationen anropas med GET</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">412 Precondition Failed</code></td>
-      <td><code class="language-plaintext highlighter-rouge">multiple-matches</code></td>
-      <td>Producentens villkorade update träffar fler än en av dess poster</td>
+      <td><code class="language-plaintext highlighter-rouge">410 Gone</code></td>
+      <td><code class="language-plaintext highlighter-rouge">expired</code></td>
+      <td><code class="language-plaintext highlighter-rouge">$changes</code> med en cursor som är äldre än borttagsloggens lagringstid. Klienten gör en ny grundladdning</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">422 Unprocessable Entity</code></td>
-      <td><code class="language-plaintext highlighter-rouge">business-rule</code> eller <code class="language-plaintext highlighter-rouge">invalid</code></td>
-      <td>Posten följer inte profilen, <code class="language-plaintext highlighter-rouge">custodian</code> är inte en vårdgivare, eller endpointen finns inte i tjänstekatalogen för vårdgivaren</td>
+      <td><code class="language-plaintext highlighter-rouge">business-rule</code></td>
+      <td>Endpointen finns inte i katalogen, stöder inte IG:n i <code class="language-plaintext highlighter-rouge">service</code>, är inte ansluten med rollen i <code class="language-plaintext highlighter-rouge">actor</code>, saknar vårdgivare i HSA, eller <code class="language-plaintext highlighter-rouge">actor</code> saknas fast tjänstens IG har ActorDefinitions</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">429 Too Many Requests</code></td>
@@ -235,10 +236,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><code class="language-plaintext highlighter-rouge">503 Service Unavailable</code></td>
       <td><code class="language-plaintext highlighter-rouge">transient</code></td>
-      <td>EI är inte tillgängligt. Klienten försöker igen senare</td>
+      <td>EI eller katalogen är inte tillgänglig. Klienten försöker igen senare</td>
     </tr>
   </tbody>
 </table>
+
+<p>Ett uppslag som inte ger några pekare är inget fel: svaret är <code class="language-plaintext highlighter-rouge">200 OK</code> med en tom <code class="language-plaintext highlighter-rouge">Parameters</code>. Detsamma gäller <code class="language-plaintext highlighter-rouge">$unregister</code> för en pekare som inte finns, som svarar <code class="language-plaintext highlighter-rouge">removed</code> = <code class="language-plaintext highlighter-rouge">false</code>.</p>
 
 
 
@@ -268,8 +271,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

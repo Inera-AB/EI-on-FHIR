@@ -1,26 +1,10 @@
 {
   "codeSystems" : [{
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem",
+    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem",
     "version" : "0.1.0",
     "status" : "draft",
-    "name" : "IneraEngagementCategoryCodeSystem",
-    "title" : "Kodsystem för kategorier inom tjänstedomän",
-    "description" : "Kategorier inom en tjänstedomän, som de anges i categorization i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas tillsammans med tjänstedomänerna."
-  },
-  {
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "IneraRetrievalProtocolCodeSystem",
-    "title" : "Kodsystem för hämtningsprotokoll",
-    "description" : "Hur en konsument hämtar den information som en engagemangspost pekar ut."
-  },
-  {
-    "url" : "https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "IneraServiceDomainCodeSystem",
-    "title" : "Kodsystem för tjänstedomäner",
-    "description" : "Tjänstedomäner, som de anges i serviceDomain i engagemangsindex. Utdrag; den fullständiga förteckningen förvaltas i Ineras förteckning över tjänstedomäner."
+    "name" : "IneraPointerChangeCodeSystem",
+    "title" : "Kodsystem för ändringar av pekare",
+    "description" : "Hur en pekare har ändrats, i ändringsflödet från $changes."
   }]
 }

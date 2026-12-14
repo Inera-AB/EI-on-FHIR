@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <Bundle xmlns="http://hl7.org/fhir">
-  <id value="ad2cf822-f4f0-41ba-baaa-1c9b0e36259a"/>
+  <id value="2432ea92-dcc1-46dc-9bdb-6cacfda4d3ab"/>
   <meta>
-    <lastUpdated value="2026-11-13T10:47:11.103+00:00"/>
+    <lastUpdated value="2026-12-14T08:46:47.468+00:00"/>
   </meta>
   <type value="collection"/>
   <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet"/>
+    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"/>
     <resource>
       <ValueSet>
         <text>
@@ -15,249 +15,9 @@
           <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
             <p class="res-header-id"/>
             <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraEngagementCategoryCodeSystem.html">codesystem Kodsystem för kategorier inom tjänstedomän v0.1.0 (CodeSystem)</a>
+              <a href="CodeSystem-IneraPointerChangeCodeSystem.html">codesystem Kodsystem för ändringar av pekare v0.1.0 (CodeSystem)</a>
               <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 1 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem-voo"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraEngagementCategoryCodeSystem.html#IneraEngagementCategoryCodeSystem-voo">voo</a>
-                </td>
-                <td/>
-                <td>Kategorin voo inom tjänstedomänen riv:clinicalprocess:healthcond:description.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;voo&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;voo&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet"/>
-        <identifier>
-          <value value="IneraEngagementCategoryValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraEngagementCategoryValueSet"/>
-        <title value="Kategorier inom tjänstedomän"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed">
-            <valueBoolean value="true"/>
-          </extension>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed-reason">
-            <valueString value="This extension is based on a fragment of the code system https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem"/>
-          </extension>
-          <identifier value="urn:uuid:b7f8d683-5171-4925-a083-e4baba3efdc0"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="1"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0"/>
-          </parameter>
-          <parameter>
-            <name value="used-fragment"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem"/>
-            <code value="voo"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraEngagementCategoryCodeSystem.html">codesystem Kodsystem för kategorier inom tjänstedomän v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 1 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem-voo"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraEngagementCategoryCodeSystem.html#IneraEngagementCategoryCodeSystem-voo">voo</a>
-                </td>
-                <td/>
-                <td>Kategorin voo inom tjänstedomänen riv:clinicalprocess:healthcond:description.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;voo&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;voo&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementCategoryValueSet"/>
-        <identifier>
-          <value value="IneraEngagementCategoryValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraEngagementCategoryValueSet"/>
-        <title value="Kategorier inom tjänstedomän"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed">
-            <valueBoolean value="true"/>
-          </extension>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed-reason">
-            <valueString value="This extension is based on a fragment of the code system https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem"/>
-          </extension>
-          <identifier value="urn:uuid:36e24316-9179-4e6c-9ae2-ec5783167290"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="1"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0"/>
-          </parameter>
-          <parameter>
-            <name value="used-fragment"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraEngagementCategoryCodeSystem"/>
-            <code value="voo"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html">codesystem DocumentReferenceStatus v5.0.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="http://hl7.org/fhir/document-reference-status|5.0.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
+                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
               </span>
             </p>
             <p>Denna värdemängd innehåller 2 begrepp</p>
@@ -284,59 +44,59 @@
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://hl7.org/fhir/document-reference-status-current"> </a>
-                  <code>http://hl7.org/fhir/document-reference-status</code>
+                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem-added"> </a>
+                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html#document-reference-status-current">current</a>
+                  <a href="CodeSystem-IneraPointerChangeCodeSystem.html#IneraPointerChangeCodeSystem-added">added</a>
                 </td>
                 <td/>
-                <td>This is the current reference for this document.</td>
+                <td>Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om.</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.org/fhir/document-reference-status&quot;, &quot;version&quot;: &quot;5.0.0&quot;, &quot;code&quot;: &quot;current&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;added&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.org/fhir/document-reference-status&quot;/&gt;&lt;version value=&quot;5.0.0&quot;/&gt;&lt;code value=&quot;current&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;added&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://hl7.org/fhir/document-reference-status-superseded"> </a>
-                  <code>http://hl7.org/fhir/document-reference-status</code>
+                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem-removed"> </a>
+                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html#document-reference-status-superseded">superseded</a>
+                  <a href="CodeSystem-IneraPointerChangeCodeSystem.html#IneraPointerChangeCodeSystem-removed">removed</a>
                 </td>
                 <td/>
-                <td>This reference has been superseded by another reference.</td>
+                <td>Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom.</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.org/fhir/document-reference-status&quot;, &quot;version&quot;: &quot;5.0.0&quot;, &quot;code&quot;: &quot;superseded&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;removed&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.org/fhir/document-reference-status&quot;/&gt;&lt;version value=&quot;5.0.0&quot;/&gt;&lt;code value=&quot;superseded&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;removed&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
               </tr>
             </table>
           </div>
         </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet"/>
+        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"/>
         <identifier>
-          <value value="IneraEngagementStatusValueSet"/>
+          <value value="IneraPointerChangeValueSet"/>
         </identifier>
         <version value="0.1.0"/>
-        <name value="IneraEngagementStatusValueSet"/>
-        <title value="Status för engagemangsposter"/>
+        <name value="IneraPointerChangeValueSet"/>
+        <title value="Ändringar av pekare"/>
         <status value="draft"/>
         <experimental value="false"/>
-        <date value="2026-11-13"/>
+        <date value="2026-12-09"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -345,8 +105,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:e8ae276c-1fa1-4d8a-bba6-6d663f2f6141"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
+          <identifier value="urn:uuid:7e45f80b-ad98-47ad-9246-b55c824b56c7"/>
+          <timestamp value="2026-12-14T08:47:29+00:00"/>
           <total value="2"/>
           <offset value="0"/>
           <parameter>
@@ -367,22 +127,22 @@
           </parameter>
           <parameter>
             <name value="used-codesystem"/>
-            <valueUri value="http://hl7.org/fhir/document-reference-status|5.0.0"/>
+            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem|0.1.0"/>
           </parameter>
           <contains>
-            <system value="http://hl7.org/fhir/document-reference-status"/>
-            <code value="current"/>
+            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+            <code value="added"/>
           </contains>
           <contains>
-            <system value="http://hl7.org/fhir/document-reference-status"/>
-            <code value="superseded"/>
+            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+            <code value="removed"/>
           </contains>
         </expansion>
       </ValueSet>
     </resource>
   </entry>
   <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet"/>
+    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"/>
     <resource>
       <ValueSet>
         <text>
@@ -390,9 +150,9 @@
           <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
             <p class="res-header-id"/>
             <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html">codesystem DocumentReferenceStatus v5.0.0 (CodeSystem)</a>
+              <a href="CodeSystem-IneraPointerChangeCodeSystem.html">codesystem Kodsystem för ändringar av pekare v0.1.0 (CodeSystem)</a>
               <span class="copy-text-inline">
-                <button data-clipboard-text="http://hl7.org/fhir/document-reference-status|5.0.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
+                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
               </span>
             </p>
             <p>Denna värdemängd innehåller 2 begrepp</p>
@@ -419,59 +179,59 @@
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://hl7.org/fhir/document-reference-status-current"> </a>
-                  <code>http://hl7.org/fhir/document-reference-status</code>
+                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem-added"> </a>
+                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html#document-reference-status-current">current</a>
+                  <a href="CodeSystem-IneraPointerChangeCodeSystem.html#IneraPointerChangeCodeSystem-added">added</a>
                 </td>
                 <td/>
-                <td>This is the current reference for this document.</td>
+                <td>Pekaren har tillkommit, eller fått ny vårdgivare när härledningen gjorts om.</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.org/fhir/document-reference-status&quot;, &quot;version&quot;: &quot;5.0.0&quot;, &quot;code&quot;: &quot;current&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;added&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.org/fhir/document-reference-status&quot;/&gt;&lt;version value=&quot;5.0.0&quot;/&gt;&lt;code value=&quot;current&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;added&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://hl7.org/fhir/document-reference-status-superseded"> </a>
-                  <code>http://hl7.org/fhir/document-reference-status</code>
+                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem-removed"> </a>
+                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="http://hl7.org/fhir/R5/codesystem-document-reference-status.html#document-reference-status-superseded">superseded</a>
+                  <a href="CodeSystem-IneraPointerChangeCodeSystem.html#IneraPointerChangeCodeSystem-removed">removed</a>
                 </td>
                 <td/>
-                <td>This reference has been superseded by another reference.</td>
+                <td>Pekaren har tagits bort, eller fått ny vårdgivare när härledningen gjorts om. En borttagen pekare har samma värden som när den tillkom.</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://hl7.org/fhir/document-reference-status&quot;, &quot;version&quot;: &quot;5.0.0&quot;, &quot;code&quot;: &quot;superseded&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;removed&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://hl7.org/fhir/document-reference-status&quot;/&gt;&lt;version value=&quot;5.0.0&quot;/&gt;&lt;code value=&quot;superseded&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;removed&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
                   </span>
                 </td>
               </tr>
             </table>
           </div>
         </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraEngagementStatusValueSet"/>
+        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraPointerChangeValueSet"/>
         <identifier>
-          <value value="IneraEngagementStatusValueSet"/>
+          <value value="IneraPointerChangeValueSet"/>
         </identifier>
         <version value="0.1.0"/>
-        <name value="IneraEngagementStatusValueSet"/>
-        <title value="Status för engagemangsposter"/>
+        <name value="IneraPointerChangeValueSet"/>
+        <title value="Ändringar av pekare"/>
         <status value="draft"/>
         <experimental value="false"/>
-        <date value="2026-11-13"/>
+        <date value="2026-12-09"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -480,8 +240,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:956e6ff7-6c0d-4f2f-bcae-f5f8f66b9169"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
+          <identifier value="urn:uuid:7e45f80b-ad98-47ad-9246-b55c824b56c7"/>
+          <timestamp value="2026-12-14T08:47:29+00:00"/>
           <total value="2"/>
           <offset value="0"/>
           <parameter>
@@ -502,575 +262,15 @@
           </parameter>
           <parameter>
             <name value="used-codesystem"/>
-            <valueUri value="http://hl7.org/fhir/document-reference-status|5.0.0"/>
+            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem|0.1.0"/>
           </parameter>
           <contains>
-            <system value="http://hl7.org/fhir/document-reference-status"/>
-            <code value="current"/>
+            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+            <code value="added"/>
           </contains>
           <contains>
-            <system value="http://hl7.org/fhir/document-reference-status"/>
-            <code value="superseded"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html">codesystem Kodsystem för hämtningsprotokoll v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 2 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem-riv-ta"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html#IneraRetrievalProtocolCodeSystem-riv-ta">riv-ta</a>
-                </td>
-                <td/>
-                <td>Ett tjänstekontrakt i postens tjänstedomän, via tjänsteplattformen och postens logiska adress.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv-ta&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv-ta&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem-fhir"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html#IneraRetrievalProtocolCodeSystem-fhir">fhir</a>
-                </td>
-                <td/>
-                <td>FHIR-API:t på den endpoint som anges i postens attachment.url, i den FHIR-version som tjänstens IG anger.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;fhir&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;fhir&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet"/>
-        <identifier>
-          <value value="IneraRetrievalProtocolValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraRetrievalProtocolValueSet"/>
-        <title value="Hämtningsprotokoll"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <identifier value="urn:uuid:db0d2805-37ce-4cdb-be97-d1cbd342c8f9"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="2"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem"/>
-            <code value="riv-ta"/>
-          </contains>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem"/>
-            <code value="fhir"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html">codesystem Kodsystem för hämtningsprotokoll v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 2 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem-riv-ta"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html#IneraRetrievalProtocolCodeSystem-riv-ta">riv-ta</a>
-                </td>
-                <td/>
-                <td>Ett tjänstekontrakt i postens tjänstedomän, via tjänsteplattformen och postens logiska adress.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv-ta&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv-ta&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem-fhir"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraRetrievalProtocolCodeSystem.html#IneraRetrievalProtocolCodeSystem-fhir">fhir</a>
-                </td>
-                <td/>
-                <td>FHIR-API:t på den endpoint som anges i postens attachment.url, i den FHIR-version som tjänstens IG anger.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;fhir&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;fhir&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraRetrievalProtocolValueSet"/>
-        <identifier>
-          <value value="IneraRetrievalProtocolValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraRetrievalProtocolValueSet"/>
-        <title value="Hämtningsprotokoll"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <identifier value="urn:uuid:11474c6c-eee3-4415-8b7f-18b034e2502e"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="2"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem"/>
-            <code value="riv-ta"/>
-          </contains>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraRetrievalProtocolCodeSystem"/>
-            <code value="fhir"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraServiceDomainCodeSystem.html">codesystem Kodsystem för tjänstedomäner v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 2 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem-riv:clinicalprocess:healthcond:description"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraServiceDomainCodeSystem.html#IneraServiceDomainCodeSystem-riv.58clinicalprocess.58healthcond.58description">riv:clinicalprocess:healthcond:description</a>
-                </td>
-                <td/>
-                <td>Tjänstedomänen riv:clinicalprocess:healthcond:description.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv:clinicalprocess:healthcond:description&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv:clinicalprocess:healthcond:description&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem-riv:clinicalprocess:activityprescription:actoutcome"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraServiceDomainCodeSystem.html#IneraServiceDomainCodeSystem-riv.58clinicalprocess.58activityprescription.58actoutcome">riv:clinicalprocess:activityprescription:actoutcome</a>
-                </td>
-                <td/>
-                <td>Tjänstedomänen riv:clinicalprocess:activityprescription:actoutcome.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv:clinicalprocess:activityprescription:actoutcome&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv:clinicalprocess:activityprescription:actoutcome&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet"/>
-        <identifier>
-          <value value="IneraServiceDomainValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraServiceDomainValueSet"/>
-        <title value="Tjänstedomäner"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed">
-            <valueBoolean value="true"/>
-          </extension>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed-reason">
-            <valueString value="This extension is based on a fragment of the code system https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-          </extension>
-          <identifier value="urn:uuid:c635bd87-59f8-446c-b9a4-1cf7af54ef24"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="2"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0"/>
-          </parameter>
-          <parameter>
-            <name value="used-fragment"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-            <code value="riv:clinicalprocess:healthcond:description"/>
-          </contains>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-            <code value="riv:clinicalprocess:activityprescription:actoutcome"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
-              <a href="CodeSystem-IneraServiceDomainCodeSystem.html">codesystem Kodsystem för tjänstedomäner v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
-              </span>
-            </p>
-            <p>Denna värdemängd innehåller 2 begrepp</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Kod</b>
-                </td>
-                <td>
-                  <b>Visning (sv)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem-riv:clinicalprocess:healthcond:description"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraServiceDomainCodeSystem.html#IneraServiceDomainCodeSystem-riv.58clinicalprocess.58healthcond.58description">riv:clinicalprocess:healthcond:description</a>
-                </td>
-                <td/>
-                <td>Tjänstedomänen riv:clinicalprocess:healthcond:description.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv:clinicalprocess:healthcond:description&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv:clinicalprocess:healthcond:description&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem-riv:clinicalprocess:activityprescription:actoutcome"> </a>
-                  <code>https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-IneraServiceDomainCodeSystem.html#IneraServiceDomainCodeSystem-riv.58clinicalprocess.58activityprescription.58actoutcome">riv:clinicalprocess:activityprescription:actoutcome</a>
-                </td>
-                <td/>
-                <td>Tjänstedomänen riv:clinicalprocess:activityprescription:actoutcome.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;riv:clinicalprocess:activityprescription:actoutcome&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem&quot;/&gt;&lt;version value=&quot;0.1.0&quot;/&gt;&lt;code value=&quot;riv:clinicalprocess:activityprescription:actoutcome&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="https://fhir.inera.se/ig/engagementindex/ValueSet/IneraServiceDomainValueSet"/>
-        <identifier>
-          <value value="IneraServiceDomainValueSet"/>
-        </identifier>
-        <version value="0.1.0"/>
-        <name value="IneraServiceDomainValueSet"/>
-        <title value="Tjänstedomäner"/>
-        <status value="draft"/>
-        <experimental value="false"/>
-        <date value="2026-11-13"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="SE"/>
-            <display value="Sweden"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed">
-            <valueBoolean value="true"/>
-          </extension>
-          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed-reason">
-            <valueString value="This extension is based on a fragment of the code system https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-          </extension>
-          <identifier value="urn:uuid:6d8a0608-33ca-44f7-85e2-9d8388a588bb"/>
-          <timestamp value="2026-11-13T10:48:00+00:00"/>
-          <total value="2"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="sv"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0"/>
-          </parameter>
-          <parameter>
-            <name value="used-fragment"/>
-            <valueUri value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-            <code value="riv:clinicalprocess:healthcond:description"/>
-          </contains>
-          <contains>
-            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraServiceDomainCodeSystem"/>
-            <code value="riv:clinicalprocess:activityprescription:actoutcome"/>
+            <system value="https://fhir.inera.se/ig/engagementindex/CodeSystem/IneraPointerChangeCodeSystem"/>
+            <code value="removed"/>
           </contains>
         </expansion>
       </ValueSet>

@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"14"}
-    h3,h4,h5,h6{--heading-prefix:"14"}</style>
+    <style type="text/css">h2{--heading-prefix:"15"}
+    h3,h4,h5,h6{--heading-prefix:"15"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -190,16 +191,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="features">Features</h4>
 
 <ul>
-  <li>Första utkastet av EI-on-FHIR: ett FHIR R5-API ovanpå dagens engagemangsindex, med NHS Englands National Record Locator som förebild</li>
-  <li>Två användningsfall: stödtjänster som hittar var information finns, och synk till eHM:s patientindex</li>
-  <li>Profilen Engagemangspost på <code class="language-plaintext highlighter-rouge">DocumentReference</code>, med en resurs per post i EI</li>
-  <li>Extensions för logisk adress, källsystem, ägare och senaste innehåll</li>
-  <li>Sökparametrarna <code class="language-plaintext highlighter-rouge">logical-address</code> och <code class="language-plaintext highlighter-rouge">source-system</code></li>
-  <li>Borttagna poster med status <code class="language-plaintext highlighter-rouge">superseded</code> under borttagsloggens lagringstid</li>
-  <li>Massuttag med Bulk Data <code class="language-plaintext highlighter-rouge">$export</code>, med kravet i text eftersom Bulk Data Access bara finns för R4</li>
+  <li>Första utkastet av EI-on-FHIR: ett pekar-API i FHIR R5 ovanpå dagens engagemangsindex, med NHS Englands National Record Locator som förebild i vad indexet gör</li>
+  <li>Tre användningsfall: stödtjänster som hittar var information finns, synk till eHM:s patientindex, och FHIR-producenter som registrerar engagemang</li>
+  <li>Fyra operationer på systemnivå med <code class="language-plaintext highlighter-rouge">Parameters</code>: <code class="language-plaintext highlighter-rouge">$locate</code>, <code class="language-plaintext highlighter-rouge">$changes</code>, <code class="language-plaintext highlighter-rouge">$register</code> och <code class="language-plaintext highlighter-rouge">$unregister</code>, alla med POST</li>
+  <li>Pekaren som tupel: patient, tjänst, aktör, endpoint eller logisk adress, vårdgivare, källsystem och tidpunkt</li>
+  <li>Vårdgivaren härleds av indexet, och härledningen görs om när HSA ändras</li>
+  <li>Ändringsflöde med cursor, där borttagna pekare syns via en borttagslogg i EI</li>
+  <li>Tjänst och aktör: tjänstedomän och categorization från EI, IG:n och ActorDefinition från registret, med canonical URL som i tjänstekatalogen men utan version</li>
+  <li>Registreringar verifieras mot de roller som endpointen är ansluten med i tjänstekatalogen</li>
+  <li>OpenAPI-beskrivning för tjänster utan FHIR-verktyg</li>
   <li>CapabilityStatement för EI-on-FHIR som server</li>
-  <li>Eget register för källor som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter: registrering med villkorad update och borttag med delete, enligt NRL:s producent-API</li>
-  <li>Hämtningsprotokoll i <code class="language-plaintext highlighter-rouge">content.profile</code> (<code class="language-plaintext highlighter-rouge">riv-ta</code>, <code class="language-plaintext highlighter-rouge">fhir</code>), med regler för hur en konsument väljer när samma källa har båda</li>
 </ul>
 
 
@@ -230,8 +231,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

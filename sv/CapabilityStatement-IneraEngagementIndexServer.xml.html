@@ -53,8 +53,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"15.1"}
-    h3,h4,h5,h6{--heading-prefix:"15.1"}</style>
+    <style type="text/css">h2{--heading-prefix:"16.1"}
+    h3,h4,h5,h6{--heading-prefix:"16.1"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -104,7 +104,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -219,7 +220,7 @@
           
 
             per 
-2026-11-13
+2026-12-09
 
           
         
@@ -242,18 +243,9 @@
   &lt;<a href="http://hl7.org/fhir/R5/resource.html#XCapabilityStatement.language">language</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;sv&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/domainresource.html#XCapabilityStatement.text">text</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R5/narrative.html#Narrative#XNarrative.status">status</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;extensions&quot;/&gt;
-    &lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Genererad berättande text: CapabilityStatement IneraEngagementIndexServer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;IneraEngagementIndexServer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcIneraEngagementIndexServer&quot;&gt; &lt;/a&gt;&lt;h2 id=&quot;title&quot;&gt;EI-on-FHIR server&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Implementationsguidens version: 0.1.0 &lt;/li&gt;&lt;li&gt;FHIR-version: 5.0.0 &lt;/li&gt;&lt;li&gt;Format som stöds: &lt;code&gt;json&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Publicerad: 2026-11-13 &lt;/li&gt;&lt;li&gt;Publicerad av: Inera AB &lt;/li&gt;&lt;/ul&gt;&lt;blockquote class=&quot;impl-note&quot;&gt;&lt;p&gt;&lt;strong&gt;Notera till implementörer: FHIR-förmågor&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Vilken FHIR-förmåga som helst kan vara 'tillåten' av systemet om den inte uttryckligen är markerad som 'SHALL NOT'. Några objekt är markerade som MAY i implementationsguiden för att belysa deras potentiella relevans för användningsfallet.&lt;/p&gt;&lt;/blockquote&gt;&lt;h3 id=&quot;shallIGs&quot;&gt;SKA stödja följande implementationsguider&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h2 id=&quot;rest&quot;&gt;FHIR RESTful-förmågor&lt;/h2&gt;&lt;div class=&quot;panel panel-default&quot;&gt;&lt;div class=&quot;panel-heading&quot;&gt;&lt;h3 id=&quot;mode1&quot; class=&quot;panel-title&quot;&gt;Mode: &lt;code&gt;server&lt;/code&gt;&lt;/h3&gt;&lt;/div&gt;&lt;div class=&quot;panel-body&quot;&gt;&lt;div&gt;&lt;p&gt;API ovanpå engagemangsindex, för Ineras interna stödtjänster och för FHIR-producenter. Poster från EI är skrivskyddade; FHIR-producenter skriver bara i EI-on-FHIR:s register. Varje anrop autentiseras som ett system och loggas. Se sidan Säkerhet och loggning.&lt;/p&gt;
-&lt;/div&gt;&lt;div class=&quot;lead&quot;&gt;&lt;em&gt;Security&lt;/em&gt;&lt;/div&gt;&lt;blockquote&gt;&lt;div&gt;&lt;p&gt;SMART Backend Services med systembehörigheter och tre klientroller: stödtjänst, synktjänst och producent. Sökning utan patient och massuttag kräver behörighet för synk; skrivning kräver behörighet som producent.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;/div&gt;&lt;/div&gt;&lt;h3 id=&quot;resourcesCap1&quot;&gt;Förmågor per resurs/profil&lt;/h3&gt;&lt;h4 id=&quot;resourcesSummary1&quot;&gt;Sammanfattning&lt;/h4&gt;&lt;p&gt;Sammanfattningstabellen listar resurserna som ingår i denna konfiguration, och för varje resurs listar den:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;De relevanta profilerna (om några)&lt;/li&gt;&lt;li&gt;Interaktionerna som stöds av varje resurs (&lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;R&lt;/span&gt;&lt;/b&gt;ead, &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;S&lt;/span&gt;&lt;/b&gt;earch, &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;U&lt;/span&gt;&lt;/b&gt;pdate, and &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;C&lt;/span&gt;&lt;/b&gt;reate, are always shown, while &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;VR&lt;/span&gt;&lt;/b&gt;ead, &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;P&lt;/span&gt;&lt;/b&gt;atch, &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;D&lt;/span&gt;&lt;/b&gt;elete, &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;H&lt;/span&gt;&lt;/b&gt;istory on &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;I&lt;/span&gt;&lt;/b&gt;nstance, or &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;H&lt;/span&gt;&lt;/b&gt;istory on &lt;b&gt;&lt;span class=&quot;bg-info&quot;&gt;T&lt;/span&gt;&lt;/b&gt;yp är endast närvarande om minst en av resurserna har stöd för dem.&lt;/li&gt;&lt;li&gt;&lt;span&gt;De obligatoriska, rekommenderade och vissa valfria sökparametrarna (om några). &lt;/span&gt;&lt;/li&gt;&lt;li&gt;De länkade resurserna aktiverade för &lt;code&gt;_include&lt;/code&gt;&lt;/li&gt;&lt;li&gt;De övriga resurserna aktiverade för &lt;code&gt;_revinclude&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Operationerna på resursen (om några)&lt;/li&gt;&lt;/ul&gt;&lt;div class=&quot;table-responsive&quot;&gt;&lt;table class=&quot;table table-condensed table-hover&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;b&gt;Resurstyp&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Profil&lt;/b&gt;&lt;/th&gt;&lt;th class=&quot;text-center&quot;&gt;&lt;b title=&quot;GET en resurs (läs-interaktion)&quot;&gt;R&lt;/b&gt;&lt;/th&gt;&lt;th class=&quot;text-center&quot;&gt;&lt;b title=&quot;GET alla resurser av typen (sök-interaktion)&quot;&gt;S&lt;/b&gt;&lt;/th&gt;&lt;th class=&quot;text-center&quot;&gt;&lt;b title=&quot;PUT en ny resursversion (uppdatera-interaktion)&quot;&gt;U&lt;/b&gt;&lt;/th&gt;&lt;th class=&quot;text-center&quot;&gt;&lt;b title=&quot;POST en ny resurs (skapa-interaktion)&quot;&gt;C&lt;/b&gt;&lt;/th&gt;&lt;th class=&quot;text-center&quot;&gt;&lt;b title=&quot;DELETE en resurs (radera-interaktion)&quot;&gt;D&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b title=&quot;Obligatoriska och rekommenderade sökparametrar&quot;&gt;Sökningar&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;&lt;b&gt;_include&lt;/b&gt;&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;&lt;b&gt;_revinclude&lt;/b&gt;&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Operationer&lt;/b&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;#DocumentReference1-1&quot;&gt;DocumentReference&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;StructureDefinition-IneraEngagement.html&quot;&gt;https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement&lt;/a&gt;&lt;/td&gt;&lt;td class=&quot;text-center&quot;&gt;&lt;span title=&quot;SHALL&quot;&gt;&lt;b&gt;Y&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;text-center&quot;&gt;&lt;span title=&quot;SHALL&quot;&gt;&lt;b&gt;Y&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;text-center&quot;&gt;&lt;span title=&quot;SHALL&quot;&gt;&lt;b&gt;Y&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td class=&quot;text-center&quot;/&gt;&lt;td class=&quot;text-center&quot;&gt;&lt;span title=&quot;SHALL&quot;&gt;&lt;b&gt;Y&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;subject, type, logical-address, status, _lastUpdated, category, custodian, source-system, format-code, identifier, _id&lt;/td&gt;&lt;td/&gt;&lt;td/&gt;&lt;td/&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;hr/&gt;&lt;div class=&quot;panel panel-default&quot;&gt;&lt;div class=&quot;panel-heading&quot;&gt;&lt;h4 id=&quot;DocumentReference1-1&quot; class=&quot;panel-title&quot;&gt;&lt;span style=&quot;float: right;&quot;&gt;Resurskonformans: unspecified &lt;/span&gt;DocumentReference&lt;/h4&gt;&lt;/div&gt;&lt;div class=&quot;panel-body&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Bassystemprofil&lt;/span&gt;&lt;br/&gt;&lt;a href=&quot;StructureDefinition-IneraEngagement.html&quot;&gt;Engagemangspost&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-3&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Profilkonformans&lt;/span&gt;&lt;br/&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-3&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Referenspolicy&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;/div&gt;&lt;p/&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Interaktionssammanfattning&lt;/span&gt;&lt;br/&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;SHALL&lt;/strong&gt; stöd &lt;code&gt;read&lt;/code&gt;, &lt;code&gt;search-type&lt;/code&gt;&lt;br/&gt;&lt;code&gt;update&lt;/code&gt;&lt;div&gt;&lt;p&gt;Villkorad update: PUT DocumentReference?identifier=[värde]. Skapar posten om producenten inte har någon post med identifieraren, annars uppdateras den.&lt;/p&gt;
-&lt;/div&gt;&lt;code&gt;delete&lt;/code&gt;&lt;div&gt;&lt;p&gt;DELETE DocumentReference/[id] för en post i registret. Posten visas därefter med status superseded under borttagsloggens lagringstid.&lt;/p&gt;
-&lt;/div&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;&lt;p/&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-12&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Dokumentation&lt;/span&gt;&lt;blockquote&gt;&lt;div&gt;&lt;p&gt;Engagemangsposter från EI och från EI-on-FHIR:s register, i samma sökresultat. En sökning utan status returnerar bara poster med status current. En sökning måste ange subject:identifier, utom för klienter med behörighet för synk. En producent skriver med villkorad update på identifier och tar bort med delete; villkoret och borttaget gäller bara producentens egna poster i registret.&lt;/p&gt;
-&lt;/div&gt;&lt;/blockquote&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-lg-7&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Sökparametrar&lt;/span&gt;&lt;table class=&quot;table table-condensed table-hover&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Konformans&lt;/th&gt;&lt;th&gt;Parameter&lt;/th&gt;&lt;th&gt;Typ&lt;/th&gt;&lt;th&gt;Dokumentation&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;subject&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;reference&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Med modifieraren :identifier, till exempel subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;type&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;SearchParameter-DocumentReference-logical-address.html&quot;&gt;logical-address&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;status&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Standardvärde current. Borttagna poster returneras bara när status=superseded anges.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/resource.html#search&quot;&gt;_lastUpdated&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;date&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Inkrementell synk, tillsammans med status=current,superseded och _sort=_lastUpdated.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;identifier&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;För producentens villkorade update.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHOULD&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;category&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHOULD&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;custodian&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;reference&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Med modifieraren :identifier och HSA-id.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHOULD&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;SearchParameter-DocumentReference-source-system.html&quot;&gt;source-system&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHOULD&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/documentreference.html#search&quot;&gt;format-code&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Hämtningsprotokoll, riv-ta eller fhir.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHOULD&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/resource.html#search&quot;&gt;_id&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;token&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-5&quot;&gt; &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;<a name="end-xhtml"></a>
+    &lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;p class=&quot;res-header-id&quot;&gt;&lt;b&gt;Genererad berättande text: CapabilityStatement IneraEngagementIndexServer&lt;/b&gt;&lt;/p&gt;&lt;a name=&quot;IneraEngagementIndexServer&quot;&gt; &lt;/a&gt;&lt;a name=&quot;hcIneraEngagementIndexServer&quot;&gt; &lt;/a&gt;&lt;h2 id=&quot;title&quot;&gt;EI-on-FHIR server&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Implementationsguidens version: 0.1.0 &lt;/li&gt;&lt;li&gt;FHIR-version: 5.0.0 &lt;/li&gt;&lt;li&gt;Format som stöds: &lt;code&gt;json&lt;/code&gt;&lt;/li&gt;&lt;li&gt;Publicerad: 2026-12-09 &lt;/li&gt;&lt;li&gt;Publicerad av: Inera AB &lt;/li&gt;&lt;/ul&gt;&lt;blockquote class=&quot;impl-note&quot;&gt;&lt;p&gt;&lt;strong&gt;Notera till implementörer: FHIR-förmågor&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Vilken FHIR-förmåga som helst kan vara 'tillåten' av systemet om den inte uttryckligen är markerad som 'SHALL NOT'. Några objekt är markerade som MAY i implementationsguiden för att belysa deras potentiella relevans för användningsfallet.&lt;/p&gt;&lt;/blockquote&gt;&lt;h2 id=&quot;rest&quot;&gt;FHIR RESTful-förmågor&lt;/h2&gt;&lt;div class=&quot;panel panel-default&quot;&gt;&lt;div class=&quot;panel-heading&quot;&gt;&lt;h3 id=&quot;mode1&quot; class=&quot;panel-title&quot;&gt;Mode: &lt;code&gt;server&lt;/code&gt;&lt;/h3&gt;&lt;/div&gt;&lt;div class=&quot;panel-body&quot;&gt;&lt;div&gt;&lt;p&gt;Pekar-API ovanpå engagemangsindex, för Ineras interna stödtjänster, synktjänsten och FHIR-producenter. Pekare från EI är skrivskyddade; FHIR-producenter skriver bara i EI-on-FHIR:s register. Varje anrop autentiseras som ett system och loggas. Se sidan Säkerhet och loggning. Operationerna anropas med POST på systemnivå och tar emot Parameters i anropets kropp, aldrig i URL:en.&lt;/p&gt;
+&lt;/div&gt;&lt;div class=&quot;lead&quot;&gt;&lt;em&gt;Security&lt;/em&gt;&lt;/div&gt;&lt;blockquote&gt;&lt;div&gt;&lt;p&gt;SMART Backend Services med systembehörigheter och tre klientroller: stödtjänst ($locate), synktjänst ($locate och $changes) och producent ($register och $unregister för sitt eget källsystem).&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-12&quot;&gt;&lt;span class=&quot;lead&quot;&gt;Sammanfattning av systemövergripande operationer&lt;/span&gt;&lt;table class=&quot;table table-condensed table-hover&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Konformans&lt;/th&gt;&lt;th&gt;Operation&lt;/th&gt;&lt;th&gt;Dokumentation&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;OperationDefinition-locate.html&quot;&gt;$locate&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;OperationDefinition-changes.html&quot;&gt;$changes&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;OperationDefinition-register.html&quot;&gt;$register&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;SHALL&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;OperationDefinition-unregister.html&quot;&gt;$unregister&lt;/a&gt;&lt;/td&gt;&lt;td&gt;&lt;div/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;<a name="end-xhtml"></a>
   &lt;/<a href="http://hl7.org/fhir/R5/domainresource.html#XCapabilityStatement.text">text</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.url">url</a>
        <a href="http://hl7.org/fhir/R5/datatypes.html#uri">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/CapabilityStatement/IneraEngagementIndexServer&quot;/&gt;
@@ -262,7 +254,7 @@
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.title">title</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;EI-on-FHIR server&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.status">status</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;draft&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.experimental">experimental</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.date">date</a> <a href="http://hl7.org/fhir/R5/datatypes.html#dateTime">value</a>=&quot;2026-11-13&quot;/&gt;
+  &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.date">date</a> <a href="http://hl7.org/fhir/R5/datatypes.html#dateTime">value</a>=&quot;2026-12-09&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.publisher">publisher</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;Inera AB&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.contact">contact</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R5/metadatatypes.html#ContactDetail#XContactDetail.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;Inera AB&quot;/&gt;
@@ -272,7 +264,7 @@
     &lt;/<a href="http://hl7.org/fhir/R5/metadatatypes.html#ContactDetail#XContactDetail.telecom">telecom</a>&gt;
   &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.contact">contact</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.description">description</a>
-               <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Krav på EI-on-FHIR som server: läsning och sökning av engagemangsposter från EI och från EI-on-FHIR:s register, registrering i registret för FHIR-producenter. Massuttag med Bulk Data $export krävs i text på IG-sidan API, eftersom Bulk Data Access bara finns för R4.&quot;/&gt;
+               <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Krav på EI-on-FHIR som server: pekar-API:t med uppslag, ändringsflöde, registrering och avregistrering. Alla operationer anropas med POST och tar emot och returnerar Parameters. API:et har inga resurser.&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.jurisdiction">jurisdiction</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R5/datatypes.html#CodeableConcept#XCodeableConcept.coding">coding</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R5/datatypes.html#Coding#XCoding.system">system</a> <a href="http://hl7.org/fhir/R5/datatypes.html#uri">value</a>=&quot;urn:iso:std:iso:3166&quot;/&gt;
@@ -283,178 +275,50 @@
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.kind">kind</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;requirements&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.fhirVersion">fhirVersion</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;5.0.0&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.format">format</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;json&quot;/&gt;
-  &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.implementationGuide">implementationGuide</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/ImplementationGuide/inera.ei.engagementindex&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest">rest</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.mode">mode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;server&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.documentation">documentation</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;API ovanpå engagemangsindex, för Ineras interna stödtjänster och för FHIR-producenter. Poster från EI är skrivskyddade; FHIR-producenter skriver bara i EI-on-FHIR:s register. Varje anrop autentiseras som ett system och loggas. Se sidan Säkerhet och loggning.&quot;/&gt;
+                   <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Pekar-API ovanpå engagemangsindex, för Ineras interna stödtjänster, synktjänsten och FHIR-producenter. Pekare från EI är skrivskyddade; FHIR-producenter skriver bara i EI-on-FHIR:s register. Varje anrop autentiseras som ett system och loggas. Se sidan Säkerhet och loggning. Operationerna anropas med POST på systemnivå och tar emot Parameters i anropets kropp, aldrig i URL:en.&quot;/&gt;
     &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.security">security</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.security.description">description</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;SMART Backend Services med systembehörigheter och tre klientroller: stödtjänst, synktjänst och producent. Sökning utan patient och massuttag kräver behörighet för synk; skrivning kräver behörighet som producent.&quot;/&gt;
+                   <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;SMART Backend Services med systembehörigheter och tre klientroller: stödtjänst ($locate), synktjänst ($locate och $changes) och producent ($register och $unregister för sitt eget källsystem).&quot;/&gt;
     &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.security">security</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource">resource</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;DocumentReference&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.profile">profile</a>
-               <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/StructureDefinition/IneraEngagement&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.documentation">documentation</a>
-                     <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Engagemangsposter från EI och från EI-on-FHIR:s register, i samma sökresultat. En sökning utan status returnerar bara poster med status current. En sökning måste ange subject:identifier, utom för klienter med behörighet för synk. En producent skriver med villkorad update på identifier och tar bort med delete; villkoret och borttaget gäller bara producentens egna poster i registret.&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.code">code</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;read&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.code">code</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;search-type&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.code">code</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;update&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.documentation">documentation</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Villkorad update: PUT DocumentReference?identifier=[värde]. Skapar posten om producenten inte har någon post med identifieraren, annars uppdateras den.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.interaction.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.code">code</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;delete&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction.documentation">documentation</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;DELETE DocumentReference/[id] för en post i registret. Posten visas därefter med status superseded under borttagsloggens lagringstid.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.interaction">interaction</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.versioning">versioning</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;no-version&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.updateCreate">updateCreate</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.conditionalCreate">conditionalCreate</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.conditionalUpdate">conditionalUpdate</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;true&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.conditionalDelete">conditionalDelete</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;not-supported&quot;/&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;subject&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/DocumentReference-subject&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;reference&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Med modifieraren :identifier, till exempel subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;type&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/clinical-type&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;logical-address&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/SearchParameter/DocumentReference-logical-address&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;status&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/DocumentReference-status&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Standardvärde current. Borttagna poster returneras bara när status=superseded anges.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;_lastUpdated&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/Resource-lastUpdated&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;date&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a>
-                       <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Inkrementell synk, tillsammans med status=current,superseded och _sort=_lastUpdated.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHOULD&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;category&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/DocumentReference-category&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHOULD&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;custodian&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/DocumentReference-custodian&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;reference&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a> <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Med modifieraren :identifier och HSA-id.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHOULD&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;source-system&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/SearchParameter/DocumentReference-source-system&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHOULD&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;format-code&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/DocumentReference-format-code&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a> <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Hämtningsprotokoll, riv-ta eller fhir.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;identifier&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a>
-                    <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/clinical-identifier&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.documentation">documentation</a> <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;För producentens villkorade update.&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>
-                   <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
-          &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHOULD&quot;/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.searchParam.extension">extension</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;_id&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.definition">definition</a> <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;http://hl7.org/fhir/SearchParameter/Resource-id&quot;/&gt;
-        &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;token&quot;/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.searchParam">searchParam</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource">resource</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>
+                 <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
+        &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
+      &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;locate&quot;/&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.definition">definition</a>
+                  <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/OperationDefinition/locate&quot;/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>
+                 <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
+        &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
+      &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;changes&quot;/&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.definition">definition</a>
+                  <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/OperationDefinition/changes&quot;/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>
+                 <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
+        &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
+      &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;register&quot;/&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.definition">definition</a>
+                  <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/OperationDefinition/register&quot;/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>
+                 <a href="http://hl7.org/fhir/R5/datatypes.html#uri">url</a>=&quot;http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation&quot;&gt;
+        &lt;<a href="http://hl7.org/fhir/R5/extensibility.html#Extension#XExtension.value_x_">valueCode</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;SHALL&quot;/&gt;
+      &lt;/<a href="http://hl7.org/fhir/R5/types.html#Element#XCapabilityStatement.rest.resource.operation.extension">extension</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.name">name</a> <a href="http://hl7.org/fhir/R5/datatypes.html#string">value</a>=&quot;unregister&quot;/&gt;
+      &lt;<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.resource.operation.definition">definition</a>
+                  <a href="http://hl7.org/fhir/R5/datatypes.html#canonical">value</a>=&quot;https://fhir.inera.se/ig/engagementindex/OperationDefinition/unregister&quot;/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest.operation">operation</a>&gt;
   &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement.rest">rest</a>&gt;
 &lt;/<a href="http://hl7.org/fhir/R5/capabilitystatement.html#XCapabilityStatement">CapabilityStatement</a>&gt;</code></pre>
 
@@ -489,8 +353,8 @@
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

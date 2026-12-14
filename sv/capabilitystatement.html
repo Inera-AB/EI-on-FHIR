@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"7"}
-    h3,h4,h5,h6{--heading-prefix:"7"}</style>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -195,12 +196,41 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><a href="CapabilityStatement-IneraEngagementIndexServer.html">EI-on-FHIR server</a></td>
       <td>Server</td>
-      <td>Läsning och sökning av engagemangsposter, registrering och borttag för FHIR-producenter, och massuttag med Bulk Data <code class="language-plaintext highlighter-rouge">$export</code></td>
+      <td>Operationerna <code class="language-plaintext highlighter-rouge">$locate</code>, <code class="language-plaintext highlighter-rouge">$changes</code>, <code class="language-plaintext highlighter-rouge">$register</code> och <code class="language-plaintext highlighter-rouge">$unregister</code> på systemnivå</td>
     </tr>
   </tbody>
 </table>
 
-<p>Kraven anges per interaktion och sökparameter med extension <code class="language-plaintext highlighter-rouge">capabilitystatement-expectation</code> (SHALL, SHOULD). Massuttag med Bulk Data <code class="language-plaintext highlighter-rouge">$export</code> står inte i CapabilityStatementet, eftersom Bulk Data Access bara finns publicerad för R4. Kravet står i text under <a href="api.html">API</a>. Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under <a href="security.html">Säkerhet och loggning</a>.</p>
+<p>Kraven anges per operation med extension <code class="language-plaintext highlighter-rouge">capabilitystatement-expectation</code>. API:et har inga resurser, så CapabilityStatementet listar bara operationer. Operationerna definieras i OperationDefinitions:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>OperationDefinition</th>
+      <th>Krav</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="OperationDefinition-locate.html">Uppslag</a></td>
+      <td>SHALL</td>
+    </tr>
+    <tr>
+      <td><a href="OperationDefinition-changes.html">Ändringsflöde</a></td>
+      <td>SHALL</td>
+    </tr>
+    <tr>
+      <td><a href="OperationDefinition-register.html">Registrering</a></td>
+      <td>SHALL</td>
+    </tr>
+    <tr>
+      <td><a href="OperationDefinition-unregister.html">Avregistrering</a></td>
+      <td>SHALL</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under <a href="security.html">Säkerhet och loggning</a>. Samma krav finns som <a href="ei-on-fhir-openapi.json">OpenAPI-beskrivning</a>.</p>
 
 
 
@@ -230,8 +260,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

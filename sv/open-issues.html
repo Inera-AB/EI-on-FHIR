@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"12"}
-    h3,h4,h5,h6{--heading-prefix:"12"}</style>
+    <style type="text/css">h2{--heading-prefix:"13"}
+    h3,h4,h5,h6{--heading-prefix:"13"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -181,6 +182,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="markdown-toc">
 <ul id="markdown-toc">
   <li><a href="#engagemangsindex" id="markdown-toc-engagemangsindex">Engagemangsindex</a></li>
+  <li><a href="#vårdgivaren" id="markdown-toc-vårdgivaren">Vårdgivaren</a></li>
+  <li><a href="#tjänster-aktörer-och-katalogen" id="markdown-toc-tjänster-aktörer-och-katalogen">Tjänster, aktörer och katalogen</a></li>
   <li><a href="#register-för-fhir-producenter" id="markdown-toc-register-för-fhir-producenter">Register för FHIR-producenter</a></li>
   <li><a href="#synk-till-ehms-patientindex" id="markdown-toc-synk-till-ehms-patientindex">Synk till eHM:s patientindex</a></li>
   <li><a href="#säkerhet" id="markdown-toc-säkerhet">Säkerhet</a></li>
@@ -188,25 +191,39 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ul>
 
 </div>
-<p>Följande frågor är inte avgjorda. Svaren kan ändra profilen, API:et eller arkitekturen.</p>
+<p>Följande frågor är inte avgjorda. Svaren kan ändra API:et eller arkitekturen.</p>
 
 <h3 id="engagemangsindex">Engagemangsindex</h3>
 
 <ul>
   <li><strong>Åtkomst till EI:s data.</strong> SAD:en föreslår att API:et läser EI:s databas, eller en läsreplika, som ett nytt gränssnitt i det nationella EI. Kan EI:s förvaltning ta det åtagandet, och vilken last tål databasen?</li>
-  <li><strong>Borttagslogg.</strong> Behåller EI borttagna poster i dag? Om inte behövs en borttagslogg i EI. Hur länge ska den sparas? Lagringstiden avgör hur långt avbrott synken klarar utan fullständig avstämning.</li>
-  <li><strong>Fältlistan.</strong> Mappningen ska stämmas av mot tjänstekontraktsbeskrivningen för <code class="language-plaintext highlighter-rouge">riv:itintegration:engagementindex</code>, så att alla fält i en engagemangspost kommer med.</li>
+  <li><strong>Borttagslogg.</strong> Behåller EI borttagna poster i dag? Om inte behövs en borttagslogg i EI. Hur länge ska den sparas? Lagringstiden avgör hur gammal en cursor i <code class="language-plaintext highlighter-rouge">$changes</code> får vara.</li>
+  <li><strong>Fältlistan.</strong> Mappningen ska stämmas av mot tjänstekontraktsbeskrivningen för <code class="language-plaintext highlighter-rouge">riv:itintegration:engagementindex</code>.</li>
   <li><strong>Tidszon.</strong> Bekräfta att EI:s tidsstämplar är svensk tid.</li>
-  <li><strong>Stabilt id.</strong> Vilken nyckel i EI identifierar en post, så att resursens id kan härledas ur den och inte ändras?</li>
+</ul>
+
+<h3 id="vårdgivaren">Vårdgivaren</h3>
+
+<ul>
+  <li><strong>HSA.</strong> Finns ett attribut i HSA för ansvarig vårdgivare, eller måste indexet gå uppåt i trädet?</li>
+  <li><strong>Andel utan vårdgivare.</strong> Hur stor andel av posterna i EI har källsystemets HSA-id i dataController, och hur många källsystem betjänar flera vårdgivare?</li>
+</ul>
+
+<h3 id="tjänster-aktörer-och-katalogen">Tjänster, aktörer och katalogen</h3>
+
+<ul>
+  <li><strong>Extensionen för roller.</strong> Tjänstekatalogen har ett förslag på extensionen <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code> på <code class="language-plaintext highlighter-rouge">Endpoint.payload</code> (<a href="https://github.com/Inera-AB/tjanstekatalog/pull/20">PR #20</a>). En federationsmedlemskatalog behöver använda samma extension.</li>
+  <li><strong>Anslutning per roll.</strong> Hur ser anslutningsprocessen ut när en endpoint ansluts med en roll, till exempel test mot rollens CapabilityStatement?</li>
+  <li><strong>Fasta kontakter.</strong> Vilka roller och, om tjänsten också finns som tjänstekontrakt, vilken ConceptMap publicerar Fasta kontakters IG?</li>
+  <li><strong>FHIR-endpoints i tjänstekatalogen.</strong> Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst?</li>
 </ul>
 
 <h3 id="register-för-fhir-producenter">Register för FHIR-producenter</h3>
 
 <ul>
-  <li><strong>Fasta kontakter.</strong> Vilken tjänstedomän (<code class="language-plaintext highlighter-rouge">type</code>) har Fasta kontakter, och ska FHIR-poster också kunna ange tjänstens IG?</li>
   <li><strong>Koppling mellan klient och källsystem.</strong> Hur binds en producents klient till dess källsystem (HSA-id)?</li>
-  <li><strong>FHIR-endpoints i tjänstekatalogen.</strong> Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst i tjänstekatalogen, så att API:et kan kontrollera den?</li>
-  <li><strong>Avstämning för producenter.</strong> Behöver producenterna kunna söka sina egna poster för att stämma av mot sitt källsystem?</li>
+  <li><strong>Avstämning för producenter.</strong> Behöver producenterna kunna hämta sina egna pekare för att stämma av mot sitt källsystem?</li>
+  <li><strong>Prenumeration.</strong> Vilka producenter stöder prenumeration, och vilken topic ska indexet prenumerera på?</li>
 </ul>
 
 <h3 id="synk-till-ehms-patientindex">Synk till eHM:s patientindex</h3>
@@ -214,13 +231,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li><strong>Uppdrag.</strong> Hur ger vårdgivarna Inera i uppdrag att rapportera till patientindexet för deras räkning, och räcker det för att använda EI:s information för det ändamålet?</li>
   <li><strong>eHM:s API.</strong> Hur rapporteras och tas uppgifter bort i patientindexet, och hur identifieras ett journalsystem?</li>
-  <li><strong>Vårdgivaren.</strong> Hur stor andel av posterna har källsystemets HSA-id i dataController, och hur många källsystem betjänar flera vårdgivare?</li>
 </ul>
 
 <h3 id="säkerhet">Säkerhet</h3>
 
 <ul>
-  <li><strong>Behörighet för synk.</strong> Hur uttrycks behörigheten för sökning utan patient och massuttag i token: som en egen scope eller som en klientroll i auktoriseringstjänsten?</li>
+  <li><strong>Behörighet i token.</strong> Hur uttrycks klientroll och producentens källsystem i token, när API:et inte har resurser som SMART:s scopes kan avse?</li>
   <li><strong>Auktoriseringstjänst.</strong> Vilken av Ineras auktoriseringstjänster utfärdar token till stödtjänsterna i samverkansinfrastrukturen?</li>
 </ul>
 
@@ -228,6 +244,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><strong>Paket-id och canonical.</strong> IG:n har tagit över paket-id och canonical från den arkiverade FHIR-EI-specen (branchen <code class="language-plaintext highlighter-rouge">arkiv/fhir-ei-vision</code>), som aldrig publicerades. Ska en framtida bredare IG få egna?</li>
+  <li><strong>Vy för EURIDICE.</strong> Behöver konsumenter enligt EU:s Health Data API fråga indexet med IHE MHD? I så fall kan en vy med <code class="language-plaintext highlighter-rouge">DocumentReference</code> läggas ovanpå pekar-API:t.</li>
 </ul>
 
 
@@ -258,8 +275,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

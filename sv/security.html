@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"8"}
-    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <style type="text/css">h2{--heading-prefix:"9"}
+    h3,h4,h5,h6{--heading-prefix:"9"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -100,7 +100,8 @@
     <ul class="dropdown-menu">
       <li><a href="information-basis.html">Informationsunderlag</a></li>
       <li><a href="use-cases.html">Användningsfall</a></li>
-      <li><a href="engagement.html">Engagemangsposten</a></li>
+      <li><a href="pointer.html">Pekaren</a></li>
+      <li><a href="services-and-actors.html">Tjänster och aktörer</a></li>
       <li><a href="ehm-sync.html">Synk till eHM:s patientindex</a></li>
     </ul>
   </li>
@@ -188,7 +189,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ul>
 
 </div>
-<p>API:et är bara till för Ineras interna stödtjänster, synktjänsten och källor som registrerar som FHIR-producenter. Alla klienter är system. Ingen klient anropar för en enskild användares räkning, och API:et lämnar inte ut poster till användare.</p>
+<p>API:et är bara till för Ineras interna stödtjänster, synktjänsten och källor som registrerar som FHIR-producenter. Alla klienter är system. Ingen klient anropar för en enskild användares räkning, och API:et lämnar inte ut pekare till användare.</p>
 
 <h3 id="autentisering">Autentisering</h3>
 
@@ -201,43 +202,43 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <th>Klientroll</th>
       <th>Exempel</th>
-      <th>Tillåtet</th>
+      <th>Tillåtna operationer</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Stödtjänst</td>
       <td>EHDS-bryggan</td>
-      <td>Läsning, och sökning som anger <code class="language-plaintext highlighter-rouge">subject:identifier</code></td>
+      <td><code class="language-plaintext highlighter-rouge">$locate</code></td>
     </tr>
     <tr>
       <td>Synktjänst</td>
       <td>Synk till eHM:s patientindex</td>
-      <td>Som stödtjänst, och dessutom sökning utan patient och massuttag med <code class="language-plaintext highlighter-rouge">$export</code></td>
+      <td><code class="language-plaintext highlighter-rouge">$locate</code> och <code class="language-plaintext highlighter-rouge">$changes</code></td>
     </tr>
     <tr>
       <td>Producent</td>
       <td>Källsystem som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter</td>
-      <td>Registrering, uppdatering och borttag av egna poster i registret, för det källsystem klienten är registrerad för. Ingen sökning eller läsning av andras poster</td>
+      <td><code class="language-plaintext highlighter-rouge">$register</code> och <code class="language-plaintext highlighter-rouge">$unregister</code>, för det källsystem klienten är registrerad för</td>
     </tr>
   </tbody>
 </table>
 
-<p>Läsbehörigheten uttrycks med systembehörigheten <code class="language-plaintext highlighter-rouge">system/DocumentReference.rs</code> och skrivbehörigheten med <code class="language-plaintext highlighter-rouge">system/DocumentReference.cud</code>, tillsammans med klientens källsystem. Hur behörigheten för synk och kopplingen mellan klient och källsystem uttrycks är <a href="open-issues.html">öppna frågor</a>.</p>
+<p>API:et har inga resurser, så SMART:s resursbaserade scopes passar inte. Hur klientrollen och producentens källsystem uttrycks i token är en <a href="open-issues.html">öppen fråga</a>.</p>
 
 <h3 id="spärr-och-ändamål">Spärr och ändamål</h3>
 
-<p>API:et prövar inte spärr eller samtycke. Det gör inte heller dagens engagemangsindex. Den stödtjänst som hämtar journalinformation med hjälp av en post ansvarar för spärrprövning och loggning när den lämnar ut informationen. EHDS-bryggan gör det redan, efter att svaret från källsystemet har mappats.</p>
+<p>API:et prövar inte spärr eller samtycke. Det gör inte heller dagens engagemangsindex. Den stödtjänst som hämtar journalinformation med hjälp av en pekare ansvarar för spärrprövning och loggning när den lämnar ut informationen. EHDS-bryggan gör det redan, efter att svaret från källsystemet har mappats.</p>
 
-<p>Informationen i EI får användas för att hitta vart ett anrop ska gå, och användningsfall 1 håller sig till det ändamålet. Användningsfall 2 använder informationen för ett nytt ändamål och förutsätter vårdgivarnas uppdrag; se <a href="open-issues.html">Öppna frågor</a>. Registret är samma slags behandling som EI: vårdgivarnas uppgifter, med Inera som personuppgiftsbiträde.</p>
+<p>Informationen i EI används för att hitta vart ett anrop ska gå, och användningsfall 1 håller sig till det ändamålet. Användningsfall 2 använder informationen för ett nytt ändamål och förutsätter vårdgivarnas uppdrag; se <a href="open-issues.html">Öppna frågor</a>. Registret är samma slags behandling som EI: vårdgivarnas uppgifter, med Inera som personuppgiftsbiträde.</p>
 
 <h3 id="loggning">Loggning</h3>
 
-<p>API:et loggar varje anrop, också registreringar och borttag, med klientens identitet, tidpunkt, interaktion och sökparametrar, inklusive patientens identitet när den anges, och antalet returnerade poster. Ett massuttag loggas per uttag. Loggarna följs upp av EI:s förvaltning.</p>
+<p>API:et loggar varje anrop med klientens identitet, tidpunkt, operation och parametrar, inklusive patientens identitet när den anges, och antalet returnerade pekare. Ett anrop till <code class="language-plaintext highlighter-rouge">$changes</code> loggas med cursorn och antalet pekare, inte med varje patient. Loggarna följs upp av EI:s förvaltning.</p>
 
 <h3 id="transport">Transport</h3>
 
-<p>API:et nås bara med TLS. Ineras generella säkerhetskrav för FHIR-gränssnitt på <a href="https://fhir.inera.se/">FHIR på Inera</a> gäller.</p>
+<p>API:et nås bara med TLS, och bara internt via samverkansinfrastrukturens API-gateway. Patientens identitet förs aldrig i en URL. Ineras generella säkerhetskrav för FHIR-gränssnitt på <a href="https://fhir.inera.se/">FHIR på Inera</a> gäller.</p>
 
 
 
@@ -267,8 +268,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-13 10:47:00 +0000">
-    2026-11-13
+  <span title="2026-12-14 08:46:00 +0000">
+    2026-12-14
   </span>
 
           <br/>
