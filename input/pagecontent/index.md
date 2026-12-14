@@ -28,7 +28,7 @@ För det definierar IG:n:
 
 - Ändringar i hur källor som implementerar tjänstekontrakten registrerar i EI. De registrerar som i dag med Update.
 - Notiser till konsumenter om ändrade pekare. De kan läggas till senare.
-- Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177.
+- Åtkomst för vårdpersonal och invånare, till exempel via NPÖ eller 1177. Patientåtkomst via 1177 är en trolig utökning, se [Användningsfall](use-cases.html).
 - eHM:s eget API för patientindexet. Synktjänsten beskrivs bara som konsument av EI-on-FHIR.
 - Hämtning av journalinformation från källorna.
 
