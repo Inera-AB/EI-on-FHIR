@@ -14,7 +14,7 @@
   "name" : "IneraEngagementIndex",
   "title" : "EI-on-FHIR: FHIR-API för engagemangsindex",
   "status" : "draft",
-  "date" : "2026-12-14T08:46:47+00:00",
+  "date" : "2026-12-14T13:49:16+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",

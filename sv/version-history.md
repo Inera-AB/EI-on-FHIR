@@ -20,4 +20,5 @@ Den här sidan beskriver vad som har ändrats i varje version. Listan över alla
 * Registreringar verifieras mot de roller som endpointen är ansluten med i tjänstekatalogen
 * OpenAPI-beskrivning för tjänster utan FHIR-verktyg
 * CapabilityStatement för EI-on-FHIR som server
+* Patientåtkomst via 1177 beskriven som trolig utökning, utan ändring av API:et
 

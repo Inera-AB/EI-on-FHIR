@@ -39,6 +39,17 @@ En vårdgivare kan välja att implementera en tjänsts FHIR-IG, till exempel Fas
 
 I stället för att producenten anropar `$register` kan indexet fylla registret själv, genom att prenumerera på tjänstens topic hos en producent som stöder prenumeration. Det ger samma pekare. Användningsfallet motsvarar Update, för källor som har valt FHIR.
 
+### Trolig utökning: patientåtkomst i 1177
+
+Det är troligt att 1177 kommer att vilja använda indexet för att dynamiskt anpassa invånarens upplevelse efter vilka uppgifter som finns om hen, till exempel genom att bara visa de vårdgivare och informationsmängder där det finns något. Utökningen ingår inte i den här versionen av IG:n, men API:et ska inte behöva ändras för den.
+
+1. Invånaren loggar in i 1177.
+1. 1177 anropar`$locate`med den inloggade invånaren som patient.
+1. API:et kontrollerar att klienten är en invånartjänst och att patienten är den inloggade, eller någon hen företräder.
+1. 1177 använder pekarna för att välja vilka källor och informationsmängder vyn ska utgå från. För REST-FHIR-tjänster frågar 1177 källan vad som finns, med en`batch`och`_summary=count`per resurstyp, innan något visas.
+
+En pekare säger att källan har något, inte att invånaren får se det. Vårdgivaren bestämmer vad som visas i 1177, till exempel med fördröjd visning, så 1177 visar inte att något finns förrän källan har svarat. Utökningen kräver en fjärde klientroll (se [Säkerhet](security.md)) och en rättslig bedömning av ändamålet (se [Öppna frågor](open-issues.md)).
+
 ### Aktörer
 
 | | |

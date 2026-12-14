@@ -184,6 +184,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#1-stödtjänster-hittar-var-information-finns" id="markdown-toc-1-stödtjänster-hittar-var-information-finns">1. Stödtjänster hittar var information finns</a></li>
   <li><a href="#2-synk-till-ehms-patientindex" id="markdown-toc-2-synk-till-ehms-patientindex">2. Synk till eHM:s patientindex</a></li>
   <li><a href="#3-fhir-producenter-registrerar-engagemang" id="markdown-toc-3-fhir-producenter-registrerar-engagemang">3. FHIR-producenter registrerar engagemang</a></li>
+  <li><a href="#trolig-utökning-patientåtkomst-i-1177" id="markdown-toc-trolig-utökning-patientåtkomst-i-1177">Trolig utökning: patientåtkomst i 1177</a></li>
   <li><a href="#aktörer" id="markdown-toc-aktörer">Aktörer</a></li>
 </ul>
 
@@ -230,6 +231,19 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ol>
 
 <p>I stället för att producenten anropar <code class="language-plaintext highlighter-rouge">$register</code> kan indexet fylla registret själv, genom att prenumerera på tjänstens topic hos en producent som stöder prenumeration. Det ger samma pekare. Användningsfallet motsvarar Update, för källor som har valt FHIR.</p>
+
+<h3 id="trolig-utökning-patientåtkomst-i-1177">Trolig utökning: patientåtkomst i 1177</h3>
+
+<p>Det är troligt att 1177 kommer att vilja använda indexet för att dynamiskt anpassa invånarens upplevelse efter vilka uppgifter som finns om hen, till exempel genom att bara visa de vårdgivare och informationsmängder där det finns något. Utökningen ingår inte i den här versionen av IG:n, men API:et ska inte behöva ändras för den.</p>
+
+<ol>
+  <li>Invånaren loggar in i 1177.</li>
+  <li>1177 anropar <code class="language-plaintext highlighter-rouge">$locate</code> med den inloggade invånaren som patient.</li>
+  <li>API:et kontrollerar att klienten är en invånartjänst och att patienten är den inloggade, eller någon hen företräder.</li>
+  <li>1177 använder pekarna för att välja vilka källor och informationsmängder vyn ska utgå från. För REST-FHIR-tjänster frågar 1177 källan vad som finns, med en <code class="language-plaintext highlighter-rouge">batch</code> och <code class="language-plaintext highlighter-rouge">_summary=count</code> per resurstyp, innan något visas.</li>
+</ol>
+
+<p>En pekare säger att källan har något, inte att invånaren får se det. Vårdgivaren bestämmer vad som visas i 1177, till exempel med fördröjd visning, så 1177 visar inte att något finns förrän källan har svarat. Utökningen kräver en fjärde klientroll (se <a href="security.html">Säkerhet</a>) och en rättslig bedömning av ändamålet (se <a href="open-issues.html">Öppna frågor</a>).</p>
 
 <h3 id="aktörer">Aktörer</h3>
 
@@ -296,7 +310,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 08:46:00 +0000">
+  <span title="2026-12-14 13:49:00 +0000">
     2026-12-14
   </span>
 
