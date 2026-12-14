@@ -17,3 +17,4 @@ Den här sidan beskriver vad som har ändrats i varje version. Listan över alla
 - OpenAPI-beskrivning för tjänster utan FHIR-verktyg
 - CapabilityStatement för EI-on-FHIR som server
 - Patientåtkomst via 1177 beskriven som trolig utökning, utan ändring av API:et
+- Kopplingen mellan EI och FHIR görs per kontrakt och bara från EI till FHIR, och bara för kontrakt som finns i båda världarna

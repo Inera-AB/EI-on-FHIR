@@ -32,7 +32,7 @@ En pekare har exakt en av `endpoint` och `logicalAddress`. En pekare med `endpoi
 
 ### När samma källa har båda gränssnitten
 
-En källa som svarar både på tjänstekontraktet och på tjänstens FHIR-IG har en pekare från EI och en från registret. De är två vägar till samma information, inte en dubblett. Pekarna har samma patient, källsystem och vårdgivare, och tjänst och aktör motsvarar varandra enligt den koppling som tjänstens IG publicerar. Producenten behöver inte ange samma logiska adress som i EI, eftersom indexet härleder vårdgivaren för båda.
+En källa som svarar både på tjänstekontraktet och på tjänstens FHIR-IG har en pekare från EI och en från registret. De är två vägar till samma information, inte en dubblett. Pekarna har samma patient, källsystem och vårdgivare, och EI:s kontrakt mappas till registrets IG och ActorDefinition enligt den koppling som IG:n publicerar. Producenten behöver inte ange samma logiska adress som i EI, eftersom indexet härleder vårdgivaren för båda.
 
 - En stödtjänst som kan FHIR, till exempel EHDS-bryggan, väljer pekaren med `endpoint` och hoppar över RIV-TA-anropet.
 - Övriga stödtjänster använder pekaren med `logicalAddress`.
