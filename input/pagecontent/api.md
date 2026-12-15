@@ -9,7 +9,7 @@ API:et har fyra operationer på systemnivå. Alla anropas med `POST [base]/$[ope
 {:.grid}
 
 - **POST överallt.** Patientens personnummer förs bara i anropets kropp, aldrig i en URL som hamnar i loggar hos proxyer.
-- **Utan FHIR-stöd.** `Parameters` är JSON med namn och värden. IG:n publicerar en [OpenAPI-beskrivning](ei-on-fhir-openapi.json) med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et.
+- **Utan FHIR-stöd.** `Parameters` är JSON med namn och värden. IG:n publicerar en [OpenAPI-beskrivning](ei-on-fhir-openapi.json) med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et. Den OpenAPI-fil som IG Publisher själv genererar av CapabilityStatement anger GET för uppslag och ska inte användas; se [Nedladdningar](downloads.html).
 - **Inga hela resurser.** Ett svar bär bara pekarna. Det som gäller en endpoint, som adress, organisation och vad den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement.
 
 Fälten i en pekare beskrivs under [Pekaren](pointer.html).

@@ -12,3 +12,22 @@ permissions:
 jobs:
   validate:
     uses: Inera-AB/fhir-ig-workflows/.github/workflows/validate.yml@v1
+
+  # The OpenAPI description is generated from SUSHI's output and committed
+  # (input/images/ei-on-fhir-openapi.json). Fail if it no longer matches.
+  openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run SUSHI
+        run: |
+          npm install -g fsh-sushi@3
+          sushi .
+      - name: Check the OpenAPI description
+        run: python3 scripts/generate-openapi.py --check
