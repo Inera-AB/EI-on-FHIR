@@ -286,14 +286,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="tjänster-med-både-tjänstekontrakt-och-fhir-ig">Tjänster med både tjänstekontrakt och FHIR-IG</h3>
 
-<p>För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem:</p>
+<p>För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem.</p>
 
 <ul>
-  <li><strong>Samma svar oavsett väg.</strong> Ett uppslag avgränsat till en tjänst eller aktör ska ge pekarna från både EI och registret. Indexet översätter <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> i anropet till båda formerna, och pekarna behåller sin egen form i svaret.</li>
-  <li><strong>Samma källa känns igen.</strong> En källa med båda gränssnitten har två pekare, och de går bara att se som samma källa om categorization och ActorDefinition anger samma kontrakt.</li>
+  <li><strong>Per kontrakt, inte per domän.</strong> En FHIR-IG behöver inte motsvara en tjänstedomän. Den kan samla kontrakt från flera domäner, och ett enskilt kontrakt kan bli en egen IG. Kopplingen mappar därför varje kontrakt, identifierat med tjänstedomän och categorization, till en ActorDefinition. Flera kontrakt får mappas till samma ActorDefinition, men ett kontrakt mappas till högst en.</li>
+  <li><strong>Bara från EI till FHIR.</strong> EI ska tas med in i FHIR, men ingen konsument behöver gå tillbaka. Bara kontrakt som finns i båda världarna mappas.</li>
+  <li><strong>Ett uppslag i FHIR-form ger också EI:s pekare.</strong> Ett uppslag avgränsat till en IG eller ActorDefinition ger också EI:s pekare för de kontrakt som mappas dit, och pekarna behåller sin egen form i svaret. Ett uppslag med tjänstedomän och categorization översätts inte, och ger bara EI:s pekare.</li>
+  <li><strong>Samma källa känns igen.</strong> En källa med båda gränssnitten har två pekare. Indexet mappar EI:s pekare till IG och ActorDefinition och jämför den med registrets.</li>
 </ul>
 
-<p>Tjänsteägaren publicerar kopplingen i tjänstens IG, och indexet läser in den därifrån. En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad.</p>
+<p>Ägaren av FHIR-IG:n publicerar kopplingen i IG:n, för de kontrakt som IG:n tar över, och indexet läser in den därifrån. Ett kontrakt som finns i båda världarna tar inte registret i drift förrän kopplingen är publicerad.</p>
 
 <h3 id="vad-tjänstens-ig-publicerar">Vad tjänstens IG publicerar</h3>
 
@@ -312,19 +314,14 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Ja</td>
     </tr>
     <tr>
-      <td>ConceptMap från categorization till ActorDefinition</td>
-      <td>Nej</td>
-      <td>Ja</td>
-    </tr>
-    <tr>
-      <td>Vilken tjänstedomän IG:n motsvarar</td>
+      <td>ConceptMap från categorization till ActorDefinition, en per tjänstedomän som IG:n tar över kontrakt från</td>
       <td>Nej</td>
       <td>Ja</td>
     </tr>
   </tbody>
 </table>
 
-<p>I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är <code class="language-plaintext highlighter-rouge">equivalent</code> när en kod och en ActorDefinition motsvarar varandra exakt, och <code class="language-plaintext highlighter-rouge">source-is-narrower-than-target</code> när en roll täcker flera koder.</p>
+<p>I varje ConceptMap är källan en tjänstedomäns categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är <code class="language-plaintext highlighter-rouge">equivalent</code> när en kod och en ActorDefinition motsvarar varandra exakt, och <code class="language-plaintext highlighter-rouge">source-is-narrower-than-target</code> när en roll täcker flera koder.</p>
 
 <h3 id="exempel-fasta-kontakter">Exempel: Fasta kontakter</h3>
 
@@ -363,7 +360,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Tjänstekatalogen har endpointen <code class="language-plaintext highlighter-rouge">https://fhir.vg01.example.org/fhir</code> för vårdgivaren SE0000000000-VG01, med IG:n i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och rollen i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, båda med version. En registrering med rollens URL utan version och den endpointen tas emot, och den behöver inte göras om när endpointen går över till en nyare version; se <a href="Parameters-RegisterRequest.html">Registrering: anrop</a>. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.</p>
 
-<p>Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med <code class="language-plaintext highlighter-rouge">[flk]</code>. En stödtjänst som kan FHIR väljer den med <code class="language-plaintext highlighter-rouge">endpoint</code>.</p>
+<p>Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med <code class="language-plaintext highlighter-rouge">[flk]</code>. En stödtjänst som kan FHIR väljer den med <code class="language-plaintext highlighter-rouge">endpoint</code>. Ett uppslag med tjänstedomänen och <code class="language-plaintext highlighter-rouge">[flk]</code> ger bara EI:s pekare, eftersom kopplingen bara går från EI till FHIR.</p>
+
+<p>En IG som samlar kontrakt från flera domäner, till exempel en IG för NPÖ med en roll för hela IG:n, publicerar en ConceptMap per domän där varje kontrakt mappas till samma roll. Ett uppslag med IG:ns URL ger då EI:s pekare för alla dessa kontrakt.</p>
 
 
 
@@ -393,8 +392,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

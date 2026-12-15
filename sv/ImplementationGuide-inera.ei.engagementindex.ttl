@@ -19,7 +19,7 @@
   fhir:name [ fhir:v "IneraEngagementIndex"] ; # 
   fhir:title [ fhir:v "EI-on-FHIR: FHIR-API för engagemangsindex"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
-  fhir:date [ fhir:v "2026-12-14T13:49:16+00:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-15T12:58:50+00:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "Inera AB"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "Inera AB" ] ;

@@ -16,7 +16,7 @@
 </div></td></tr><tr><td>OUT</td><td>pointer.careProvider</td><td/><td>0..1</td><td><a href="http://hl7.org/fhir/R5/datatypes.html#Identifier">Identifier</a></td><td/><td><div><p>Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.</p>
 </div></td></tr><tr><td>OUT</td><td>pointer.sourceSystem</td><td/><td>1..1</td><td><a href="http://hl7.org/fhir/R5/datatypes.html#Identifier">Identifier</a></td><td/><td><div><p>Källsystemets HSA-id.</p>
 </div></td></tr><tr><td>OUT</td><td>pointer.lastUpdated</td><td/><td>1..1</td><td><a href="http://hl7.org/fhir/R5/datatypes.html#instant">instant</a></td><td/><td><div><p>När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.</p>
-</div></td></tr></table><div><p>Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.</p>
+</div></td></tr></table><div><p>Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.</p>
 </div></div>
   </text>
   <url value="https://fhir.inera.se/ig/engagementindex/OperationDefinition/locate"/>
@@ -45,7 +45,7 @@
   </jurisdiction>
   <affectsState value="false"/>
   <code value="locate"/>
-  <comment value="Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges."/>
+  <comment value="Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges."/>
   <system value="true"/>
   <type value="false"/>
   <instance value="false"/>

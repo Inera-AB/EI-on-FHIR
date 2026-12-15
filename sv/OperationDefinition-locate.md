@@ -36,7 +36,7 @@
   }],
   "affectsState" : false,
   "code" : "locate",
-  "comment" : "Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.",
+  "comment" : "Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.",
   "system" : true,
   "type" : false,
   "instance" : false,

@@ -234,7 +234,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><strong>POST överallt.</strong> Patientens personnummer förs bara i anropets kropp, aldrig i en URL som hamnar i loggar hos proxyer.</li>
-  <li><strong>Utan FHIR-stöd.</strong> <code class="language-plaintext highlighter-rouge">Parameters</code> är JSON med namn och värden. IG:n publicerar en <a href="ei-on-fhir-openapi.json">OpenAPI-beskrivning</a> med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et.</li>
+  <li><strong>Utan FHIR-stöd.</strong> <code class="language-plaintext highlighter-rouge">Parameters</code> är JSON med namn och värden. IG:n publicerar en <a href="ei-on-fhir-openapi.json">OpenAPI-beskrivning</a> med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et. Den OpenAPI-fil som IG Publisher själv genererar av CapabilityStatement anger GET för uppslag och ska inte användas; se <a href="downloads.html">Nedladdningar</a>.</li>
   <li><strong>Inga hela resurser.</strong> Ett svar bär bara pekarna. Det som gäller en endpoint, som adress, organisation och vad den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement.</li>
 </ul>
 
@@ -254,7 +254,7 @@ Content-Type: application/fhir+json
 
 <p>Flera värden för samma parameter kombineras med eller, och olika parametrar med och. <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> jämförs utan version. Anger uppslaget en version utesluts bara pekare med en annan version; se <a href="pointer.html#versioner">Pekaren</a>. Ett uppslag utan <code class="language-plaintext highlighter-rouge">service</code> ger alla pekare för patienten. En konsument som vill hämta allt, som NPÖ, frågar sedan varje källa vad den har; se <a href="services-and-actors.html#tjänster-som-hämtar-allt">Tjänster och aktörer</a>. Ett uppslag med <code class="language-plaintext highlighter-rouge">careProvider</code> ger inte pekare som saknar härledd vårdgivare.</p>
 
-<p>För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> till båda formerna, med den koppling som tjänstens IG publicerar. Pekarna behåller sin egen form i svaret. Se <a href="services-and-actors.html">Tjänster och aktörer</a>.</p>
+<p>För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Se <a href="services-and-actors.html">Tjänster och aktörer</a>.</p>
 
 <p>Se exemplen <a href="Parameters-LocateRequest.html">Uppslag: anrop</a> och <a href="Parameters-LocateResponse.html">Uppslag: svar</a>.</p>
 
@@ -374,8 +374,8 @@ Content-Type: application/fhir+json
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

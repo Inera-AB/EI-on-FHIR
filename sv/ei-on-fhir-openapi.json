@@ -3,7 +3,11 @@
   "info": {
     "title": "EI-on-FHIR pekar-API",
     "version": "0.1.0",
-    "description": "Pekar-API ovanpå engagemangsindex. Fyra operationer på systemnivå, alla med POST. Anrop och svar är FHIR Parameters: en lista med namn och värden, där en pekare är en parameter med delar (part). Implementation Guide: https://fhir.inera.se/ig/engagementindex/"
+    "license": {
+      "name": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "description": "Pekar-API ovanpå engagemangsindex. Fyra operationer på systemnivå, alla med POST, så att patientens identitet bara förs i anropets kropp. Anrop och svar är FHIR Parameters: en lista med namn och värden, där en pekare är en parameter med delar (part). Implementation Guide: https://fhir.inera.se/ig/engagementindex/"
   },
   "servers": [
     {
@@ -16,7 +20,7 @@
       "post": {
         "operationId": "locate",
         "summary": "Uppslag",
-        "description": "Slår upp var det finns information om en patient, avgränsat till tjänst, aktör och vårdgivare.\n\nKlientroller: stödtjänst, synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-locate.html",
+        "description": "Slår upp var det finns information om en patient. Svaret innehåller de pekare från EI och från registret som matchar, avgränsat till tjänst, aktör och vårdgivare när de anges. Anropas med POST, så att patientens identitet bara förs i anropets kropp.\n\nKlientroller: stödtjänst, synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-locate.html",
         "security": [
           {
             "smartBackendServices": []
@@ -162,7 +166,7 @@
       "post": {
         "operationId": "changes",
         "summary": "Ändringsflöde",
-        "description": "Alla pekare, och därefter tillkomna och borttagna pekare sedan en cursor.\n\nKlientroller: synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-changes.html",
+        "description": "Ett ändringsflöde över alla pekare från EI och registret, för synk till eHM:s patientindex. Utan cursor ger flödet alla aktuella pekare som tillkomna. Med cursor ger det de pekare som har tillkommit eller tagits bort sedan cursorn. Svaret är en sida i flödet med en ny cursor.\n\nKlientroller: synktjänst. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-changes.html",
         "security": [
           {
             "smartBackendServices": []
@@ -368,13 +372,13 @@
           "403": {
             "$ref": "#/components/responses/Error"
           },
+          "410": {
+            "$ref": "#/components/responses/Error"
+          },
           "429": {
             "$ref": "#/components/responses/Error"
           },
           "503": {
-            "$ref": "#/components/responses/Error"
-          },
-          "410": {
             "$ref": "#/components/responses/Error"
           }
         }
@@ -384,7 +388,7 @@
       "post": {
         "operationId": "register",
         "summary": "Registrering",
-        "description": "En FHIR-producent registrerar eller uppdaterar en pekare i registret.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-register.html",
+        "description": "En FHIR-producent registrerar att dess källsystem har information om en patient inom en tjänst, och var den hämtas. Pekaren sparas i EI-on-FHIR:s register. En pekare identifieras av patient, service, actor och endpoint: finns den redan uppdateras den, annars skapas den.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-register.html",
         "security": [
           {
             "smartBackendServices": []
@@ -502,13 +506,13 @@
           "403": {
             "$ref": "#/components/responses/Error"
           },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
           "429": {
             "$ref": "#/components/responses/Error"
           },
           "503": {
-            "$ref": "#/components/responses/Error"
-          },
-          "422": {
             "$ref": "#/components/responses/Error"
           }
         }
@@ -518,7 +522,7 @@
       "post": {
         "operationId": "unregister",
         "summary": "Avregistrering",
-        "description": "En FHIR-producent tar bort en pekare ur registret.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-unregister.html",
+        "description": "En FHIR-producent tar bort en av sina pekare ur registret, när källan inte längre har information om patienten inom tjänsten. Pekaren syns som borttagen i ändringsflödet.\n\nKlientroller: producent. Formell definition: https://fhir.inera.se/ig/engagementindex/OperationDefinition-unregister.html",
         "security": [
           {
             "smartBackendServices": []
@@ -587,13 +591,13 @@
           "403": {
             "$ref": "#/components/responses/Error"
           },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
           "429": {
             "$ref": "#/components/responses/Error"
           },
           "503": {
-            "$ref": "#/components/responses/Error"
-          },
-          "422": {
             "$ref": "#/components/responses/Error"
           }
         }

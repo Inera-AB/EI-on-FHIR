@@ -256,7 +256,7 @@
 &lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;OUT&lt;/td&gt;&lt;td&gt;pointer.careProvider&lt;/td&gt;&lt;td/&gt;&lt;td&gt;0..1&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/R5/datatypes.html#Identifier&quot;&gt;Identifier&lt;/a&gt;&lt;/td&gt;&lt;td/&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Vårdgivarens HSA-id, härlett av indexet. Saknas när vårdgivaren inte går att härleda.&lt;/p&gt;
 &lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;OUT&lt;/td&gt;&lt;td&gt;pointer.sourceSystem&lt;/td&gt;&lt;td/&gt;&lt;td&gt;1..1&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/R5/datatypes.html#Identifier&quot;&gt;Identifier&lt;/a&gt;&lt;/td&gt;&lt;td/&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;Källsystemets HSA-id.&lt;/p&gt;
 &lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;OUT&lt;/td&gt;&lt;td&gt;pointer.lastUpdated&lt;/td&gt;&lt;td/&gt;&lt;td&gt;1..1&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;http://hl7.org/fhir/R5/datatypes.html#instant&quot;&gt;instant&lt;/a&gt;&lt;/td&gt;&lt;td/&gt;&lt;td&gt;&lt;div&gt;&lt;p&gt;När informationen hos källan senast ändrades, med tidszon. Från EI mostRecentContent, eller updateTime när den saknas.&lt;/p&gt;
-&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;div&gt;&lt;p&gt;Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.&lt;/p&gt;
+&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;div&gt;&lt;p&gt;Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.&lt;/p&gt;
 &lt;/div&gt;&lt;/div&gt;<a name="end-xhtml"></a>
   &lt;/<a href="http://hl7.org/fhir/R5/domainresource.html#XOperationDefinition.text">text</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.url">url</a>
@@ -288,7 +288,7 @@
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.affectsState">affectsState</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.code">code</a> <a href="http://hl7.org/fhir/R5/datatypes.html#code">value</a>=&quot;locate&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.comment">comment</a>
-           <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet service och actor till båda formerna, med den koppling som tjänstens IG publicerar, så att pekare från både EI och registret kommer med. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.&quot;/&gt;
+           <a href="http://hl7.org/fhir/R5/datatypes.html#markdown">value</a>=&quot;Flera värden för samma parameter kombineras med eller, och olika parametrar med och. För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Ett uppslag utan service ger alla pekare för patienten. En pekare utan härledd vårdgivare kommer inte med när careProvider anges.&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.system">system</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;true&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.type">type</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
   &lt;<a href="http://hl7.org/fhir/R5/operationdefinition.html#XOperationDefinition.instance">instance</a> <a href="http://hl7.org/fhir/R5/datatypes.html#boolean">value</a>=&quot;false&quot;/&gt;
@@ -439,8 +439,8 @@
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

@@ -201,6 +201,19 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="ei-on-fhir-openapi.json">ei-on-fhir-openapi.json</a></li>
 </ul>
 
+<p>Beskrivningen genereras från OperationDefinitions och exemplen i IG:n, så den följer specifikationen.</p>
+
+<blockquote>
+  <p><strong>Använd inte IG Publishers OpenAPI-fil.</strong> IG Publisher genererar också en OpenAPI-beskrivning av CapabilityStatement, <code class="language-plaintext highlighter-rouge">IneraEngagementIndexServer.openapi.json</code>, som publiceras med IG:n och ligger i IG-paketet under <code class="language-plaintext highlighter-rouge">openapi/</code>. Den beskriver inte EI-on-FHIR rätt:</p>
+
+  <ul>
+    <li>Den anger GET för <code class="language-plaintext highlighter-rouge">$locate</code> och <code class="language-plaintext highlighter-rouge">$changes</code>, eftersom de inte ändrar tillstånd. API:et tar bara emot POST, så att patientens identitet aldrig hamnar i en URL.</li>
+    <li>Den saknar operationernas parametrar och exempel.</li>
+  </ul>
+
+  <p>IG Publisher väljer GET för varje operation som inte ändrar tillstånd, och den kan inte fås att skriva POST utan att OperationDefinitions felaktigt anger att ett uppslag ändrar tillstånd. Därför publicerar IG:n en egen beskrivning.</p>
+</blockquote>
+
 <p>Se <a href="testing.html">Testning och validering</a> för hur exemplen kan användas.</p>
 
 
@@ -231,8 +244,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

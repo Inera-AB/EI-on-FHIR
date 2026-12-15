@@ -1,53 +1,43 @@
 {
-  "date" : "Mon, 14 Dec, 2026 13:49:16 +0000",
+  "date" : "Tue, 15 Dec, 2026 12:58:50 +0000",
   "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
   "files" : [{
     "name" : "/fsh-generated/resources/ImplementationGuide-inera.ei.engagementindex.json",
     "size" : 10512,
     "processes" : [{
       "activity" : "load",
-      "start" : 34,
-      "length" : 7
+      "start" : 22,
+      "length" : 5
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 34,
-      "length" : 18
+      "start" : 22,
+      "length" : 7
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
+      "start" : 22,
       "length" : 146
     },
     {
       "activity" : "validate",
-      "start" : 35,
-      "length" : 2381
-    },
-    {
-      "activity" : "scanForUsageStats",
-      "start" : 37,
-      "length" : 1
+      "start" : 23,
+      "length" : 6768
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 102
+      "start" : 30,
+      "length" : 47
     },
     {
       "activity" : "generate2",
-      "start" : 39,
-      "length" : 81
+      "start" : 31,
+      "length" : 51
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 47,
-      "length" : 3
-    },
-    {
-      "activity" : "scanExamplesForR5",
-      "start" : 49,
-      "length" : 1
+      "start" : 35,
+      "length" : 2
     }]
   },
   {
@@ -55,47 +45,57 @@
     "size" : 3137,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
+      "start" : 22,
       "length" : 2
     },
     {
       "activity" : "load",
-      "start" : 34,
-      "length" : 1
-    },
-    {
-      "activity" : "load",
-      "start" : 34,
-      "length" : 4
+      "start" : 22,
+      "length" : 2
     },
     {
       "activity" : "load-configure",
-      "start" : 34,
+      "start" : 22,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
-      "length" : 10
+      "start" : 22,
+      "length" : 6
     },
     {
       "activity" : "validate",
-      "start" : 35,
-      "length" : 112
+      "start" : 23,
+      "length" : 60
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 13
+      "start" : 30,
+      "length" : 10
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 33
+      "start" : 31,
+      "length" : 27
+    },
+    {
+      "activity" : "generateExampleZip",
+      "start" : 35,
+      "length" : 1
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 47,
+      "start" : 35,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 37,
       "length" : 1
     }]
   },
@@ -103,44 +103,39 @@
     "name" : "fsh-generated/resources/CodeSystem-IneraPointerChangeCodeSystem.json",
     "size" : 1361,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
+      "activity" : "load",
+      "start" : 22,
+      "length" : 6
     },
     {
       "activity" : "load",
-      "start" : 34,
-      "length" : 9
+      "start" : 22,
+      "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
+      "start" : 22,
       "length" : 8
     },
     {
       "activity" : "validate",
-      "start" : 34,
-      "length" : 222
+      "start" : 22,
+      "length" : 200
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 30,
+      "length" : 1
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 9
+      "start" : 30,
+      "length" : 6
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 106
-    },
-    {
-      "activity" : "makeDependencies",
-      "start" : 41,
-      "length" : 1
-    },
-    {
-      "activity" : "generateValidationPack",
-      "start" : 47,
-      "length" : 1
+      "start" : 31,
+      "length" : 61
     }]
   },
   {
@@ -148,87 +143,77 @@
     "size" : 6091,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
+      "start" : 22,
       "length" : 2
     },
     {
       "activity" : "load",
-      "start" : 34,
-      "length" : 13
-    },
-    {
-      "activity" : "checkR4R4B",
-      "start" : 34,
-      "length" : 2
-    },
-    {
-      "activity" : "generateNarratives",
-      "start" : 34,
+      "start" : 22,
       "length" : 12
     },
     {
+      "activity" : "checkR4R4B",
+      "start" : 22,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 22,
+      "length" : 19
+    },
+    {
       "activity" : "validate",
-      "start" : 35,
-      "length" : 111
+      "start" : 23,
+      "length" : 60
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 16
+      "start" : 30,
+      "length" : 12
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 33
+      "start" : 31,
+      "length" : 15
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 47,
+      "start" : 35,
       "length" : 1
     }]
   },
   {
     "name" : "fsh-generated/resources/OperationDefinition-locate.json",
-    "size" : 5638,
+    "size" : 5688,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
-    },
-    {
       "activity" : "load",
-      "start" : 34,
-      "length" : 4
+      "start" : 22,
+      "length" : 3
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 34,
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
-      "length" : 8
+      "start" : 22,
+      "length" : 5
     },
     {
       "activity" : "validate",
-      "start" : 35,
+      "start" : 23,
       "length" : 22
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 16
+      "start" : 30,
+      "length" : 9
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 30
-    },
-    {
-      "activity" : "generateValidationPack",
-      "start" : 47,
-      "length" : 1
+      "start" : 31,
+      "length" : 11
     }]
   },
   {
@@ -236,42 +221,37 @@
     "size" : 6309,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
+      "start" : 22,
+      "length" : 2
     },
     {
       "activity" : "load",
-      "start" : 34,
-      "length" : 4
-    },
-    {
-      "activity" : "checkR4R4B",
-      "start" : 34,
-      "length" : 1
+      "start" : 22,
+      "length" : 3
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
-      "length" : 8
+      "start" : 22,
+      "length" : 5
     },
     {
       "activity" : "validate",
-      "start" : 35,
-      "length" : 24
+      "start" : 23,
+      "length" : 20
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 16
+      "start" : 30,
+      "length" : 9
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 31
+      "start" : 31,
+      "length" : 11
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 47,
+      "start" : 35,
       "length" : 1
     }]
   },
@@ -279,39 +259,29 @@
     "name" : "fsh-generated/resources/OperationDefinition-unregister.json",
     "size" : 2235,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
-    },
-    {
       "activity" : "load",
-      "start" : 34,
+      "start" : 22,
       "length" : 2
     },
     {
-      "activity" : "load-configure",
-      "start" : 34,
-      "length" : 1
-    },
-    {
       "activity" : "generateNarratives",
-      "start" : 34,
-      "length" : 4
+      "start" : 22,
+      "length" : 3
     },
     {
       "activity" : "validate",
-      "start" : 35,
+      "start" : 23,
       "length" : 11
     },
     {
       "activity" : "generate1",
-      "start" : 38,
+      "start" : 30,
       "length" : 11
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 17
+      "start" : 31,
+      "length" : 6
     }]
   },
   {
@@ -319,23 +289,28 @@
     "size" : 216,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
+      "start" : 22,
+      "length" : 1
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
-      "length" : 4
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 6
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 8
+      "start" : 31,
+      "length" : 4
     }]
   },
   {
@@ -343,47 +318,52 @@
     "size" : 3893,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
-      "length" : 3
+      "start" : 22,
+      "length" : 1
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 34,
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
-      "length" : 15
+      "start" : 30,
+      "length" : 12
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 10
+      "start" : 30,
+      "length" : 9
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 28
+      "start" : 31,
+      "length" : 12
     }]
   },
   {
     "name" : "fsh-generated/resources/Parameters-LocateRequest.json",
     "size" : 418,
     "processes" : [{
+      "activity" : "loadResources",
+      "start" : 22,
+      "length" : 1
+    },
+    {
       "activity" : "validate",
-      "start" : 37,
+      "start" : 30,
       "length" : 2
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 6
+      "start" : 30,
+      "length" : 4
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 7
+      "start" : 31,
+      "length" : 4
     }]
   },
   {
@@ -391,47 +371,47 @@
     "size" : 1972,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
-      "length" : 2
+      "start" : 22,
+      "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
+      "start" : 30,
       "length" : 6
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 7
+      "start" : 30,
+      "length" : 4
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 17
+      "start" : 31,
+      "length" : 8
     }]
   },
   {
     "name" : "fsh-generated/resources/Parameters-RegisterRequest.json",
     "size" : 881,
     "processes" : [{
-      "activity" : "checkR4R4B",
-      "start" : 34,
+      "activity" : "load",
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
-      "length" : 4
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 6
+      "start" : 30,
+      "length" : 7
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 11
+      "start" : 31,
+      "length" : 5
     }]
   },
   {
@@ -439,28 +419,23 @@
     "size" : 1251,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
-    },
-    {
-      "activity" : "scanForUsageStats",
-      "start" : 37,
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
-      "length" : 4
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 5
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 12
+      "start" : 31,
+      "length" : 5
     }]
   },
   {
@@ -468,42 +443,42 @@
     "size" : 631,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
+      "start" : 22,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "validate",
-      "start" : 37,
+      "start" : 30,
       "length" : 2
     },
     {
       "activity" : "generate1",
-      "start" : 38,
+      "start" : 30,
       "length" : 5
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 9
+      "start" : 31,
+      "length" : 4
     }]
   },
   {
     "name" : "fsh-generated/resources/Parameters-UnregisterResponse.json",
     "size" : 151,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 34,
-      "length" : 1
-    },
-    {
       "activity" : "generate1",
-      "start" : 38,
-      "length" : 5
+      "start" : 30,
+      "length" : 3
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 6
+      "start" : 31,
+      "length" : 3
     }]
   },
   {
@@ -511,95 +486,90 @@
     "size" : 998,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 34,
+      "start" : 22,
       "length" : 1
     },
     {
       "activity" : "load",
-      "start" : 34,
-      "length" : 4
+      "start" : 22,
+      "length" : 3
     },
     {
       "activity" : "generateNarratives",
-      "start" : 34,
-      "length" : 46
+      "start" : 22,
+      "length" : 31
     },
     {
       "activity" : "validate",
-      "start" : 35,
-      "length" : 91
+      "start" : 23,
+      "length" : 40
     },
     {
       "activity" : "generate1",
-      "start" : 38,
+      "start" : 30,
       "length" : 8
     },
     {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 137
+      "start" : 31,
+      "length" : 60
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 47,
+      "start" : 35,
       "length" : 1
     }]
   },
   {
     "name" : "/input/includes/menu.xml",
-    "size" : 1671
-  },
-  {
-    "name" : "/fsh-generated/includes/fsh-link-references.md",
-    "size" : 823,
+    "size" : 1671,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 823
+  },
+  {
     "name" : "/input/pagecontent/capabilitystatement.md",
-    "size" : 999,
+    "size" : 1120,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/about.md",
-    "size" : 477,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 1
-    }]
+    "size" : 477
   },
   {
     "name" : "/input/pagecontent/security.md",
     "size" : 2827,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/pointer.md",
-    "size" : 7124,
+    "size" : 7137,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 3
+      "start" : 31,
+      "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/version-history.md",
-    "size" : 1364,
+    "size" : 1604,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
@@ -608,35 +578,30 @@
     "size" : 755,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/use-cases.md",
-    "size" : 6174,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 2
-    }]
+    "size" : 6174
   },
   {
     "name" : "/input/pagecontent/error-handling.md",
-    "size" : 1520
+    "size" : 1520,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 31,
+      "length" : 1
+    }]
   },
   {
     "name" : "/input/pagecontent/api.md",
-    "size" : 6538,
+    "size" : 6796,
     "processes" : [{
-      "activity" : "validate",
-      "start" : 35,
-      "length" : 1
-    },
-    {
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 3
+      "start" : 31,
+      "length" : 1
     }]
   },
   {
@@ -644,48 +609,43 @@
     "size" : 3310,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/testing.md",
-    "size" : 1207,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 1
-    }]
+    "size" : 1207
   },
   {
     "name" : "/input/pagecontent/ehm-sync.md",
     "size" : 3124,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
+      "start" : 31,
       "length" : 1
     }]
   },
   {
     "name" : "/input/pagecontent/open-issues.md",
-    "size" : 3539,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 2
-    }]
+    "size" : 3539
   },
   {
     "name" : "/input/pagecontent/downloads.md",
-    "size" : 523
+    "size" : 1366,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 31,
+      "length" : 1
+    }]
   },
   {
     "name" : "/input/pagecontent/services-and-actors.md",
-    "size" : 10212,
+    "size" : 11223,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 40,
-      "length" : 4
+      "start" : 31,
+      "length" : 2
     }]
   },
   {
@@ -694,12 +654,7 @@
   },
   {
     "name" : "/template/config/_config.yml",
-    "size" : 140,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 1
-    }]
+    "size" : 140
   },
   {
     "name" : "/input/images",
@@ -707,7 +662,12 @@
   },
   {
     "name" : "/input/images/ei-on-fhir-openapi.json",
-    "size" : 25287
+    "size" : 26161,
+    "processes" : [{
+      "activity" : "scan",
+      "start" : 22,
+      "length" : 1
+    }]
   },
   {
     "name" : "/temp/pages/_includes/artifacts.xml",
@@ -715,11 +675,6 @@
   },
   {
     "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
-    "size" : 4272,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 40,
-      "length" : 1
-    }]
+    "size" : 4272
   }]
 }

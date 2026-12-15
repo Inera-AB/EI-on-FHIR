@@ -275,7 +275,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="när-samma-källa-har-båda-gränssnitten">När samma källa har båda gränssnitten</h3>
 
-<p>En källa som svarar både på tjänstekontraktet och på tjänstens FHIR-IG har en pekare från EI och en från registret. De är två vägar till samma information, inte en dubblett. Pekarna har samma patient, källsystem och vårdgivare, och tjänst och aktör motsvarar varandra enligt den koppling som tjänstens IG publicerar. Producenten behöver inte ange samma logiska adress som i EI, eftersom indexet härleder vårdgivaren för båda.</p>
+<p>En källa som svarar både på tjänstekontraktet och på tjänstens FHIR-IG har en pekare från EI och en från registret. De är två vägar till samma information, inte en dubblett. Pekarna har samma patient, källsystem och vårdgivare, och EI:s kontrakt mappas till registrets IG och ActorDefinition enligt den koppling som IG:n publicerar. Producenten behöver inte ange samma logiska adress som i EI, eftersom indexet härleder vårdgivaren för båda.</p>
 
 <ul>
   <li>En stödtjänst som kan FHIR, till exempel EHDS-bryggan, väljer pekaren med <code class="language-plaintext highlighter-rouge">endpoint</code> och hoppar över RIV-TA-anropet.</li>
@@ -400,8 +400,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

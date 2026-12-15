@@ -199,9 +199,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>Ändringsflöde med cursor, där borttagna pekare syns via en borttagslogg i EI</li>
   <li>Tjänst och aktör: tjänstedomän och categorization från EI, IG:n och ActorDefinition från registret, med canonical URL som i tjänstekatalogen men utan version</li>
   <li>Registreringar verifieras mot de roller som endpointen är ansluten med i tjänstekatalogen</li>
-  <li>OpenAPI-beskrivning för tjänster utan FHIR-verktyg</li>
+  <li>OpenAPI-beskrivning för tjänster utan FHIR-verktyg, genererad från OperationDefinitions och exemplen. IG Publishers egen OpenAPI-fil gäller inte för API:et</li>
   <li>CapabilityStatement för EI-on-FHIR som server</li>
   <li>Patientåtkomst via 1177 beskriven som trolig utökning, utan ändring av API:et</li>
+  <li>Kopplingen mellan EI och FHIR görs per kontrakt och bara från EI till FHIR, och bara för kontrakt som finns i båda världarna</li>
 </ul>
 
 
@@ -232,8 +233,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-14 13:49:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 12:58:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

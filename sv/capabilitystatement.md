@@ -17,5 +17,5 @@ Kraven anges per operation med extension `capabilitystatement-expectation`. API:
 | [Registrering](OperationDefinition-register.md) | SHALL |
 | [Avregistrering](OperationDefinition-unregister.md) | SHALL |
 
-Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under [Säkerhet och loggning](security.md). Samma krav finns som [OpenAPI-beskrivning](ei-on-fhir-openapi.json).
+Klienterna har inga egna CapabilityStatements; deras behörigheter beskrivs under [Säkerhet och loggning](security.md). Samma krav finns som [OpenAPI-beskrivning](ei-on-fhir-openapi.json). Använd den, inte den OpenAPI-fil som IG Publisher genererar av CapabilityStatement; se [Nedladdningar](downloads.md).
 

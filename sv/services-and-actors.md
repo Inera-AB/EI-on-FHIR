@@ -61,22 +61,23 @@ En roll för en sådan tjänst ska kräva sökning per patient på alla resursty
 
 ### Tjänster med både tjänstekontrakt och FHIR-IG
 
-För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem:
+För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem.
 
-* **Samma svar oavsett väg.** Ett uppslag avgränsat till en tjänst eller aktör ska ge pekarna från både EI och registret. Indexet översätter `service` och `actor` i anropet till båda formerna, och pekarna behåller sin egen form i svaret.
-* **Samma källa känns igen.** En källa med båda gränssnitten har två pekare, och de går bara att se som samma källa om categorization och ActorDefinition anger samma kontrakt.
+* **Per kontrakt, inte per domän.** En FHIR-IG behöver inte motsvara en tjänstedomän. Den kan samla kontrakt från flera domäner, och ett enskilt kontrakt kan bli en egen IG. Kopplingen mappar därför varje kontrakt, identifierat med tjänstedomän och categorization, till en ActorDefinition. Flera kontrakt får mappas till samma ActorDefinition, men ett kontrakt mappas till högst en.
+* **Bara från EI till FHIR.** EI ska tas med in i FHIR, men ingen konsument behöver gå tillbaka. Bara kontrakt som finns i båda världarna mappas.
+* **Ett uppslag i FHIR-form ger också EI:s pekare.** Ett uppslag avgränsat till en IG eller ActorDefinition ger också EI:s pekare för de kontrakt som mappas dit, och pekarna behåller sin egen form i svaret. Ett uppslag med tjänstedomän och categorization översätts inte, och ger bara EI:s pekare.
+* **Samma källa känns igen.** En källa med båda gränssnitten har två pekare. Indexet mappar EI:s pekare till IG och ActorDefinition och jämför den med registrets.
 
-Tjänsteägaren publicerar kopplingen i tjänstens IG, och indexet läser in den därifrån. En tjänst som tillåter båda vägarna tar inte registret i drift förrän kopplingen är publicerad.
+Ägaren av FHIR-IG:n publicerar kopplingen i IG:n, för de kontrakt som IG:n tar över, och indexet läser in den därifrån. Ett kontrakt som finns i båda världarna tar inte registret i drift förrän kopplingen är publicerad.
 
 ### Vad tjänstens IG publicerar
 
 | | | |
 | :--- | :--- | :--- |
 | ActorDefinition per roll, med`capabilities` | Ja | Ja |
-| ConceptMap från categorization till ActorDefinition | Nej | Ja |
-| Vilken tjänstedomän IG:n motsvarar | Nej | Ja |
+| ConceptMap från categorization till ActorDefinition, en per tjänstedomän som IG:n tar över kontrakt från | Nej | Ja |
 
-I ConceptMapen är källan tjänstedomänens categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en roll täcker flera koder.
+I varje ConceptMap är källan en tjänstedomäns categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är `equivalent` när en kod och en ActorDefinition motsvarar varandra exakt, och `source-is-narrower-than-target` när en roll täcker flera koder.
 
 ### Exempel: Fasta kontakter
 
@@ -119,5 +120,7 @@ Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en 
 
 Tjänstekatalogen har endpointen `https://fhir.vg01.example.org/fhir` för vårdgivaren SE0000000000-VG01, med IG:n i `tk-endpoint-payload-profile` och rollen i `tk-endpoint-payload-actor`, båda med version. En registrering med rollens URL utan version och den endpointen tas emot, och den behöver inte göras om när endpointen går över till en nyare version; se [Registrering: anrop](Parameters-RegisterRequest.md). En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.
 
-Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med `[flk]`. En stödtjänst som kan FHIR väljer den med `endpoint`.
+Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med `[flk]`. En stödtjänst som kan FHIR väljer den med `endpoint`. Ett uppslag med tjänstedomänen och `[flk]` ger bara EI:s pekare, eftersom kopplingen bara går från EI till FHIR.
+
+En IG som samlar kontrakt från flera domäner, till exempel en IG för NPÖ med en roll för hela IG:n, publicerar en ConceptMap per domän där varje kontrakt mappas till samma roll. Ett uppslag med IG:ns URL ger då EI:s pekare för alla dessa kontrakt.
 
