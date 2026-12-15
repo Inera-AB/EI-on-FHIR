@@ -9,7 +9,7 @@ API:et har fyra operationer på systemnivå. Alla anropas med `POST [base]/$[ope
 {:.grid}
 
 - **POST överallt.** Patientens personnummer förs bara i anropets kropp, aldrig i en URL som hamnar i loggar hos proxyer.
-- **Utan FHIR-stöd.** `Parameters` är JSON med namn och värden. IG:n publicerar en [OpenAPI-beskrivning](ei-on-fhir-openapi.json) med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et.
+- **Utan FHIR-stöd.** `Parameters` är JSON med namn och värden. IG:n publicerar en [OpenAPI-beskrivning](ei-on-fhir-openapi.json) med exempel, så att tjänster utan FHIR-verktyg kan anropa API:et. Den OpenAPI-fil som IG Publisher själv genererar av CapabilityStatement anger GET för uppslag och ska inte användas; se [Nedladdningar](downloads.html).
 - **Inga hela resurser.** Ett svar bär bara pekarna. Det som gäller en endpoint, som adress, organisation och vad den stöder, finns i tjänstekatalogen och i endpointens CapabilityStatement.
 
 Fälten i en pekare beskrivs under [Pekaren](pointer.html).
@@ -29,7 +29,7 @@ Content-Type: application/fhir+json
 
 Flera värden för samma parameter kombineras med eller, och olika parametrar med och. `service` och `actor` jämförs utan version. Anger uppslaget en version utesluts bara pekare med en annan version; se [Pekaren](pointer.html#versioner). Ett uppslag utan `service` ger alla pekare för patienten. En konsument som vill hämta allt, som NPÖ, frågar sedan varje källa vad den har; se [Tjänster och aktörer](services-and-actors.html#tjänster-som-hämtar-allt). Ett uppslag med `careProvider` ger inte pekare som saknar härledd vårdgivare.
 
-För en tjänst som finns både som tjänstekontrakt och som FHIR-IG översätter indexet `service` och `actor` till båda formerna, med den koppling som tjänstens IG publicerar. Pekarna behåller sin egen form i svaret. Se [Tjänster och aktörer](services-and-actors.html).
+För kontrakt som finns både i EI och i en FHIR-IG ger ett uppslag med IG och ActorDefinition också EI:s pekare för de kontrakt som IG:ns ConceptMaps mappar dit. Kopplingen går bara från EI till FHIR, så ett uppslag med tjänstedomän och categorization ger bara EI:s pekare. Pekarna behåller sin egen form i svaret. Se [Tjänster och aktörer](services-and-actors.html).
 
 Se exemplen [Uppslag: anrop](Parameters-LocateRequest.html) och [Uppslag: svar](Parameters-LocateResponse.html).
 
