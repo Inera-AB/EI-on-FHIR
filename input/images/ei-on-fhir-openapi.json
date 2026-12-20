@@ -109,11 +109,11 @@
                       "part": [
                         {
                           "name": "service",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
                         },
                         {
                           "name": "actor",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
                         },
                         {
                           "name": "endpoint",
@@ -320,11 +320,11 @@
                         },
                         {
                           "name": "service",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
                         },
                         {
                           "name": "actor",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
                         },
                         {
                           "name": "endpoint",
@@ -413,11 +413,11 @@
                   },
                   {
                     "name": "service",
-                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                    "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
                   },
                   {
                     "name": "actor",
-                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                    "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
                   },
                   {
                     "name": "endpoint",
@@ -462,11 +462,11 @@
                         },
                         {
                           "name": "service",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
                         },
                         {
                           "name": "actor",
-                          "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                          "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
                         },
                         {
                           "name": "endpoint",
@@ -547,11 +547,11 @@
                   },
                   {
                     "name": "service",
-                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+                    "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
                   },
                   {
                     "name": "actor",
-                    "valueUri": "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+                    "valueUri": "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
                   },
                   {
                     "name": "endpoint",

@@ -18,3 +18,4 @@ Den här sidan beskriver vad som har ändrats i varje version. Listan över alla
 - CapabilityStatement för EI-on-FHIR som server
 - Patientåtkomst via 1177 beskriven som trolig utökning, utan ändring av API:et
 - Kopplingen mellan EI och FHIR görs per kontrakt och bara från EI till FHIR, och bara för kontrakt som finns i båda världarna
+- `service` är tjänste-IG:n, som 1177-on-FHIR, inte en domän-IG. Exemplen bygger på 1177-on-FHIR och JoL-on-FHIR, och kopplingen exemplifieras med GetObservations och GetMaternityMedicalHistory, som båda blir Observation med olika profiler

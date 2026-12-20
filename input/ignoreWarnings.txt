@@ -18,10 +18,14 @@ The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced
 
 # Values in the pointer API's Parameters examples that are identifiers, not definitions:
 # Swedish identifier systems, the HSA-id OID, an EI service domain and categorization, and
-# Fasta kontakter's IG and ActorDefinition, whose IG is not yet published.
+# 1177-on-FHIR and its assumed ActorDefinition for Fasta kontakter, which are not yet published.
 Ingen definition kunde hittas för URL-värdet 'http://electronichealth.se/identifier/personnummer'
 Ingen definition kunde hittas för URL-värdet 'urn:oid:1.2.752.29.4.19'
 Ingen definition kunde hittas för URL-värdet 'riv:clinicalprocess:healthcond:description'
 Ingen definition kunde hittas för URL-värdet 'voo'
-Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter'
-Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir'
+Ingen definition kunde hittas för URL-värdet 'https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter'
+
+# scripts/generate-openapi.py generates the API's OpenAPI description from the OperationDefinitions
+# and examples (see README). CI runs it with --check; the IG Publisher does not run it.
+The IG's repository has a script or program in sub-folders: scripts/generate-openapi.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository

@@ -14,7 +14,7 @@ IG:n omfattar tre [användningsfall](use-cases.html):
 
 1. **Stödtjänster hittar var information finns.** EHDS-bryggan och andra interna stödtjänster slår upp en patients pekare med `$locate` innan de anropar en källa. Det motsvarar FindContent.
 2. **Synk till eHM:s patientindex.** En synktjänst läser alla pekare och därefter alla ändringar med `$changes`, och förser patientindexet med uppgifter om hos vilka vårdgivare en patient har information.
-3. **FHIR-producenter registrerar engagemang.** En källa som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter, registrerar sina pekare med `$register` och tar bort dem med `$unregister`.
+3. **FHIR-producenter registrerar engagemang.** En källa som implementerar en tjänste-IG, till exempel Fasta kontakter i 1177-on-FHIR, registrerar sina pekare med `$register` och tar bort dem med `$unregister`.
 
 För det definierar IG:n:
 

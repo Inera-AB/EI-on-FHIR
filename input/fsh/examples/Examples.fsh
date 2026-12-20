@@ -1,5 +1,6 @@
-// Examples use the test personnummer 191212121212 and made-up HSA-ids. Fasta kontakter's IG
-// URL and ActorDefinition are illustrative: the service's IG is not yet published.
+// Examples use the test personnummer 191212121212 and made-up HSA-ids. The service is
+// 1177-on-FHIR (Fasta kontakter). Its ActorDefinition is assumed: the IG has a CapabilityStatement
+// producent-fasta-kontakter but no ActorDefinition yet.
 
 // Helpers for the parts of a pointer in an example, inserted under a parameter.
 RuleSet: ExUri(name, value)
@@ -34,10 +35,10 @@ RuleSet: ExPointerFromEI(careProvider)
 * insert ExHsa(sourceSystem, SE0000000000-SYS1)
 * insert ExInstant(lastUpdated, 2026-11-02T14:30:00+01:00)
 
-// The pointer from the register: the same source system implements Fasta kontakter's IG.
+// The pointer from the register: the same source system implements Fasta kontakter in 1177-on-FHIR.
 RuleSet: ExPointerFromRegister
-* insert ExUri(service, https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter)
-* insert ExUri(actor, https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter)
+* insert ExUri(service, https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir)
+* insert ExUri(actor, https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter)
 * part[+].name = "endpoint"
 * part[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 * insert ExHsa(careProvider, SE0000000000-VG01)
@@ -59,7 +60,7 @@ Usage: #example
 Instance: LocateResponse
 InstanceOf: Parameters
 Title: "Uppslag: svar"
-Description: "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Fasta kontakters IG-URL och ActorDefinition är illustrativa."
+Description: "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen."
 Usage: #example
 * parameter[+].name = "pointer"
 * parameter[=]
@@ -106,15 +107,15 @@ Usage: #example
 Instance: RegisterRequest
 InstanceOf: Parameters
 Title: "Registrering: anrop"
-Description: "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Fasta kontakters IG-URL och ActorDefinition är illustrativa."
+Description: "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen."
 Usage: #example
 * parameter[+].name = "patient"
 * parameter[=].valueIdentifier.system = $personnummer
 * parameter[=].valueIdentifier.value = "191212121212"
 * parameter[+].name = "service"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
 * parameter[+].name = "actor"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
 * parameter[+].name = "endpoint"
 * parameter[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 * parameter[+].name = "sourceSystem"
@@ -142,9 +143,9 @@ Usage: #example
 * parameter[=].valueIdentifier.system = $personnummer
 * parameter[=].valueIdentifier.value = "191212121212"
 * parameter[+].name = "service"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"
 * parameter[+].name = "actor"
-* parameter[=].valueUri = "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"
+* parameter[=].valueUri = "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"
 * parameter[+].name = "endpoint"
 * parameter[=].valueUrl = "https://fhir.vg01.example.org/fhir"
 
