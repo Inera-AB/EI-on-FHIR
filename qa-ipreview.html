@@ -29,7 +29,7 @@
           Paket inera.ei.engagementindex#0.1.0 baserat på FHIR 5.0.0.
           Genererad 
   
-    2026-12-15
+    2026-12-20
   
 
           
@@ -123,8 +123,8 @@ FHIR på Inera <span aria-hidden="true">↗</span>          </a>
           Paket inera.ei.engagementindex#0.1.0 baserat på           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>
 .
           Genererad 
-            <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+            <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
 
@@ -147,10 +147,10 @@ FHIR på Inera <span aria-hidden="true">↗</span>          </a>
           <a href="sv/Parameters-ChangesResponse.html">web</a>
         </td>
         <td>
-          <a href="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter">fhir.inera.se</a>
+          <a href="https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir">fhir.inera.se</a>
         </td>
         <td>
-          <a href="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter">https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter</a>
+          <a href="https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir">https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir</a>
         </td>
       </tr>
       <tr>
@@ -158,10 +158,10 @@ FHIR på Inera <span aria-hidden="true">↗</span>          </a>
           <a href="sv/Parameters-ChangesResponse.html">web</a>
         </td>
         <td>
-          <a href="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter">fhir.inera.se</a>
+          <a href="https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter">fhir.inera.se</a>
         </td>
         <td>
-          <a href="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter">https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter</a>
+          <a href="https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter">https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter</a>
         </td>
       </tr>
       <tr>
@@ -269,6 +269,52 @@ API:et nås bara med TLS, och bara internt via samverkansinfrastrukturens API-ga
           <a href="sv/services-and-actors.html">web</a>
         </td>
         <td>
+          <a href="https://github.com/Inera-AB/1177-on-fhir">github.com</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/1177-on-fhir">1177-on-FHIR</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="sv/services-and-actors.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/jol-on-fhir">github.com</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/jol-on-fhir">JoL-on-FHIR</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="sv/services-and-actors.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/inera-core">github.com</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/inera-core">Inera Core</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="sv/services-and-actors.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/1177-on-fhir/blob/main/input/fsh/CapabilityStatement.fsh">github.com</a>
+        </td>
+        <td>
+1177-on-FHIR:s CapabilityStatement för           <a href="https://github.com/Inera-AB/1177-on-fhir/blob/main/input/fsh/CapabilityStatement.fsh">producenter av fasta kontakter</a>
+ beskriver en sådan roll. Den omfattar sökning på CareTeam enligt två profiler från JoL-on-FHIR, Fast kontakt och Team, och läsning av de PractitionerRole, Practitioner, Organization och Patient som de refererar till, med följesedlar (Provenance). Med en pekare per profil skulle samma källa få två pekare per patient, och en pekare för Team säger lite utan den fasta kontakt som nås via teamet. 1177-on-FHIR har ännu ingen ActorDefinition. API:ts exempel antar en med samma id som CapabilityStatement,           <code class="language-plaintext highlighter-rouge">producent-fasta-kontakter</code>
+.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="sv/services-and-actors.html">web</a>
+        </td>
+        <td>
           <a href="https://github.com/Inera-AB/tjanstekatalog/pull/20">github.com</a>
         </td>
         <td>
@@ -278,6 +324,19 @@ Endpoint i R5 har inget element för en ActorDefinition. Tjänstekatalogen anger
 , bredvid den extension som anger IG:n, med en förekomst per roll. Värdet är rollens canonical URL med version (          <code class="language-plaintext highlighter-rouge">url|version</code>
 ). Indexet söker med katalogens sökparameter           <code class="language-plaintext highlighter-rouge">actor</code>
  på Endpoint, där en URL utan version matchar alla versioner. En federationsmedlemskatalog använder samma extension.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="sv/testing.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/Inera-AB/1177-on-fhir">github.com</a>
+        </td>
+        <td>
+Exemplen använder testpersonnumret 191212121212 och påhittade HSA-id:n. Tjänsten i exemplen är Fasta kontakter i           <a href="https://github.com/Inera-AB/1177-on-fhir">1177-on-FHIR</a>
+. IG:n har ännu ingen ActorDefinition, så rollens URL           <code class="language-plaintext highlighter-rouge">producent-fasta-kontakter</code>
+ är antagen.
         </td>
       </tr>
     </table>

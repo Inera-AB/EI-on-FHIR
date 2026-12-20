@@ -182,16 +182,17 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="markdown-toc">
 <ul id="markdown-toc">
   <li><a href="#tjänst-och-aktör" id="markdown-toc-tjänst-och-aktör">Tjänst och aktör</a></li>
+  <li><a href="#tjänste-ig-och-domän-ig" id="markdown-toc-tjänste-ig-och-domän-ig">Tjänste-IG och domän-IG</a></li>
   <li><a href="#renodlade-fhir-tjänster-roller-i-stället-för-profiler" id="markdown-toc-renodlade-fhir-tjänster-roller-i-stället-för-profiler">Renodlade FHIR-tjänster: roller i stället för profiler</a></li>
   <li><a href="#verifierad-anslutning" id="markdown-toc-verifierad-anslutning">Verifierad anslutning</a></li>
   <li><a href="#tjänster-som-hämtar-allt" id="markdown-toc-tjänster-som-hämtar-allt">Tjänster som hämtar allt</a></li>
   <li><a href="#tjänster-med-både-tjänstekontrakt-och-fhir-ig" id="markdown-toc-tjänster-med-både-tjänstekontrakt-och-fhir-ig">Tjänster med både tjänstekontrakt och FHIR-IG</a></li>
-  <li><a href="#vad-tjänstens-ig-publicerar" id="markdown-toc-vad-tjänstens-ig-publicerar">Vad tjänstens IG publicerar</a></li>
-  <li><a href="#exempel-fasta-kontakter" id="markdown-toc-exempel-fasta-kontakter">Exempel: Fasta kontakter</a></li>
+  <li><a href="#vad-tjänste-ign-publicerar" id="markdown-toc-vad-tjänste-ign-publicerar">Vad tjänste-IG:n publicerar</a></li>
+  <li><a href="#exempel-två-kontrakt-som-blir-observation" id="markdown-toc-exempel-två-kontrakt-som-blir-observation">Exempel: två kontrakt som blir Observation</a></li>
 </ul>
 
 </div>
-<p>En pekare anger tjänst (<code class="language-plaintext highlighter-rouge">service</code>) och aktör (<code class="language-plaintext highlighter-rouge">actor</code>). Sidan beskriver vad de betyder för tjänster som finns som tjänstekontrakt, som FHIR-IG eller som båda, och vad en tjänsts IG behöver publicera för att dess pekare ska fungera i indexet.</p>
+<p>En pekare anger tjänst (<code class="language-plaintext highlighter-rouge">service</code>) och aktör (<code class="language-plaintext highlighter-rouge">actor</code>). Sidan beskriver vad de betyder för tjänster som finns som tjänstekontrakt, som FHIR-IG eller som båda, och vad en tjänste-IG behöver publicera för att dess pekare ska fungera i indexet.</p>
 
 <h3 id="tjänst-och-aktör">Tjänst och aktör</h3>
 
@@ -207,17 +208,54 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>Tjänst, <code class="language-plaintext highlighter-rouge">service</code></td>
       <td>Tjänstedomänen (serviceDomain)</td>
-      <td>Tjänstens IG: ImplementationGuide-resursens canonical URL, som i tjänstekatalogen men utan version</td>
+      <td>Tjänste-IG:n: ImplementationGuide-resursens canonical URL, som i tjänstekatalogen men utan version, till exempel <code class="language-plaintext highlighter-rouge">https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir</code></td>
     </tr>
     <tr>
       <td>Aktör, <code class="language-plaintext highlighter-rouge">actor</code></td>
-      <td>categorization: vilket kontrakt källan stöder inom domänen, till exempel GetDiagnosis</td>
-      <td>En ActorDefinition i tjänstens IG: vad källan åtar sig</td>
+      <td>categorization: vilket kontrakt källan stöder inom domänen, till exempel GetObservations</td>
+      <td>En ActorDefinition i tjänste-IG:n: vad källan åtar sig</td>
     </tr>
   </tbody>
 </table>
 
 <p>ActorDefinition är FHIR R5:s sätt att beskriva vad ett system åtar sig i en IG. Med <code class="language-plaintext highlighter-rouge">capabilities</code> pekar den ut ett CapabilityStatement som anger profiler, interaktioner, sökparametrar och operationer. Endpointens eget CapabilityStatement kan ange rollens CapabilityStatement i <code class="language-plaintext highlighter-rouge">instantiates</code>.</p>
+
+<h3 id="tjänste-ig-och-domän-ig">Tjänste-IG och domän-IG</h3>
+
+<p>Ineras IG:er är uppdelade i skikt:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Skikt</th>
+      <th>Exempel</th>
+      <th>Innehåll</th>
+      <th>Roll i indexet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tjänst</td>
+      <td><a href="https://github.com/Inera-AB/1177-on-fhir">1177-on-FHIR</a></td>
+      <td>Vilka profiler tjänsten stöder, mappning mot tjänstekontrakt och tjänstens tillämpning av regelverk</td>
+      <td><code class="language-plaintext highlighter-rouge">service</code>, och roller som är <code class="language-plaintext highlighter-rouge">actor</code></td>
+    </tr>
+    <tr>
+      <td>Klinisk domän</td>
+      <td><a href="https://github.com/Inera-AB/jol-on-fhir">JoL-on-FHIR</a></td>
+      <td>Kliniska profiler och mappning mot informationsmodellen</td>
+      <td>Ingen</td>
+    </tr>
+    <tr>
+      <td>Grunddata</td>
+      <td><a href="https://github.com/Inera-AB/inera-core">Inera Core</a></td>
+      <td>Patient, Practitioner, PractitionerRole, Organization och HealthcareService</td>
+      <td>Ingen</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Det är tjänste-IG:n som beskriver vad en källa åtar sig, så det är den som anges i <code class="language-plaintext highlighter-rouge">service</code> och som har rollerna. En domän-IG beskriver information, inte gränssnitt, och förekommer inte i pekare. En profil från JoL-on-FHIR syns i indexet bara genom att en roll i en tjänste-IG pekar ut den i sitt CapabilityStatement.</p>
 
 <h3 id="renodlade-fhir-tjänster-roller-i-stället-för-profiler">Renodlade FHIR-tjänster: roller i stället för profiler</h3>
 
@@ -230,6 +268,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ul>
 
 <p>En tjänst som bara finns som FHIR-IG beskriver därför sammansatta roller, med en ActorDefinition per roll. En roll är det en konsument behöver kunna lita på tillsammans: vilka profiler källan lämnar, vilka interaktioner och sökningar den stöder och vilka refererade resurser den svarar på. En roll per profil går fortfarande att välja när profilerna verkligen är oberoende av varandra. Tjänsten behöver ingen categorization.</p>
+
+<p>1177-on-FHIR:s CapabilityStatement för <a href="https://github.com/Inera-AB/1177-on-fhir/blob/main/input/fsh/CapabilityStatement.fsh">producenter av fasta kontakter</a> beskriver en sådan roll. Den omfattar sökning på CareTeam enligt två profiler från JoL-on-FHIR, Fast kontakt och Team, och läsning av de PractitionerRole, Practitioner, Organization och Patient som de refererar till, med följesedlar (Provenance). Med en pekare per profil skulle samma källa få två pekare per patient, och en pekare för Team säger lite utan den fasta kontakt som nås via teamet. 1177-on-FHIR har ännu ingen ActorDefinition. API:ts exempel antar en med samma id som CapabilityStatement, <code class="language-plaintext highlighter-rouge">producent-fasta-kontakter</code>.</p>
 
 <h3 id="verifierad-anslutning">Verifierad anslutning</h3>
 
@@ -246,7 +286,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="tjänster-som-hämtar-allt">Tjänster som hämtar allt</h3>
 
-<p>Vissa konsumenter, som NPÖ och 1177 Journalen, vill hämta allt om en patient från varje källa som har något. För en sådan FHIR-tjänst behöver indexet inte veta vilka informationsmängder det finns information för hos patienten. Konsumenten behöver veta var det finns något om patienten, vilket pekaren säger, och att källan stöder tjänstens IG, vilket rollen säger. Pekaren har då en roll som täcker hela IG:n, och det blir en pekare per patient, källa och tjänst.</p>
+<p>Vissa konsumenter, som NPÖ och 1177 Journalen, vill hämta allt om en patient från varje källa som har något. För en sådan FHIR-tjänst behöver indexet inte veta vilka informationsmängder det finns information för hos patienten. Konsumenten behöver veta var det finns något om patienten, vilket pekaren säger, och att källan stöder tjänste-IG:n, vilket rollen säger. Pekaren har då en roll som täcker hela IG:n, och det blir en pekare per patient, källa och tjänst.</p>
 
 <p>Vad som finns för patienten frågar konsumenten källan om:</p>
 
@@ -282,22 +322,22 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Indexet svarar alltså på var, och källan på vad. Pekaren ändras bara när källan får sin första eller förlorar sin sista information om patienten inom tjänsten, och indexet kan inte säga emot källan om vilka informationsmängder som har innehåll. Det är samma uppdelning som i eHM:s NDI: PDI anger vårdgivare och journalsystem per patient, och NTK vilka informationsmängder en endpoint stöder.</p>
 
-<p>En roll för en sådan tjänst ska kräva sökning per patient på alla resurstyper i IG:n, och <code class="language-plaintext highlighter-rouge">batch</code> med <code class="language-plaintext highlighter-rouge">_summary=count</code>. Flera roller behövs när källor stöder olika delar av IG:n, eller när konsumenter bara vill ha en informationsmängd som de flesta källor saknar.</p>
+<p>En roll för en sådan tjänst ska kräva sökning per patient på alla resurstyper i IG:n, och <code class="language-plaintext highlighter-rouge">batch</code> med <code class="language-plaintext highlighter-rouge">_summary=count</code>. Har IG:n flera profiler på samma resurstyp räknar en sökning per resurstyp alla tillsammans, så rollen behöver också ange en sökparameter som skiljer profilerna åt, se exemplet nedan. Flera roller behövs när källor stöder olika delar av IG:n, eller när konsumenter bara vill ha en informationsmängd som de flesta källor saknar.</p>
 
 <h3 id="tjänster-med-både-tjänstekontrakt-och-fhir-ig">Tjänster med både tjänstekontrakt och FHIR-IG</h3>
 
-<p>För vissa tjänster, till exempel Fasta kontakter, kan en källa välja mellan tjänstekontraktet och FHIR-IG:n. Då finns pekare för samma tjänst i två former, och indexet behöver en koppling mellan dem.</p>
+<p>För vissa informationsmängder kan en källa välja mellan tjänstekontraktet och en tjänste-IG. Då finns pekare för samma information i två former, och indexet behöver en koppling mellan dem.</p>
 
 <ul>
-  <li><strong>Per kontrakt, inte per domän.</strong> En FHIR-IG behöver inte motsvara en tjänstedomän. Den kan samla kontrakt från flera domäner, och ett enskilt kontrakt kan bli en egen IG. Kopplingen mappar därför varje kontrakt, identifierat med tjänstedomän och categorization, till en ActorDefinition. Flera kontrakt får mappas till samma ActorDefinition, men ett kontrakt mappas till högst en.</li>
+  <li><strong>Per kontrakt, inte per domän.</strong> En tjänste-IG behöver inte motsvara en tjänstedomän. Den kan samla kontrakt från flera domäner, och ett enskilt kontrakt kan bli en egen IG. Kopplingen mappar därför varje kontrakt, identifierat med tjänstedomän och categorization, till en ActorDefinition. Flera kontrakt får mappas till samma ActorDefinition, men ett kontrakt mappas till högst en.</li>
   <li><strong>Bara från EI till FHIR.</strong> EI ska tas med in i FHIR, men ingen konsument behöver gå tillbaka. Bara kontrakt som finns i båda världarna mappas.</li>
   <li><strong>Ett uppslag i FHIR-form ger också EI:s pekare.</strong> Ett uppslag avgränsat till en IG eller ActorDefinition ger också EI:s pekare för de kontrakt som mappas dit, och pekarna behåller sin egen form i svaret. Ett uppslag med tjänstedomän och categorization översätts inte, och ger bara EI:s pekare.</li>
   <li><strong>Samma källa känns igen.</strong> En källa med båda gränssnitten har två pekare. Indexet mappar EI:s pekare till IG och ActorDefinition och jämför den med registrets.</li>
 </ul>
 
-<p>Ägaren av FHIR-IG:n publicerar kopplingen i IG:n, för de kontrakt som IG:n tar över, och indexet läser in den därifrån. Ett kontrakt som finns i båda världarna tar inte registret i drift förrän kopplingen är publicerad.</p>
+<p>Ägaren av tjänste-IG:n publicerar kopplingen i IG:n, för de kontrakt som IG:n tar över, och indexet läser in den därifrån. Ett kontrakt som finns i båda världarna tar inte registret i drift förrän kopplingen är publicerad.</p>
 
-<h3 id="vad-tjänstens-ig-publicerar">Vad tjänstens IG publicerar</h3>
+<h3 id="vad-tjänste-ign-publicerar">Vad tjänste-IG:n publicerar</h3>
 
 <table class="grid">
   <thead>
@@ -323,46 +363,87 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>I varje ConceptMap är källan en tjänstedomäns categorization-koder och målet ActorDefinitionernas canonical URL:er utan version. Relationen är <code class="language-plaintext highlighter-rouge">equivalent</code> när en kod och en ActorDefinition motsvarar varandra exakt, och <code class="language-plaintext highlighter-rouge">source-is-narrower-than-target</code> när en roll täcker flera koder.</p>
 
-<h3 id="exempel-fasta-kontakter">Exempel: Fasta kontakter</h3>
+<h3 id="exempel-två-kontrakt-som-blir-observation">Exempel: två kontrakt som blir Observation</h3>
 
-<p>Exemplet är illustrativt. Fasta kontakters IG är inte publicerad, och koder och URL:er inom hakparentes är platshållare. Antag att tjänsten omfattar patientens fasta läkarkontakt och fasta vårdkontakt, och att IG:n beskriver en roll för källor som lämnar båda:</p>
+<p>Exemplet är illustrativt. JoL-on-FHIR har ännu inga profiler för Observation, och 1177-on-FHIR inga roller för dem. Profiler, roller och categorization-koder inom hakparentes är platshållare.</p>
+
+<p>Mätvärden och mödravård hämtas i dag med två tjänstekontrakt i två tjänstedomäner. I FHIR blir båda Observation, men med olika profiler för samma resurs:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Tjänstekontrakt</th>
+      <th>Tjänstedomän</th>
+      <th>categorization</th>
+      <th>Profil i JoL-on-FHIR</th>
+      <th>Roll i 1177-on-FHIR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GetObservations</td>
+      <td><code class="language-plaintext highlighter-rouge">riv:clinicalprocess:healthcond:basic</code></td>
+      <td><code class="language-plaintext highlighter-rouge">[go]</code></td>
+      <td>Observation enligt <code class="language-plaintext highlighter-rouge">[inera-observation]</code></td>
+      <td><code class="language-plaintext highlighter-rouge">[producent-observationer]</code></td>
+    </tr>
+    <tr>
+      <td>GetMaternityMedicalHistory</td>
+      <td><code class="language-plaintext highlighter-rouge">riv:clinicalprocess:healthcond:actoutcome</code></td>
+      <td><code class="language-plaintext highlighter-rouge">[mmh]</code></td>
+      <td>Observation enligt <code class="language-plaintext highlighter-rouge">[inera-maternity-observation]</code></td>
+      <td><code class="language-plaintext highlighter-rouge">[producent-modravard]</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Exemplet visar tre saker:</p>
+
+<ul>
+  <li><strong>Resurstypen räcker inte.</strong> Ett kontrakt motsvaras av en profil och en roll, inte av en resurstyp. Att en källa har Observation för patienten säger inte om det är mätvärden eller mödravård, och de flesta källor som har mätvärden har ingen mödravård. Därför mappas varje kontrakt till sin roll, och pekarna hålls isär.</li>
+  <li><strong>En ConceptMap per domän.</strong> Kontrakten kommer från två domäner, så 1177-on-FHIR publicerar två ConceptMaps med en kod var. Båda koderna mappas <code class="language-plaintext highlighter-rouge">equivalent</code>, eftersom kontrakt och roll motsvarar varandra exakt.</li>
+  <li><strong>Rollen anger hur profilerna skiljs åt.</strong> Rollens CapabilityStatement anger profilen i <code class="language-plaintext highlighter-rouge">supportedProfile</code> och en sökparameter som skiljer den från andra profiler på Observation, till exempel <code class="language-plaintext highlighter-rouge">category</code>. En riktad fråga med <code class="language-plaintext highlighter-rouge">_summary=count</code> på Observation utan den räknar både mätvärden och mödravård.</li>
+</ul>
+
+<p>Rollen för mödravård:</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ActorDefinition"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KallaFastaKontakter"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Källa för fasta kontakter"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/[producent-modravard]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[ProducentModravard]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Producent av mödravårdsuppgifter för 1177"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"documentation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lämnar patientens fasta läkarkontakt och fasta vårdkontakt, svarar på sökning per patient och på läsning av de roller, personer och organisationer som kontakterna refererar till."</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/CapabilityStatement/[kalla-fasta-kontakter]"</span><span class="w">
+  </span><span class="nl">"documentation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lämnar uppgifter ur mödravårdsjournalen som Observation enligt [inera-maternity-observation]. Svarar på sökning per patient och category, och på läsning av de resurser som observationerna refererar till."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/CapabilityStatement/[producent-modravard]"</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<p>Finns tjänsten också som tjänstedomän med två kontrakt, publicerar IG:n en ConceptMap där båda koderna är snävare än rollen:</p>
+<p>ConceptMapen för <code class="language-plaintext highlighter-rouge">riv:clinicalprocess:healthcond:actoutcome</code>:</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ConceptMap"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ConceptMap/[categorization-till-roll]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/ConceptMap/[actoutcome-till-roll]"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"sourceScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[riv:…:fasta-kontakter]"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"targetScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"sourceScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[riv:clinicalprocess:healthcond:actoutcome]"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"targetScopeUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
-    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[kodsystem för categorization i tjänstedomänen]"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ImplementationGuide/[inera.fastakontakter]"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[kodsystem för categorization i riv:clinicalprocess:healthcond:actoutcome]"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"element"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-      </span><span class="p">{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[flk]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"relationship"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source-is-narrower-than-target"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[fvk]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/[fasta-kontakter]/ActorDefinition/[kalla-fasta-kontakter]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"relationship"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source-is-narrower-than-target"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[mmh]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/[producent-modravard]"</span><span class="p">,</span><span class="w"> </span><span class="nl">"relationship"</span><span class="p">:</span><span class="w"> </span><span class="s2">"equivalent"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}</span><span class="w">
     </span><span class="p">]</span><span class="w">
   </span><span class="p">}]</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<p>Tjänstekatalogen har endpointen <code class="language-plaintext highlighter-rouge">https://fhir.vg01.example.org/fhir</code> för vårdgivaren SE0000000000-VG01, med IG:n i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och rollen i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, båda med version. En registrering med rollens URL utan version och den endpointen tas emot, och den behöver inte göras om när endpointen går över till en nyare version; se <a href="Parameters-RegisterRequest.html">Registrering: anrop</a>. En registrering med en roll som endpointen inte är ansluten med avvisas, och det gör också en registrering från en endpoint som inte finns i katalogen.</p>
+<p>ConceptMapen för <code class="language-plaintext highlighter-rouge">riv:clinicalprocess:healthcond:basic</code> ser likadan ut, med <code class="language-plaintext highlighter-rouge">[go]</code> och <code class="language-plaintext highlighter-rouge">[producent-observationer]</code>.</p>
 
-<p>Har samma källsystem också en post i EI för den fasta läkarkontakten, ger ett uppslag på IG:ns URL och rollen både registrets pekare och EI:s pekare med <code class="language-plaintext highlighter-rouge">[flk]</code>. En stödtjänst som kan FHIR väljer den med <code class="language-plaintext highlighter-rouge">endpoint</code>. Ett uppslag med tjänstedomänen och <code class="language-plaintext highlighter-rouge">[flk]</code> ger bara EI:s pekare, eftersom kopplingen bara går från EI till FHIR.</p>
+<p>Tjänstekatalogen har endpointen <code class="language-plaintext highlighter-rouge">https://fhir.vg01.example.org/fhir</code> för vårdgivaren SE0000000000-VG01, med 1177-on-FHIR i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och rollen för mödravård i <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, båda med version. En registrering med rollens URL utan version och den endpointen tas emot, och den behöver inte göras om när endpointen går över till en nyare version. <a href="Parameters-RegisterRequest.html">Registrering: anrop</a> visar samma sak för fasta kontakter. En registrering med rollen för mätvärden avvisas om endpointen inte är ansluten med den, och det gör också en registrering från en endpoint som inte finns i katalogen.</p>
 
-<p>En IG som samlar kontrakt från flera domäner, till exempel en IG för NPÖ med en roll för hela IG:n, publicerar en ConceptMap per domän där varje kontrakt mappas till samma roll. Ett uppslag med IG:ns URL ger då EI:s pekare för alla dessa kontrakt.</p>
+<p>Har samma källsystem också en post i EI för GetMaternityMedicalHistory, ger ett uppslag på 1177-on-FHIR och rollen för mödravård både registrets pekare och EI:s pekare med <code class="language-plaintext highlighter-rouge">[mmh]</code>. En stödtjänst som kan FHIR väljer den med <code class="language-plaintext highlighter-rouge">endpoint</code>. Ett uppslag med bara 1177-on-FHIR:s URL ger EI:s pekare för båda kontrakten, och för andra kontrakt som IG:ns ConceptMaps mappar. Ett uppslag med tjänstedomänen och <code class="language-plaintext highlighter-rouge">[mmh]</code> ger bara EI:s pekare, eftersom kopplingen bara går från EI till FHIR.</p>
+
+<p>En tjänste-IG för NPÖ, med en roll för hela IG:n, skulle i stället mappa båda kontrakten, och kontrakt från fler domäner, till samma roll med <code class="language-plaintext highlighter-rouge">source-is-narrower-than-target</code>. Ett uppslag med IG:ns URL ger då EI:s pekare för alla dessa kontrakt.</p>
 
 
 
@@ -392,8 +473,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+  <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
           <br/>

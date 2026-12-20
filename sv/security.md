@@ -14,7 +14,7 @@ Klienter autentiserar sig enligt [SMART Backend Services](https://hl7.org/fhir/s
 | :--- | :--- | :--- |
 | Stödtjänst | EHDS-bryggan | `$locate` |
 | Synktjänst | Synk till eHM:s patientindex | `$locate`och`$changes` |
-| Producent | Källsystem som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter | `$register`och`$unregister`, för det källsystem klienten är registrerad för |
+| Producent | Källsystem som implementerar en tjänste-IG, till exempel Fasta kontakter i 1177-on-FHIR | `$register`och`$unregister`, för det källsystem klienten är registrerad för |
 
 Patientåtkomst via 1177 är en trolig utökning (se [Användningsfall](use-cases.md)). Den kräver en fjärde roll, invånartjänst, som bara får anropa `$locate` för den inloggade invånaren och dem hen företräder som ombud eller vårdnadshavare. 1177 anropar då för en enskild användares räkning, vilket den här versionen av API:et inte tillåter.
 

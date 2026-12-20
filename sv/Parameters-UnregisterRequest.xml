@@ -12,11 +12,11 @@
   </parameter>
   <parameter>
     <name value="service"/>
-    <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"/>
+    <valueUri value="https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"/>
   </parameter>
   <parameter>
     <name value="actor"/>
-    <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"/>
+    <valueUri value="https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"/>
   </parameter>
   <parameter>
     <name value="endpoint"/>

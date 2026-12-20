@@ -20,7 +20,8 @@ Följande frågor är inte avgjorda. Svaren kan ändra API:et eller arkitekturen
 
 * **Extensionen för roller.** Tjänstekatalogen har ett förslag på extensionen `tk-endpoint-payload-actor` på `Endpoint.payload` ([PR #20](https://github.com/Inera-AB/tjanstekatalog/pull/20)). En federationsmedlemskatalog behöver använda samma extension.
 * **Anslutning per roll.** Hur ser anslutningsprocessen ut när en endpoint ansluts med en roll, till exempel test mot rollens CapabilityStatement?
-* **Fasta kontakter.** Vilka roller och, om tjänsten också finns som tjänstekontrakt, vilken ConceptMap publicerar Fasta kontakters IG?
+* **Roller i 1177-on-FHIR.** IG:n har ett CapabilityStatement för producenter av fasta kontakter men ingen ActorDefinition. Vilka roller ska den publicera, och behöver GetCareManagers en ConceptMap, det vill säga finns kontraktets engagemang i EI?
+* **En tjänste-IG per konsumenttjänst.** Får NPÖ en egen tjänste-IG bredvid 1177-on-FHIR, med roller för samma information, registrerar en källa en pekare per tjänste-IG för samma uppgifter. Ska pekaren i stället gälla en roll som flera tjänste-IG:er delar, eller en informationsmängd?
 * **FHIR-endpoints i tjänstekatalogen.** Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst?
 
 ### Register för FHIR-producenter

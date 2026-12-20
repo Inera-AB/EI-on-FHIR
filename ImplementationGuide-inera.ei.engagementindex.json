@@ -11,7 +11,7 @@
   "name" : "IneraEngagementIndex",
   "title" : "EI-on-FHIR: FHIR-API för engagemangsindex",
   "status" : "draft",
-  "date" : "2026-12-15T12:58:50+00:00",
+  "date" : "2026-12-20T21:25:19+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",
@@ -136,7 +136,7 @@
         "reference" : "Parameters/RegisterRequest"
       },
       "name" : "Registrering: anrop",
-      "description" : "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Fasta kontakters IG-URL och ActorDefinition är illustrativa.",
+      "description" : "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen.",
       "isExample" : true
     },
     {
@@ -184,7 +184,7 @@
         "reference" : "Parameters/LocateResponse"
       },
       "name" : "Uppslag: svar",
-      "description" : "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Fasta kontakters IG-URL och ActorDefinition är illustrativa.",
+      "description" : "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen.",
       "isExample" : true
     },
     {

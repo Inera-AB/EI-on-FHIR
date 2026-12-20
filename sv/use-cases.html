@@ -221,7 +221,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="3-fhir-producenter-registrerar-engagemang">3. FHIR-producenter registrerar engagemang</h3>
 
-<p>En vårdgivare kan välja att implementera en tjänsts FHIR-IG, till exempel Fasta kontakter, i stället för tjänstekontraktet. Dess engagemang behöver då synas för stödtjänsterna och synken, trots att källan inte registrerar i EI.</p>
+<p>En vårdgivare kan välja att implementera en tjänste-IG, till exempel Fasta kontakter i 1177-on-FHIR, i stället för tjänstekontraktet. Dess engagemang behöver då synas för stödtjänsterna och synken, trots att källan inte registrerar i EI.</p>
 
 <ol>
   <li>Källan, eller en komponent för dess räkning, anropar <code class="language-plaintext highlighter-rouge">$register</code> när den får information om en patient inom tjänsten. Den anger tjänstens IG, den roll (ActorDefinition) som endpointen är ansluten med, endpointen och källsystemet. Se exemplet <a href="Parameters-RegisterRequest.html">Registrering: anrop</a>.</li>
@@ -310,8 +310,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+  <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
           <br/>

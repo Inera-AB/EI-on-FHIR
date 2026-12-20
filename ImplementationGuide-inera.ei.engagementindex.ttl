@@ -19,7 +19,7 @@
   fhir:name [ fhir:v "IneraEngagementIndex"] ; # 
   fhir:title [ fhir:v "EI-on-FHIR: FHIR-API för engagemangsindex"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
-  fhir:date [ fhir:v "2026-12-15T12:58:50+00:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-20T21:25:19+00:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "Inera AB"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "Inera AB" ] ;
@@ -180,7 +180,7 @@
          fhir:reference [ fhir:v "Parameters/RegisterRequest" ]
        ] ;
        fhir:name [ fhir:v "Registrering: anrop" ] ;
-       fhir:description [ fhir:v "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Fasta kontakters IG-URL och ActorDefinition är illustrativa." ] ;
+       fhir:description [ fhir:v "Källsystemet SE0000000000-SYS1 registrerar att det har information om patientens fasta kontakter. Endpointen är ansluten med rollen i actor i tjänstekatalogen. POST [base]/$register med detta i kroppen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen." ] ;
        fhir:isExample [ fhir:v true ]
      ] [
        fhir:extension ( [
@@ -240,7 +240,7 @@
          fhir:reference [ fhir:v "Parameters/LocateResponse" ]
        ] ;
        fhir:name [ fhir:v "Uppslag: svar" ] ;
-       fhir:description [ fhir:v "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Fasta kontakters IG-URL och ActorDefinition är illustrativa." ] ;
+       fhir:description [ fhir:v "Två pekare för patienten hos vårdgivaren. Den första kommer från EI och hämtas med RIV-TA via vårdenhetens logiska adress; indexet har härlett vårdgivaren ur den. Den andra kommer från registret och hämtas med FHIR från endpointen. Tjänsten är Fasta kontakter i 1177-on-FHIR. IG:n har ännu ingen ActorDefinition, så rollens URL är antagen." ] ;
        fhir:isExample [ fhir:v true ]
      ] [
        fhir:extension ( [

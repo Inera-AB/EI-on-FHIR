@@ -215,7 +215,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li><strong>Extensionen för roller.</strong> Tjänstekatalogen har ett förslag på extensionen <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code> på <code class="language-plaintext highlighter-rouge">Endpoint.payload</code> (<a href="https://github.com/Inera-AB/tjanstekatalog/pull/20">PR #20</a>). En federationsmedlemskatalog behöver använda samma extension.</li>
   <li><strong>Anslutning per roll.</strong> Hur ser anslutningsprocessen ut när en endpoint ansluts med en roll, till exempel test mot rollens CapabilityStatement?</li>
-  <li><strong>Fasta kontakter.</strong> Vilka roller och, om tjänsten också finns som tjänstekontrakt, vilken ConceptMap publicerar Fasta kontakters IG?</li>
+  <li><strong>Roller i 1177-on-FHIR.</strong> IG:n har ett CapabilityStatement för producenter av fasta kontakter men ingen ActorDefinition. Vilka roller ska den publicera, och behöver GetCareManagers en ConceptMap, det vill säga finns kontraktets engagemang i EI?</li>
+  <li><strong>En tjänste-IG per konsumenttjänst.</strong> Får NPÖ en egen tjänste-IG bredvid 1177-on-FHIR, med roller för samma information, registrerar en källa en pekare per tjänste-IG för samma uppgifter. Ska pekaren i stället gälla en roll som flera tjänste-IG:er delar, eller en informationsmängd?</li>
   <li><strong>FHIR-endpoints i tjänstekatalogen.</strong> Hur registrerar en vårdgivare sin FHIR-endpoint för en tjänst?</li>
 </ul>
 
@@ -284,8 +285,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+  <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
           <br/>

@@ -265,7 +265,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="versioner">Versioner</h3>
 
-<p>Från registret anges <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> med ImplementationGuide-resursens respektive ActorDefinitionens canonical URL, som i tjänstekatalogen men utan version, till exempel <code class="language-plaintext highlighter-rouge">https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter</code>. Version hålls utanför indexet: uppdaterar en region sin implementation till en nyare version av IG:n ändras bara endpointens uppgifter i tjänstekatalogen, och regionens pekare behåller sin identitet. Vilka versioner en endpoint stöder får konsumenten från katalogen eller från endpointens CapabilityStatement. Indexet kontrollerar en registrering mot endpointens extensioner <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, där en URL utan version matchar alla versioner.</p>
+<p>Från registret anges <code class="language-plaintext highlighter-rouge">service</code> och <code class="language-plaintext highlighter-rouge">actor</code> med ImplementationGuide-resursens respektive ActorDefinitionens canonical URL, som i tjänstekatalogen men utan version, till exempel <code class="language-plaintext highlighter-rouge">https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir</code>. Version hålls utanför indexet: uppdaterar en region sin implementation till en nyare version av IG:n ändras bara endpointens uppgifter i tjänstekatalogen, och regionens pekare behåller sin identitet. Vilka versioner en endpoint stöder får konsumenten från katalogen eller från endpointens CapabilityStatement. Indexet kontrollerar en registrering mot endpointens extensioner <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-profile</code> och <code class="language-plaintext highlighter-rouge">tk-endpoint-payload-actor</code>, där en URL utan version matchar alla versioner.</p>
 
 <p>En tjänst kan ha tjänstespecifika skäl att ta med version, till exempel att ny information inte nås via en äldre version, eller tvärtom. Då anger tjänstens IG det, och pekarna har <code class="language-plaintext highlighter-rouge">url|version</code>. Version ingår då i pekarens identitet, och indexet kontrollerar att endpointen stöder just den versionen. I ett uppslag jämförs URL:en utan version, och anger uppslaget en version utesluts bara pekare med en annan version.</p>
 
@@ -400,8 +400,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+  <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
           <br/>

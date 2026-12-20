@@ -22,13 +22,13 @@
        fhir:name [ fhir:v "service" ] ;
        fhir:value [
          a fhir:uri ;
-         fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"^^xsd:anyURI
+         fhir:v "https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"^^xsd:anyURI
        ]
      ] [
        fhir:name [ fhir:v "actor" ] ;
        fhir:value [
          a fhir:uri ;
-         fhir:v "https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"^^xsd:anyURI
+         fhir:v "https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"^^xsd:anyURI
        ]
      ] [
        fhir:name [ fhir:v "endpoint" ] ;

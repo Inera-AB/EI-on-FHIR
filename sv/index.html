@@ -200,7 +200,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           
 
             per 
-2026-12-15
+2026-12-20
 
           
         
@@ -257,7 +257,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ol>
   <li><strong>Stödtjänster hittar var information finns.</strong> EHDS-bryggan och andra interna stödtjänster slår upp en patients pekare med <code class="language-plaintext highlighter-rouge">$locate</code> innan de anropar en källa. Det motsvarar FindContent.</li>
   <li><strong>Synk till eHM:s patientindex.</strong> En synktjänst läser alla pekare och därefter alla ändringar med <code class="language-plaintext highlighter-rouge">$changes</code>, och förser patientindexet med uppgifter om hos vilka vårdgivare en patient har information.</li>
-  <li><strong>FHIR-producenter registrerar engagemang.</strong> En källa som implementerar en tjänsts FHIR-IG, till exempel Fasta kontakter, registrerar sina pekare med <code class="language-plaintext highlighter-rouge">$register</code> och tar bort dem med <code class="language-plaintext highlighter-rouge">$unregister</code>.</li>
+  <li><strong>FHIR-producenter registrerar engagemang.</strong> En källa som implementerar en tjänste-IG, till exempel Fasta kontakter i 1177-on-FHIR, registrerar sina pekare med <code class="language-plaintext highlighter-rouge">$register</code> och tar bort dem med <code class="language-plaintext highlighter-rouge">$unregister</code>.</li>
 </ol>
 
 <p>För det definierar IG:n:</p>
@@ -324,8 +324,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.ei.engagementindex#0.1.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-12-15 12:58:00 +0000">
-    2026-12-15
+  <span title="2026-12-20 21:25:00 +0000">
+    2026-12-20
   </span>
 
           <br/>

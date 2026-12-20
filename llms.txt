@@ -3,21 +3,21 @@
 ## Pages
 
 * [Hem](sv/index.md)
-* [Tjänster och aktörer](sv/services-and-actors.md)
 * [Nedladdningar](sv/downloads.md)
-* [Säkerhet och loggning](sv/security.md)
-* [CapabilityStatement](sv/capabilitystatement.md)
-* [Informationsunderlag](sv/information-basis.md)
-* [Öppna frågor](sv/open-issues.md)
-* [API](sv/api.md)
-* [Testning och validering](sv/testing.md)
-* [Pekaren](sv/pointer.md)
 * [Synk till eHM:s patientindex](sv/ehm-sync.md)
+* [Informationsunderlag](sv/information-basis.md)
+* [Pekaren](sv/pointer.md)
+* [Tjänster och aktörer](sv/services-and-actors.md)
+* [Om](sv/about.md)
 * [Användningsfall](sv/use-cases.md)
 * [Felhantering](sv/error-handling.md)
-* [Sammanfattning av artefakter](sv/artifacts.md)
 * [Versionshistorik](sv/version-history.md)
-* [Om](sv/about.md)
+* [API](sv/api.md)
+* [Öppna frågor](sv/open-issues.md)
+* [CapabilityStatement](sv/capabilitystatement.md)
+* [Testning och validering](sv/testing.md)
+* [Säkerhet och loggning](sv/security.md)
+* [Sammanfattning av artefakter](sv/artifacts.md)
 
 ## Resources
 

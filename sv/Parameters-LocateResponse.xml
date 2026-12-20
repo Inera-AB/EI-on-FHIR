@@ -43,11 +43,11 @@
     <name value="pointer"/>
     <part>
       <name value="service"/>
-      <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ImplementationGuide/inera.fastakontakter"/>
+      <valueUri value="https://fhir.inera.se/ig/1177-on-fhir/ImplementationGuide/inera.fhir.1177-on-fhir"/>
     </part>
     <part>
       <name value="actor"/>
-      <valueUri value="https://fhir.inera.se/ig/fasta-kontakter/ActorDefinition/kalla-fasta-kontakter"/>
+      <valueUri value="https://fhir.inera.se/ig/1177-on-fhir/ActorDefinition/producent-fasta-kontakter"/>
     </part>
     <part>
       <name value="endpoint"/>

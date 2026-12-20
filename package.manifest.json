@@ -1,7 +1,7 @@
 {
   "version" : "0.1.0",
   "fhirVersion" : ["5.0.0"],
-  "date" : "20261215125850",
+  "date" : "20261220212519",
   "name" : "inera.ei.engagementindex",
   "jurisdiction" : "urn:iso:std:iso:3166#SE"
 }
