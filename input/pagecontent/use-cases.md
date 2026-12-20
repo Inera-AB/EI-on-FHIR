@@ -26,7 +26,7 @@ Hur synken använder API:et beskrivs under [Synk till eHM:s patientindex](ehm-sy
 
 ### 3. FHIR-producenter registrerar engagemang
 
-En vårdgivare kan välja att implementera en tjänsts FHIR-IG, till exempel Fasta kontakter, i stället för tjänstekontraktet. Dess engagemang behöver då synas för stödtjänsterna och synken, trots att källan inte registrerar i EI.
+En vårdgivare kan välja att implementera en tjänste-IG, till exempel Fasta kontakter i 1177-on-FHIR, i stället för tjänstekontraktet. Dess engagemang behöver då synas för stödtjänsterna och synken, trots att källan inte registrerar i EI.
 
 1. Källan, eller en komponent för dess räkning, anropar `$register` när den får information om en patient inom tjänsten. Den anger tjänstens IG, den roll (ActorDefinition) som endpointen är ansluten med, endpointen och källsystemet. Se exemplet [Registrering: anrop](Parameters-RegisterRequest.html).
 2. API:et kontrollerar att klienten är en producent för källsystemet, att endpointen finns i tjänstekatalogen och att den är ansluten med rollen. Vårdgivaren hämtas från endpointens organisation i katalogen. Pekaren sparas i registret.
